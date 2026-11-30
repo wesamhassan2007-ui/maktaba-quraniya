@@ -298,6 +298,17 @@ main{padding-bottom:150px}
 textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .note-t{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem;color:var(--tr)}
 .sheet .card .label{margin-top:2px}
+/* ===== قضاء الصلاة والصيام ===== */
+.qbig{font-size:3.2rem;font-weight:700;color:var(--gold);text-align:center;line-height:1.2;margin:6px 0}
+.qbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 12px}
+.qbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s}
+.qh{margin:18px 0 4px;font-size:1.1rem;color:var(--accent-text)}
+.qt{margin:4px 0 12px;font-size:1.25rem}
+.qrow{display:flex;gap:8px}.qrow label{flex:1;font-size:.85rem;color:var(--tr)}.qrow .inp{margin-top:4px}
+.qlist{display:flex;flex-direction:column;gap:2px}
+.qr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qn{display:flex;flex-direction:column}.qb{display:flex;gap:8px}
+.qb .act{min-width:56px;justify-content:center}.qb .act[disabled]{opacity:.4}
 </style>
 </head>
 <body>
@@ -1316,9 +1327,132 @@ document.addEventListener("click",e=>{
   }
 });
 
+/* ---------- قضاء الصلاة والصيام ---------- */
+Object.assign(T.ar,{
+  qTitle:"قضاء الصلاة والصيام",qIntro:"سجّل ما في ذمّتك أو ذمّة أحد أقربائك من صلاة وصيام، وتابع ما تقضيه يومًا بيوم.",qStart:"ابدأ البرنامج",
+  qOpen:"فتح",qLeft:"يوم باقٍ",qFastLeft:"يوم صيام باقٍ",qDone:"أتممت",qOf:"من",
+  qWho:"الاسم",qWhoPh:"مثلًا: عن نفسي، أو اسم القريب",qSelf:"عن نفسي",
+  qPrayOwed:"ما في الذمّة من الصلاة (تقريبًا)",qY:"سنوات",qM:"أشهر",qD:"أيام",qFastOwed:"ما في الذمّة من الصيام (أيام)",
+  qNote:"للاحتياط تُحسب السنة 12 شهرًا والشهر 30 يومًا. يمكنك ترك أي خانة فارغة.",
+  qSave:"حفظ",qCancel:"إلغاء",qAddP:"شخص جديد",qEditP:"تعديل ما في الذمّة",qDelP:"حذف هذا الملف",qDelSure:"اضغط مرة أخرى للتأكيد",
+  qNeed:"اكتب مقدار ما في الذمّة من صلاة أو صيام",
+  qPray:"قضاء الصلاة",qFast:"قضاء الصيام",qFastDone:"صمتُ يومًا",qToday:"اليوم",
+  qAhead:n=>"سبق بـ"+AR(n),qDayN:n=>"اليوم "+AR(n),qLog:"آخر الأيام المكتملة",
+  qDayDone:"اكتمل يوم، تقبّل الله",qMonth:"أتممت شهرًا، تقبّل الله",qAll:"تقبّل الله، أتممت ما في الذمّة",
+  qFastOk:"تقبّل الله صيامك",qLocal:"البيانات محفوظة على جهازك فقط.",qMinus:"تراجع",
+  qLeftYMD:(y,m,d)=>[y&&AR(y)+" سنة",m&&AR(m)+" شهر",d&&AR(d)+" يوم"].filter(Boolean).join(" و ")||"٠",
+  qPr:{f:"الصبح",z:"الظهر",a:"العصر",m:"المغرب",i:"العشاء"}
+});
+Object.assign(T.fr,{
+  qTitle:"Rattrapage des prières et jeûnes",qIntro:"Notez ce qu'il vous reste à rattraper, pour vous ou un proche, et suivez-le jour après jour.",qStart:"Commencer",
+  qOpen:"Ouvrir",qLeft:"jours restants",qFastLeft:"jours de jeûne restants",qDone:"Accompli",qOf:"sur",
+  qWho:"Nom",qWhoPh:"Par ex. : pour moi, ou le nom du proche",qSelf:"Pour moi",
+  qPrayOwed:"Prières à rattraper (estimation)",qY:"Années",qM:"Mois",qD:"Jours",qFastOwed:"Jeûnes à rattraper (jours)",
+  qNote:"Par précaution : 1 an = 12 mois, 1 mois = 30 jours. Vous pouvez laisser un champ vide.",
+  qSave:"Enregistrer",qCancel:"Annuler",qAddP:"Nouvelle personne",qEditP:"Modifier le total",qDelP:"Supprimer ce profil",qDelSure:"Touchez encore pour confirmer",
+  qNeed:"Indiquez ce qu'il reste à rattraper en prières ou en jeûnes",
+  qPray:"Prières",qFast:"Jeûnes",qFastDone:"J'ai jeûné un jour",qToday:"Aujourd'hui",
+  qAhead:n=>"En avance de "+n,qDayN:n=>"Jour "+n,qLog:"Derniers jours accomplis",
+  qDayDone:"Un jour accompli, qu'Allah accepte",qMonth:"Un mois accompli, qu'Allah accepte",qAll:"Qu'Allah accepte, tout est rattrapé",
+  qFastOk:"Qu'Allah accepte votre jeûne",qLocal:"Données enregistrées uniquement sur votre appareil.",qMinus:"Annuler",
+  qLeftYMD:(y,m,d)=>[y&&y+" an(s)",m&&m+" mois",d&&d+" jour(s)"].filter(Boolean).join(" et ")||"0",
+  qPr:{f:"Sobh",z:"Dhuhr",a:"Asr",m:"Maghrib",i:"Isha"}
+});
+const Q_K=["f","z","a","m","i"];
+let QD=store.get("qd",[]);if(!Array.isArray(QD))QD=[];
+let qCur=store.get("qc",null),qForm=null,qDelAsk=null;
+const qSave=()=>{store.set("qd",QD);store.set("qc",qCur)};
+const qPerson=()=>QD.find(p=>p.id===qCur)||QD[0]||null;
+const qMin=p=>Math.min(...Q_K.map(k=>p.c[k]||0));
+const qYMD=r=>{r=Math.max(0,r);return L().qLeftYMD(Math.floor(r/360),Math.floor(r%360/30),r%30)};
+const qSameDay=(t,n)=>{const a=new Date(t),b=n||new Date();return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()};
+function qBar(done,tot){const pc=tot?Math.min(100,Math.round(done/tot*100)):0;return `<div class="qbar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div>`}
+/* ----- بطاقة الرئيسية ----- */
+function qadaHtml(){return `<section class="card" id="qadaCard"></section>`}
+function paintQada(){
+  const el=$("qadaCard");if(!el)return;const p=qPerson();
+  if(!p){el.innerHTML=`<div class="card-h"><b>${L().qTitle}</b></div><p class="fine">${L().qIntro}</p><div class="acts"><button type="button" class="act on" data-act="qopen">${L().qStart}</button></div>`;return}
+  const done=qMin(p),left=Math.max(0,p.tot-done),fl=Math.max(0,p.sTot-p.sDone);
+  el.innerHTML=`<div class="card-h"><b>${L().qTitle}</b><span class="badge">${esc(p.name)}</span></div>
+    ${p.tot?`<div class="qbig">${nLbl(left)}</div><p class="fine">${L().qLeft} · ${L().qDone} ${nLbl(done)} ${L().qOf} ${nLbl(p.tot)}</p>${qBar(done,p.tot)}`:""}
+    ${p.sTot?`<p class="fine">${L().qFastLeft}: <b>${nLbl(fl)}</b></p>${p.tot?"":qBar(p.sDone,p.sTot)}`:""}
+    <div class="acts"><button type="button" class="act on" data-act="qopen">${L().qOpen}</button></div>`;
+}
+/* ----- النافذة ----- */
+function qOpenSheet(){qForm=QD.length?null:{mode:"new"};qDelAsk=null;drawQada()}
+function drawQada(){
+  const p=qPerson(),f=qForm;let body="";
+  if(f){
+    const e=f.mode==="edit"&&p?p:null,y=e?Math.floor(e.tot/360):"",m=e?Math.floor(e.tot%360/30):"",d=e?e.tot%30:"";
+    body=`<div class="card" style="box-shadow:none">
+      ${f.mode==="new"?`<p class="label">${L().qWho}</p><input id="qName" class="inp" maxlength="40" dir="auto" placeholder="${L().qWhoPh}">`:""}
+      <p class="label">${L().qPrayOwed}</p>
+      <div class="qrow"><label>${L().qY}<input id="qY" class="inp" type="number" inputmode="numeric" min="0" max="200" value="${y===0?"":y}"></label>
+      <label>${L().qM}<input id="qM" class="inp" type="number" inputmode="numeric" min="0" max="11" value="${m===0?"":m}"></label>
+      <label>${L().qD}<input id="qD" class="inp" type="number" inputmode="numeric" min="0" max="29" value="${d===0?"":d}"></label></div>
+      <p class="label">${L().qFastOwed}</p><input id="qS" class="inp" type="number" inputmode="numeric" min="0" max="20000" value="${e&&e.sTot?e.sTot:""}">
+      <p class="fine">${L().qNote}</p>
+      <div class="acts"><button type="button" class="act on" data-act="qsave">${L().qSave}</button>${QD.length?`<button type="button" class="act" data-act="qcancel">${L().qCancel}</button>`:""}</div></div>`;
+  }else if(p){
+    const done=qMin(p),left=Math.max(0,p.tot-done),today=p.log.filter(x=>qSameDay(x.t)).length,fl=Math.max(0,p.sTot-p.sDone);
+    const chips=`<div class="chips">${QD.map(x=>`<button type="button" class="chip" data-act="qsel" data-id="${x.id}" aria-pressed="${x.id===p.id}">${esc(x.name)}</button>`).join("")}<button type="button" class="chip" data-act="qadd">+ ${L().qAddP}</button></div>`;
+    let pray="";
+    if(p.tot){
+      const lg=p.log.slice(-30).reverse().map(x=>{const dt=new Date(x.t);return `<div class="fav-i"><div class="t">${L().qDayN(x.n)} · ${isAr()?AR(dt.getDate())+" "+GM_LV[dt.getMonth()]:dt.getDate()+" "+new Intl.DateTimeFormat("fr-FR",{month:"short"}).format(dt)} · ${nLbl(pad2(dt.getHours())+":"+pad2(dt.getMinutes()))} ✓</div></div>`}).join("");
+      pray=`<h3 class="qh">${L().qPray}</h3>
+        <div class="qbig">${nLbl(left)}</div>
+        <p class="fine" style="text-align:center">${L().qLeft}${today?` · <span class="badge">${L().qToday}: ${nLbl(today)}</span>`:""}</p>
+        <p class="fine" style="text-align:center">${qYMD(left)}</p>
+        <p class="fine" style="text-align:center">${L().qDone} ${nLbl(done)} ${L().qOf} ${nLbl(p.tot)}</p>${qBar(done,p.tot)}
+        <div class="qlist">${Q_K.map(k=>{const c=p.c[k]||0,ah=c-done;return `<div class="qr"><div class="qn"><b>${L().qPr[k]}</b><span class="fine">${nLbl(c)}${ah>0?" · "+L().qAhead(ah):""}</span></div><div class="qb"><button type="button" dir="ltr" class="act" data-act="qminus" data-k="${k}" aria-label="${L().qMinus}" ${c?"":"disabled"}>−1</button><button type="button" dir="ltr" class="act on" data-act="qplus" data-k="${k}" aria-label="+1 ${L().qPr[k]}">+1</button></div></div>`}).join("")}</div>
+        ${lg?`<p class="label">${L().qLog}</p><div class="favs-l">${lg}</div>`:""}`;
+    }
+    let fast="";
+    if(p.sTot){
+      fast=`<h3 class="qh">${L().qFast}</h3><div class="qbig">${nLbl(fl)}</div><p class="fine" style="text-align:center">${L().qFastLeft} · ${L().qDone} ${nLbl(Math.min(p.sDone,p.sTot))} ${L().qOf} ${nLbl(p.sTot)}</p>${qBar(p.sDone,p.sTot)}
+        <div class="qr"><div class="qn"><b>${L().qFastDone}</b></div><div class="qb"><button type="button" dir="ltr" class="act" data-act="qsminus" ${p.sDone?"":"disabled"}>−1</button><button type="button" dir="ltr" class="act on" data-act="qsplus">+1</button></div></div>`;
+    }
+    body=`${chips}${pray}${fast}
+      <div class="acts" style="margin-top:14px"><button type="button" class="act" data-act="qedit">${L().qEditP}</button><button type="button" class="act" data-act="qdel">${qDelAsk===p.id?L().qDelSure:L().qDelP}</button></div>
+      <p class="fine">${L().qLocal}</p>`;
+  }
+  $("sheetHost").innerHTML=`<div class="scrim" data-close="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${L().qTitle}"><div class="grab"></div><h2 class="qt">${L().qTitle}</h2>${body}<button type="button" class="btn-close" data-close="1">${L().close}</button></div>`;
+}
+const qNum=id=>{const v=parseInt(($(id)||{}).value,10);return isFinite(v)&&v>0?v:0};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b||!/^q/.test(b.dataset.act))return;
+  const act=b.dataset.act,p=qPerson();
+  switch(act){
+    case "qopen":qOpenSheet();break;
+    case "qsel":qCur=b.dataset.id;qSave();qDelAsk=null;drawQada();paintQada();break;
+    case "qadd":qForm={mode:"new"};drawQada();break;
+    case "qedit":qForm={mode:"edit"};drawQada();break;
+    case "qcancel":qForm=null;drawQada();break;
+    case "qsave":{
+      const tot=qNum("qY")*360+Math.min(11,qNum("qM"))*30+Math.min(29,qNum("qD")),sTot=qNum("qS");
+      if(!tot&&!sTot){toast(L().qNeed);break}
+      if(qForm.mode==="edit"&&p){p.tot=tot;p.sTot=sTot;p.log=p.log.filter(x=>x.n<=tot)}
+      else{const np={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:(($("qName")||{}).value||"").trim()||L().qSelf,tot,sTot,c:{f:0,z:0,a:0,m:0,i:0},log:[],sDone:0};QD.push(np);qCur=np.id}
+      qSave();qForm=null;drawQada();paintQada();toast(L().noteSaved);break}
+    case "qplus":case "qminus":{
+      if(!p)break;const k=b.dataset.k,before=qMin(p);
+      if(act==="qplus")p.c[k]=(p.c[k]||0)+1;else{if(!(p.c[k]>0))break;p.c[k]--}
+      const after=qMin(p);
+      if(after>before&&after<=p.tot){p.log.push({n:after,t:Date.now()});toast(after>=p.tot?L().qAll:after%30===0?L().qMonth:L().qDayDone)}
+      else if(after<before){const i=p.log.map(x=>x.n).lastIndexOf(before);if(i>=0)p.log.splice(i,1)}
+      qSave();drawQada();paintQada();break}
+    case "qsplus":if(p){p.sDone++;qSave();drawQada();paintQada();toast(L().qFastOk)}break;
+    case "qsminus":if(p&&p.sDone>0){p.sDone--;qSave();drawQada();paintQada()}break;
+    case "qdel":
+      if(!p)break;
+      if(qDelAsk!==p.id){qDelAsk=p.id;drawQada();break}
+      QD=QD.filter(x=>x.id!==p.id);qCur=QD[0]?QD[0].id:null;qDelAsk=null;qSave();qForm=QD.length?null:{mode:"new"};drawQada();paintQada();break;
+  }
+});
+
 /* ---------- تجميع الرئيسية ---------- */
-function homeCards(){return calHtml()+notesHtml()+dailyHtml()+instHtml()+khatmaHtml()+favsHtml()+prayerHtml()}
-function afterHome(){paintCal();paintNotes();clearInterval(calTimer);calTimer=setInterval(paintCal,60000);paintKh();paintFavs();refreshInstall();loadDaily();startPrayer()}
+function homeCards(){return calHtml()+notesHtml()+dailyHtml()+instHtml()+khatmaHtml()+qadaHtml()+favsHtml()+prayerHtml()}
+function afterHome(){paintCal();paintNotes();paintQada();clearInterval(calTimer);calTimer=setInterval(paintCal,60000);paintKh();paintFavs();refreshInstall();loadDaily();startPrayer()}
 function afterText(n){
   markFavs();
   const ra=routeAy();
