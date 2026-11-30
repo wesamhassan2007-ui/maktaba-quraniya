@@ -1,0 +1,32 @@
+/* Service worker — المكتبة القرآنية
+   - هيكل التطبيق يُخزَّن مسبقًا فيعمل بلا إنترنت
+   - نصوص السور (API) والخطوط: الشبكة أولًا مع الرجوع إلى المخزَّن
+   - ملفات الصوت MP3 لا تُخزَّن (كبيرة وتعتمد على طلبات Range) */
+const VER = "maktaba-v3";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "og-image.png"];
+const RUNTIME_HOSTS = ["api.alquran.cloud", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "api.aladhan.com"];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  if (req.headers.has("range") || /\.mp3(\?|$)/i.test(req.url)) return;
+  const url = new URL(req.url);
+  if (url.origin === location.origin) {
+    // الصفحة: الشبكة أولًا حتى تصل التحديثات، ثم المخزَّن
+    if (req.mode === "navigate") {
+      e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VER).then(x => x.put("index.html", c)); return r; }).catch(() => caches.match("index.html")));
+      return;
+    }
+    e.respondWith(caches.match(req).then(h => h || fetch(req).then(r => { const c = r.clone(); caches.open(VER).then(x => x.put(req, c)); return r; })));
+    return;
+  }
+  if (RUNTIME_HOSTS.includes(url.hostname)) {
+    e.respondWith(fetch(req).then(r => { if (r.ok || r.type === "opaque") { const c = r.clone(); caches.open(VER).then(x => x.put(req, c)); } return r; }).catch(() => caches.match(req)));
+  }
+});
