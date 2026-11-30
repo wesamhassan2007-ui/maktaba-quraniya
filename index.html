@@ -309,6 +309,10 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .qr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .qn{display:flex;flex-direction:column}.qb{display:flex;gap:8px}
 .qb .act{min-width:56px;justify-content:center}.qb .act[disabled]{opacity:.4}
+.od{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:8px;vertical-align:middle;background:var(--gold)}
+.od-h{background:#9B4A5A}.od-o{background:var(--accent)}
+.cgrid .c.ev.evh::after{background:#9B4A5A}
+.occ-l{font-size:.9rem;color:var(--tr);margin-top:4px}
 </style>
 </head>
 <body>
@@ -1076,16 +1080,19 @@ const GM_GF=["يناير","فبراير","مارس","أبريل","مايو","ي�
 const WD_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const WD_AR_S=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
 const WD_FR_S=["dim","lun","mar","mer","jeu","ven","sam"];
-const OCC={"1/1":["رأس السنة الهجرية","Nouvel an hégirien"],"1/10":["يوم عاشوراء","Jour de ʿAchoura"],"7/27":["المبعث النبوي","Début de la révélation (Mabʿath)"],"8/15":["ليلة النصف من شعبان","Nuit de la mi-Chaʿbân"],"9/1":["أول شهر رمضان","Début du Ramadan"],"10/1":["عيد الفطر","Aïd al-Fitr"],"12/9":["يوم عرفة","Jour de ʿArafa"],"12/10":["عيد الأضحى","Aïd al-Adha"]};
+const OCC={"1/1":[["o","رأس السنة الهجرية","Nouvel an hégirien"]],"1/2":[["h","وصول الإمام الحسين (ع) إلى كربلاء","Arrivée de l'imam Hussein à Karbala"]],"1/10":[["h","يوم عاشوراء، استشهاد الإمام الحسين (ع)","ʿAchoura, martyre de l'imam Hussein"]],"1/25":[["h","استشهاد الإمام زين العابدين (ع)","Martyre de l'imam Zayn al-ʿAbidin"]],"2/7":[["j","ولادة الإمام موسى الكاظم (ع)","Naissance de l'imam Moussa al-Kadhim"]],"2/20":[["h","زيارة الأربعين","Al-Arbaʿîn"]],"2/28":[["h","وفاة النبي (ص) واستشهاد الإمام الحسن المجتبى (ع)","Décès du Prophète et martyre de l'imam Hassan"]],"2/L":[["h","استشهاد الإمام علي الرضا (ع)","Martyre de l'imam ʿAli al-Rida"]],"3/8":[["h","استشهاد الإمام الحسن العسكري (ع)","Martyre de l'imam Hassan al-ʿAskari"]],"3/9":[["j","بداية إمامة الإمام المهدي (عج)","Début de l'imamat de l'imam al-Mahdi"]],"3/17":[["j","المولد النبوي الشريف وولادة الإمام جعفر الصادق (ع)","Naissance du Prophète et de l'imam Jaʿfar al-Sadiq"]],"4/8":[["j","ولادة الإمام الحسن العسكري (ع)","Naissance de l'imam Hassan al-ʿAskari"]],"4/10":[["h","وفاة السيدة فاطمة المعصومة (ع)","Décès de Sayyida Fatima al-Maʿsuma"]],"5/5":[["j","ولادة السيدة زينب (ع)","Naissance de Sayyida Zaynab"]],"5/13":[["h","استشهاد السيدة فاطمة الزهراء (ع) (الرواية الأولى)","Martyre de Fatima al-Zahra (1re version)"]],"6/3":[["h","استشهاد السيدة فاطمة الزهراء (ع)","Martyre de Fatima al-Zahra"]],"6/13":[["h","وفاة السيدة أم البنين (ع)","Décès d'Umm al-Banin"]],"6/20":[["j","ولادة السيدة فاطمة الزهراء (ع)","Naissance de Fatima al-Zahra"]],"7/1":[["j","ولادة الإمام محمد الباقر (ع)","Naissance de l'imam Muhammad al-Baqir"]],"7/3":[["h","استشهاد الإمام علي الهادي (ع)","Martyre de l'imam ʿAli al-Hadi"]],"7/10":[["j","ولادة الإمام محمد الجواد (ع)","Naissance de l'imam Muhammad al-Jawad"]],"7/13":[["j","ولادة الإمام علي بن أبي طالب (ع)","Naissance de l'imam ʿAli"]],"7/15":[["h","وفاة السيدة زينب (ع)","Décès de Sayyida Zaynab"]],"7/25":[["h","استشهاد الإمام موسى الكاظم (ع)","Martyre de l'imam Moussa al-Kadhim"]],"7/27":[["j","المبعث النبوي الشريف","Mabʿath : début de la révélation"]],"8/3":[["j","ولادة الإمام الحسين (ع)","Naissance de l'imam Hussein"]],"8/4":[["j","ولادة أبي الفضل العباس (ع)","Naissance d'Abu al-Fadl al-ʿAbbas"]],"8/5":[["j","ولادة الإمام زين العابدين (ع)","Naissance de l'imam Zayn al-ʿAbidin"]],"8/11":[["j","ولادة علي الأكبر (ع)","Naissance de ʿAli al-Akbar"]],"8/14":[["o","ليلة النصف من شعبان (مساءً)","Nuit de la mi-Chaʿbân (au soir)"]],"8/15":[["j","ولادة الإمام المهدي (عج)","Naissance de l'imam al-Mahdi"]],"9/1":[["o","أول شهر رمضان المبارك","Début du Ramadan"]],"9/10":[["h","وفاة السيدة خديجة الكبرى (ع)","Décès de Khadija"]],"9/15":[["j","ولادة الإمام الحسن المجتبى (ع)","Naissance de l'imam Hassan"]],"9/18":[["o","ليلة القدر، ليلة ١٩ (مساءً)","Nuit du Destin, nuit du 19 (au soir)"]],"9/19":[["h","ضربة الإمام علي (ع)","Blessure de l'imam ʿAli"]],"9/20":[["o","ليلة القدر، ليلة ٢١ (مساءً)","Nuit du Destin, nuit du 21 (au soir)"]],"9/21":[["h","استشهاد الإمام علي (ع)","Martyre de l'imam ʿAli"]],"9/22":[["o","ليلة القدر، ليلة ٢٣ (مساءً)","Nuit du Destin, nuit du 23 (au soir)"]],"10/1":[["j","عيد الفطر","Aïd al-Fitr"]],"10/25":[["h","استشهاد الإمام جعفر الصادق (ع)","Martyre de l'imam Jaʿfar al-Sadiq"]],"11/1":[["j","ولادة السيدة فاطمة المعصومة (ع)","Naissance de Sayyida Fatima al-Maʿsuma"]],"11/11":[["j","ولادة الإمام علي الرضا (ع)","Naissance de l'imam ʿAli al-Rida"]],"11/29":[["h","استشهاد الإمام محمد الجواد (ع)","Martyre de l'imam Muhammad al-Jawad"]],"12/1":[["j","زواج الإمام علي والسيدة فاطمة (ع)","Mariage de l'imam ʿAli et de Fatima"]],"12/7":[["h","استشهاد الإمام محمد الباقر (ع)","Martyre de l'imam Muhammad al-Baqir"]],"12/9":[["h","يوم عرفة، واستشهاد مسلم بن عقيل (ع)","Jour de ʿArafa, martyre de Muslim ibn ʿAqil"]],"12/10":[["j","عيد الأضحى","Aïd al-Adha"]],"12/15":[["j","ولادة الإمام علي الهادي (ع)","Naissance de l'imam ʿAli al-Hadi"]],"12/18":[["j","عيد الغدير الأغر","Fête de Ghadir"]],"12/24":[["j","يوم المباهلة","Jour de la Mubahala"]]};
+function occH(h,hNext){if(!h)return[];const r=(OCC[h.m+"/"+h.d]||[]).slice();if(hNext&&hNext.m!==h.m)r.push(...(OCC[h.m+"/L"]||[]));return r.map(x=>({k:x[0],t:x[isAr()?1:2]}))}
+function occOn(y,m,d){const h=hjAt(y,m,d);return occH(h,h?hjAt(y,m,d+1):null)}
+const occDot=k=>`<i class="od od-${k}" aria-hidden="true"></i>`;
 Object.assign(T.ar,{
   cal:"التقويم",calOpen:"التقويم",calToday:"اليوم",calNote:"التاريخ الهجري محسوب فلكيًا (أم القرى)، والعبرة في بدء الأشهر بالرؤية المحلية. يمكنك تصحيحه بيوم أو يومين.",
   calAfter:"بعد المغرب: التاريخ الهجري ينتقل لليوم التالي",hjAdj:"تصحيح التاريخ الهجري",hjMag:"ينتقل التاريخ عند المغرب",hjMagNeed:"يحتاج تفعيل مواقيت الصلاة",
-  calPrev:"الشهر السابق",calNext:"الشهر التالي",calEvents:"مناسبات الشهر",calNoEv:"لا مناسبات ثابتة هذا الشهر",hjYear:"هـ"
+  calPrev:"الشهر السابق",calNext:"الشهر التالي",calEvents:"مناسبات الشهر",calNoEv:"لا مناسبات ثابتة هذا الشهر",occSrc:"المناسبات بحسب التقويم الشيعي المشهور، وفي بعضها أكثر من رواية.",hjYear:"هـ"
 });
 Object.assign(T.fr,{
   cal:"Calendrier",calOpen:"Calendrier",calToday:"Aujourd'hui",calNote:"La date hégirienne est calculée astronomiquement (Umm al-Qura) ; le début des mois dépend de l'observation locale. Vous pouvez la corriger d'un ou deux jours.",
   calAfter:"Après le Maghrib : la date hégirienne passe au jour suivant",hjAdj:"Ajuster la date hégirienne",hjMag:"Changer de date au Maghrib",hjMagNeed:"Nécessite d'activer les horaires de prière",
-  calPrev:"Mois précédent",calNext:"Mois suivant",calEvents:"Occasions du mois",calNoEv:"Aucune occasion fixe ce mois-ci",hjYear:"H"
+  calPrev:"Mois précédent",calNext:"Mois suivant",calEvents:"Occasions du mois",calNoEv:"Aucune occasion fixe ce mois-ci",occSrc:"Occasions selon le calendrier chiite courant ; certaines dates font l’objet de plusieurs versions.",hjYear:"H"
 });
 let hjFmt=null,hjShift=+store.get("hjs",0)||0,hjMag=store.get("hjm",false)===true,calY=0,calM=0,calTimer=0;
 if(hjShift<-2||hjShift>2)hjShift=0;
@@ -1121,7 +1128,7 @@ function calHtml(){return `<section class="card cal" id="cal"></section>`}
 function paintCal(){
   const el=$("cal");if(!el)return;
   const t=effToday();
-  el.innerHTML=`<div class="cal-t"><div><div class="cal-g">${esc(fmtG(t.g))}</div>${t.hj?`<div class="cal-h">${esc(fmtH(t.hj))}</div>`:""}</div><button type="button" class="act" data-act="calopen">${I.cal}<span>${L().calOpen}</span></button></div>${t.after&&t.hj?`<p class="fine">${L().calAfter}</p>`:""}`;
+  el.innerHTML=`<div class="cal-t"><div><div class="cal-g">${esc(fmtG(t.g))}</div>${t.hj?`<div class="cal-h">${esc(fmtH(t.hj))}</div>`:""}${(()=>{if(!t.hj)return"";const nx=new Date(t.g.getFullYear(),t.g.getMonth(),t.g.getDate()+(t.after?2:1)+hjShift,12);return occH(t.hj,hijriOf(nx)).map(o=>`<div class="occ-l">${occDot(o.k)}${esc(o.t)}</div>`).join("")})()}</div><button type="button" class="act" data-act="calopen">${I.cal}<span>${L().calOpen}</span></button></div>${t.after&&t.hj?`<p class="fine">${L().calAfter}</p>`:""}`;
 }
 function monthHijriLabel(y,m){
   const a=hjAt(y,m,1),b=hjAt(y,m,new Date(y,m+1,0).getDate());
@@ -1142,11 +1149,11 @@ function drawCal(){
   const evs=[];
   for(let d=1;d<=days;d++){
     const h=hjAt(y,m,d),dow=noon(y,m,d).getDay();
-    const key=h?h.m+"/"+h.d:"",ev=OCC[key];
-    if(ev)evs.push({d,h,t:ev[ar?0:1]});
+    const oc=occH(h,h?hjAt(y,m,d+1):null),ev=oc.length?oc:null;
+    oc.forEach(o=>evs.push({d,h,t:o.t,k:o.k}));
     const isT=y===n.getFullYear()&&m===n.getMonth()&&d===n.getDate();
     const ens=entriesOn(y,m,d),mk=marksOf(ens);
-    cells+=`<button type="button" data-act="calday" data-d="${d}" class="c${dow===5?" fri":""}${isT?" td":""}${ev?" ev":""}${h&&h.d===1?" h1":""}${ens.length?" hasn":""}"><b>${nLbl(d)}</b>${h?`<i>${nLbl(h.d)}</i>`:""}${mk.length?`<s class="mk" aria-hidden="true">${mk.map(k=>`<span class="mk-${k}">${markSym(k)}</span>`).join("")}</s>`:""}</button>`;
+    cells+=`<button type="button" data-act="calday" data-d="${d}" class="c${dow===5?" fri":""}${isT?" td":""}${ev?" ev"+(ev.some(o=>o.k!=="h")?"":" evh"):""}${h&&h.d===1?" h1":""}${ens.length?" hasn":""}"><b>${nLbl(d)}</b>${h?`<i>${nLbl(h.d)}</i>`:""}${mk.length?`<s class="mk" aria-hidden="true">${mk.map(k=>`<span class="mk-${k}">${markSym(k)}</span>`).join("")}</s>`:""}</button>`;
   }
   const starts=[];
   for(let d=1;d<=days;d++){const h=hjAt(y,m,d);if(h&&h.d===1)starts.push(nLbl(1)+" "+(ar?HM_AR[h.m-1]:HM_FR[h.m-1])+" "+(ar?AR(h.y):h.y)+" ← "+nLbl(d)+" "+(ar?GM_LV[m]:new Intl.DateTimeFormat("fr-FR",{month:"long"}).format(noon(y,m,1))))}
@@ -1158,10 +1165,10 @@ function drawCal(){
     <div class="cgrid">${wd.map(w=>`<div class="w">${w}</div>`).join("")}${cells}</div>
     ${starts.length?`<p class="fine">${starts.map(esc).join(" · ")}</p>`:""}
     <h2>${L().calEvents}</h2>
-    ${evs.length?`<div class="favs-l">${evs.map(e=>`<div class="fav-i"><span class="t" style="flex:1">${esc(e.t)}</span><span class="s" style="flex:none">${nLbl(e.d)} ${esc(ar?GM_LV[m]:new Intl.DateTimeFormat("fr-FR",{month:"short"}).format(noon(y,m,1)))}</span></div>`).join("")}</div>`:`<p class="fine">${L().calNoEv}</p>`}
+    ${evs.length?`<div class="favs-l">${evs.map(e=>`<div class="fav-i"><span class="t" style="flex:1">${occDot(e.k)}${esc(e.t)}</span><span class="s" style="flex:none">${nLbl(e.d)} ${esc(ar?GM_LV[m]:new Intl.DateTimeFormat("fr-FR",{month:"short"}).format(noon(y,m,1)))}</span></div>`).join("")}</div>`:`<p class="fine">${L().calNoEv}</p>`}
     <div class="rep-row"><span>${L().hjAdj}</span><button type="button" class="chip" data-act="hjminus" aria-label="−">−</button><b style="min-width:2ch;text-align:center">${hjShift>0?"+":""}${nLbl(hjShift)}</b><button type="button" class="chip" data-act="hjplus" aria-label="+">+</button></div>
     <div class="rep-row"><button type="button" class="chip" data-act="hjmag" aria-pressed="${hjMag}">${L().hjMag}</button>${prayerT?"":`<span>${L().hjMagNeed}</span>`}</div>
-    <p class="fine">${L().calNote}</p>
+    <p class="fine">${L().occSrc}</p><p class="fine">${L().calNote}</p>
     <div class="acts"><button type="button" class="act" data-act="caltoday">${L().calToday}</button></div>
     <button type="button" class="btn-close" data-close="1">${L().close}</button></div>`;
 }
@@ -1252,7 +1259,7 @@ function drawDay(){
       <div class="acts"><button type="button" class="act on" data-act="cnsave">${L().noteSave}</button><button type="button" class="act" data-act="cncancel">${L().noteCancel}</button></div></div>`
     :`<div class="acts"><button type="button" class="act on" data-act="cnnew">${I.star2}<span>${L().noteNew}</span></button></div>`;
   $("sheetHost").innerHTML=`<div class="scrim" data-close="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${L().noteTitle}">
-    <div class="grab"></div><div class="cal-g">${esc(dayLabel(y,m,d))}</div>${list}${form}
+    <div class="grab"></div><div class="cal-g">${esc(dayLabel(y,m,d))}</div>${occOn(y,m,d).map(o=>`<div class="occ-l">${occDot(o.k)}${esc(o.t)}</div>`).join("")}${list}${form}
     <button type="button" class="linkbtn" data-act="cnback">${L().noteBack}</button>
     <button type="button" class="btn-close" data-close="1">${L().close}</button></div>`;
   if(f){const t=$("cnNote");t&&t.focus()}
