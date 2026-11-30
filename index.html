@@ -917,42 +917,110 @@ function paintDaily(){
 /* ---------- مواقيت الصلاة ---------- */
 let prayerT=null,prayerErr=false,prayerBusy=false,prayerTimer=0;
 function prayerHtml(){return `<section class="card" id="prayer"></section>`}
-async function getTimings(){
-  const pc=store.get("pc",null);if(!pc)return null;
-  const dk=dayKey(),c=store.get("pt",null);
-  if(c&&c.d===dk&&c.lat===pc.lat&&c.lon===pc.lon)return c.t;
-  const d=new Date(),ds=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
-  try{
-    const r=await fetch(`https://api.aladhan.com/v1/timings/${ds}?latitude=${pc.lat}&longitude=${pc.lon}`);
-    if(!r.ok)throw new Error("http "+r.status);
-    const j=await r.json(),t={};
-    for(const k of ["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"])t[k]=String(j.data.timings[k]).slice(0,5);
-    store.set("pt",{d:dk,lat:pc.lat,lon:pc.lon,t});return t;
-  }catch(e){if(c&&c.t)return c.t;throw e}
+/* محرّك حساب المواقيت (خوارزمية PrayTimes) — يعمل محليًا بلا إنترنت */
+const PT={
+  rad:d=>d*Math.PI/180,deg:r=>r*180/Math.PI,
+  sin(d){return Math.sin(this.rad(d))},cos(d){return Math.cos(this.rad(d))},tan(d){return Math.tan(this.rad(d))},
+  asin(x){return this.deg(Math.asin(x))},acos(x){return this.deg(Math.acos(x))},atan2(y,x){return this.deg(Math.atan2(y,x))},acot(x){return this.deg(Math.atan(1/x))},
+  fix(a,m){a=a-m*Math.floor(a/m);return a<0?a+m:a},
+  jd(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5},
+  sunPos(jd){
+    const D=jd-2451545.0,g=this.fix(357.529+0.98560028*D,360),q=this.fix(280.459+0.98564736*D,360);
+    const L=this.fix(q+1.915*this.sin(g)+0.020*this.sin(2*g),360),e=23.439-0.00000036*D;
+    const RA=this.fix(this.atan2(this.cos(e)*this.sin(L),this.cos(L)),360)/15;
+    return{decl:this.asin(this.sin(e)*this.sin(L)),eqt:q/15-RA>12?q/15-RA-24:(q/15-RA<-12?q/15-RA+24:q/15-RA)};
+  }
+};
+/* angles: {fajr, sobh, maghrib, isha, imsakMin, asrFactor, dhuhrMin, riseSet} — الزوايا بالدرجات تحت الأفق */
+function computeTimes(y,m,d,lat,lon,tz,P){
+  const jdBase=PT.jd(y,m,d)-lon/(15*24);
+  const at=(h)=>PT.sunPos(jdBase+h/24);
+  const noonOf=h=>12-at(h).eqt;                       // الظهيرة الشمسية (ساعات محلية شمسية)
+  const angleTime=(ang,h,ccw)=>{const dc=at(h).decl,v=(-PT.sin(ang)-PT.sin(dc)*PT.sin(lat))/(PT.cos(dc)*PT.cos(lat));if(v<-1||v>1)return NaN;return noonOf(h)+(ccw?-1:1)*PT.acos(v)/15};
+  const asrTime=(f,h)=>{const dc=at(h).decl,ang=-PT.acot(f+PT.tan(Math.abs(lat-dc)));return angleTime(ang,h,false)};
+  let t={fajr:5,sunrise:6,dhuhr:12,asr:13,sunset:18,maghrib:18,isha:18};
+  for(let i=0;i<2;i++){
+    t={fajr:angleTime(P.fajr,t.fajr,true),sobh:angleTime(P.sobh,t.fajr,true),sunrise:angleTime(P.riseSet,t.sunrise,true),
+       dhuhr:noonOf(t.dhuhr),asr:asrTime(P.asrFactor,t.asr),sunset:angleTime(P.riseSet,t.sunset,false),
+       maghrib:angleTime(P.maghrib,t.maghrib,false),isha:angleTime(P.isha,t.isha,false)};
+  }
+  const off=tz-lon/15,out={};
+  for(const k in t)out[k]=t[k]+off;
+  out.imsak=out.fajr-P.imsakMin/60;
+  out.zawal=out.dhuhr;                 // الزوال
+  out.dhuhr=out.zawal+P.dhuhrMin/60;   // أذان الظهر
+  const night=(out.fajr+24)-out.sunset;
+  out.midnight=out.sunset+night/2;     // منتصف الليل الشرعي: الغروب → الفجر
+  out.sahar=out.sunset+night*2/3;      // السحر: بداية الثلث الأخير
+  return out;
 }
+const fmtHM=h=>{if(!isFinite(h))return"--:--";h=PT.fix(h,24);let m=Math.round(h*60);const H=Math.floor(m/60)%24,M=m%60;return String(H).padStart(2,"0")+":"+String(M).padStart(2,"0")};
+
+/* ---------- طرق الحساب ---------- */
+const PM={
+  najaf:{fajr:18,sobh:15,maghrib:"lat",isha:15,imsakMin:5,asrFactor:1,dhuhrMin:2,riseSet:0.833},
+  jafari:{fajr:16,sobh:16,maghrib:4,isha:14,imsakMin:10,asrFactor:1,dhuhrMin:2,riseSet:0.833},
+  mwl:{fajr:18,sobh:18,maghrib:0.833,isha:17,imsakMin:10,asrFactor:1,dhuhrMin:0,riseSet:0.833}
+};
+const PM_KEYS=["najaf","jafari","mwl"];
+// زاوية المغرب (زوال الحمرة المشرقية) تنخفض قليلًا مع خط العرض؛ مضبوطة على ثلاث مدن
+const maghribLat=lat=>4-0.6*Math.min(1,Math.max(0,(Math.abs(lat)-5)/27));
+let pMethod=store.get("pm","najaf");if(!PM[pMethod])pMethod="najaf";
+Object.assign(T.ar,{
+  pm:{najaf:"النجف / الصائغ",jafari:"الجعفري (قم)",mwl:"رابطة العالم"},
+  pmNote:{najaf:"الفجر ١٨° · الصبح ١٥° · المغرب ٤° تقريبًا · العشاء ١٥°",jafari:"الفجر ١٦° · المغرب ٤° · العشاء ١٤°",mwl:"الفجر ١٨° · العشاء ١٧°"},
+  pCalc:"محسوبة على جهازك بلا إنترنت، وقد تختلف دقيقة أو دقيقتين عن الجداول الرسمية."
+});
+Object.assign(T.fr,{
+  pm:{najaf:"Najaf / Sayegh",jafari:"Jaafarite (Qom)",mwl:"Ligue islamique mondiale"},
+  pmNote:{najaf:"Fajr 18° · Sobh 15° · Maghrib ≈ 4° · Isha 15°",jafari:"Fajr 16° · Maghrib 4° · Isha 14°",mwl:"Fajr 18° · Isha 17°"},
+  pCalc:"Calculés sur votre appareil, sans Internet ; l'écart avec les tables officielles peut atteindre une ou deux minutes."
+});
+Object.assign(T.ar.pn,{Imsak:"الإمساك",Sobh:"صلاة الصبح",Midnight:"منتصف الليل",Sahar:"السحر"});
+Object.assign(T.fr.pn,{Imsak:"Imsak",Sobh:"Prière du Sobh",Midnight:"Minuit légal",Sahar:"Dernier tiers de la nuit"});
+T.ar.prayerNote="";T.fr.prayerNote="";
+const PT_OK=s=>/^\d\d:\d\d$/.test(s||"");
+function calcPrayer(){
+  const pc=store.get("pc",null);if(!pc)return null;
+  const d=new Date(),tz=-d.getTimezoneOffset()/60,P=PM[pMethod]||PM.najaf;
+  const r=computeTimes(d.getFullYear(),d.getMonth()+1,d.getDate(),pc.lat,pc.lon,tz,Object.assign({},P,{maghrib:P.maghrib==="lat"?maghribLat(pc.lat):P.maghrib}));
+  const f=fmtHM;
+  return{Fajr:f(r.fajr),Sunrise:f(r.sunrise),Dhuhr:f(r.dhuhr),Asr:f(r.asr),Maghrib:f(r.maghrib),Isha:f(r.isha),Imsak:f(r.imsak),Sobh:f(r.sobh),Midnight:f(r.midnight),Sahar:f(r.sahar)};
+}
+async function getTimings(){const t=calcPrayer();if(!t||!PT_OK(t.Fajr)&&!PT_OK(t.Dhuhr))throw new Error("no times");return t}
 function nextPrayer(t){
   const now=new Date(),at=k=>{const[h,m]=t[k].split(":").map(Number);const d=new Date();d.setHours(h,m,0,0);return d};
-  for(const k of ["Fajr","Dhuhr","Asr","Maghrib","Isha"]){const d=at(k);if(d>now)return{k,d}}
-  const d=at("Fajr");d.setDate(d.getDate()+1);return{k:"Fajr",d};
+  const ks=["Fajr","Dhuhr","Asr","Maghrib","Isha"].filter(k=>PT_OK(t[k]));
+  for(const k of ks){const d=at(k);if(d>now)return{k,d}}
+  const k=ks[0]||"Fajr",d=PT_OK(t[k])?at(k):new Date();d.setDate(d.getDate()+1);return{k,d};
 }
 function paintPrayer(){
   const el=$("prayer");if(!el)return;
-  const h=`<div class="card-h"><b>${L().prayer}</b>${store.get("pc",null)?`<button type="button" class="linkbtn" data-act="prayeroff">${L().prayerOff}</button>`:""}</div>`;
-  if(!store.get("pc",null)){el.innerHTML=h+`<button type="button" class="resume-ay" data-act="prayeron">${L().prayerEnable}</button>`;return}
+  const pcs=store.get("pc",null);
+  const h=`<div class="card-h"><b>${L().prayer}</b>${pcs?`<button type="button" class="linkbtn" data-act="prayeroff">${L().prayerOff}</button>`:""}</div>`;
+  if(!pcs){el.innerHTML=h+`<button type="button" class="resume-ay" data-act="prayeron">${L().prayerEnable}</button>`;return}
   if(prayerErr){el.innerHTML=h+`<p class="fine">${L().prayerErr}</p><button type="button" class="linkbtn" data-act="prayerretry">${L().retry}</button>`;return}
   if(!prayerT){el.innerHTML=h+`<p class="fine">${L().loading}</p>`;return}
-  const nx=nextPrayer(prayerT),mins=Math.max(0,Math.round((nx.d-new Date())/6e4)),hh=Math.floor(mins/60),mm=mins%60;
+  const nx=nextPrayer(prayerT),mins=Math.max(0,Math.round((nx.d-new Date())/6e4)),hh=Math.floor(mins/60),mm=mins%60,tm=k=>PT_OK(prayerT[k])?nLbl(prayerT[k]):"—";
   el.innerHTML=h+`<div class="kh-row"><span>${L().prayerNext}: <b>${L().pn[nx.k]}</b></span><span>${L().prayerIn(hh,mm)}</span></div>
-    <div class="pr-grid">${["Fajr","Dhuhr","Asr","Maghrib","Isha"].map(k=>`<div class="${k===nx.k?"nx":""}">${L().pn[k]}<b dir="ltr">${nLbl(prayerT[k])}</b></div>`).join("")}</div>
-    <p class="fine">${L().pn.Sunrise} <bdi dir="ltr">${nLbl(prayerT.Sunrise)}</bdi> · ${L().prayerNote}</p>`;
+    <div class="pr-grid">${["Fajr","Dhuhr","Asr","Maghrib","Isha"].map(k=>`<div class="${k===nx.k?"nx":""}">${L().pn[k]}<b dir="ltr">${tm(k)}</b></div>`).join("")}</div>
+    <p class="fine">${["Imsak","Sobh","Sunrise","Midnight","Sahar"].map(k=>`${L().pn[k]} <bdi dir="ltr">${tm(k)}</bdi>`).join(" · ")}</p>
+    <div class="chips">${PM_KEYS.map(k=>`<button type="button" class="chip" data-act="pmethod" data-v="${k}" aria-pressed="${k===pMethod}">${L().pm[k]}</button>`).join("")}</div>
+    <p class="fine">${L().pmNote[pMethod]} · ${L().pCalc}</p>`;
 }
+document.addEventListener("click",e=>{
+  const b=e.target.closest('[data-act="pmethod"]');if(!b)return;
+  pMethod=b.dataset.v;store.set("pm",pMethod);
+  try{prayerT=calcPrayer()}catch(err){prayerErr=true}
+  paintPrayer();paintCal();
+});
 async function startPrayer(){
   clearInterval(prayerTimer);paintPrayer();
   if(!store.get("pc",null))return;
   prayerErr=false;
   try{prayerT=await getTimings()}catch(e){prayerErr=true}
   paintPrayer();paintCal();
-  prayerTimer=setInterval(()=>{if(!$("prayer")){clearInterval(prayerTimer);return}paintPrayer()},30000);
+  prayerTimer=setInterval(()=>{if(!$("prayer")){clearInterval(prayerTimer);return}prayerT=calcPrayer()||prayerT;paintPrayer()},30000);
 }
 function askLocation(){
   if(!navigator.geolocation){toast(L().prayerDeny);return}
