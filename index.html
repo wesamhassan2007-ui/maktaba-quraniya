@@ -323,6 +323,23 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .th-ramadan{--surface:#0E1A32;--card:#152443;--soft:#1F2F52;--line:#2A3D66;--ink:#E4EAF6;--muted:#9AA9C8;--tr:#BAC6DE;--accent:#E0B45A;--accent-ink:#1A1204;--accent-text:#EAC77A;--gold:#E0B45A}
 .sheet.th .grab{background:var(--line)}
 .th .cal-g,.th h2,.th .label{color:var(--ink)}
+/* ===== القبلة ===== */
+.qb-sum{display:flex;align-items:center;gap:14px}
+.qb-deg{font-size:2.3rem;font-weight:700;color:var(--gold);line-height:1}
+.qb-wrap{position:relative;width:min(300px,82vw);aspect-ratio:1;margin:18px auto 8px}
+.qb-dial{width:100%;height:100%;transition:transform .25s ease-out}
+.qb-svg{width:100%;height:100%;display:block}
+.qb-lubber{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:14px solid var(--ink);z-index:2}
+.qb-wrap.ok .qb-svg circle:first-child{stroke:#2EAD63;stroke-width:6}
+.qb-wrap.ok .qb-arrow{fill:#2EAD63}
+.qb-wrap.ok .qb-lubber{border-top-color:#2EAD63}
+.qb-st{text-align:center;font-weight:700;min-height:1.6em;color:var(--accent-text)}
+.qb-wrap.ok~.qb-st{color:#2EAD63}
+.qb-map{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);margin:8px auto;max-width:100%;background:#AAD3DF}
+.qb-map img{position:absolute;width:256px;height:256px;max-width:none}
+.qb-att{position:absolute;bottom:2px;right:4px;font-size:10px;background:rgba(255,255,255,.8);color:#333;padding:0 4px;border-radius:4px}
+.qb-merr{display:none;position:absolute;inset:auto 0 40%;text-align:center;color:#333;font-size:.85rem}
+.qb-map.err .qb-merr{display:block}
 </style>
 </head>
 <body>
@@ -1066,7 +1083,7 @@ async function startPrayer(){
 }
 function askLocation(){
   if(!navigator.geolocation){toast(L().prayerDeny);return}
-  navigator.geolocation.getCurrentPosition(p=>{store.set("pc",{lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)});prayerT=null;startPrayer()},()=>toast(L().prayerDeny),{timeout:12000,maximumAge:36e5});
+  navigator.geolocation.getCurrentPosition(p=>{store.set("pc",{lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)});store.set("pcm",{src:"gps",name:"",t:Date.now()});prayerT=null;startPrayer();paintQibla()},()=>toast(L().prayerDeny),{timeout:12000,maximumAge:36e5});
 }
 
 /* ---------- التثبيت ---------- */
@@ -1492,9 +1509,192 @@ document.addEventListener("click",e=>{
   }
 });
 
+/* ---------- القبلة والبوصلة ---------- */
+Object.assign(T.ar,{
+  qbTitle:"اتجاه القبلة",qbIntro:"اعرف اتجاه القبلة من أي مكان في العالم، بإنترنت أو بدونه.",qbOpen:"البوصلة",
+  qbFrom:"من الشمال",qbKm:"كم عن مكة المكرمة",qbLocNet:"عبر الإنترنت",qbLocGps:"عبر التلفون (GPS)",
+  qbNetHint:"يحدّد مدينتك تقريبًا من الاتصال، ويحتاج إنترنت.",qbGpsHint:"يحدّد موقعك بدقة من الأقمار الصناعية ويعمل بلا إنترنت، بشرط أن يكون الموقع (اللوكيشن) مفعّلًا في إعدادات التلفون. قد يأخذ دقيقة بلا إنترنت، ويلتقط أفضل في مكان مفتوح أو قرب النافذة.",
+  qbSaved:"الموقع المحفوظ",qbSrcNet:"عبر الإنترنت",qbSrcGps:"عبر GPS",qbNoLoc:"اختر طريقة لتحديد موقعك.",
+  qbWait:"جارٍ تحديد الموقع…",qbGpsFail:"تعذّر تحديد الموقع. تأكّد أن اللوكيشن مفعّل في إعدادات التلفون وأن الموقع مسموح له.",qbNetFail:"تعذّر تحديد الموقع عبر الإنترنت. تأكّد من الاتصال أو استعمل GPS.",
+  qbStart:"تفعيل البوصلة",qbNoSensor:"لا يتوفّر حسّاس الاتجاه في هذا الجهاز. استعمل الزاوية المكتوبة: وجّه نفسك إليها من جهة الشمال.",
+  qbAligned:"أنت باتجاه القبلة",qbTurnR:n=>"استدر يمينًا "+AR(n)+"°",qbTurnL:n=>"استدر يسارًا "+AR(n)+"°",qbHold:"أمسك الهاتف أفقيًا وأعلاه أمامك.",
+  qbCalib:"إن بدا الاتجاه غير دقيق فحرّك الهاتف على شكل رقم ٨ لمعايرة البوصلة، وابتعد عن المعادن والمغناطيس.",
+  qbPlane:"في الطائرة: يتشوّش حسّاس الاتجاه بسبب المعادن، فاعتمد على الزاوية المكتوبة وقارنها باتجاه الطائرة على شاشة الرحلة، واضغط «عبر التلفون» من حين لآخر لتحديث الموقع.",
+  qbMap:"عرض الخريطة",qbMapNeed:"الخريطة تحتاج اتصالًا بالإنترنت.",qbDeny:"لم يُسمح بالوصول إلى حسّاس الاتجاه.",qbMecca:"مكة المكرمة",
+  qbDir:["شمال","شمال شرق","شرق","جنوب شرق","جنوب","جنوب غرب","غرب","شمال غرب"],qbCard:["شمال","شرق","جنوب","غرب"]
+});
+Object.assign(T.fr,{
+  qbTitle:"Direction de la Qibla",qbIntro:"Trouvez la direction de la Qibla partout dans le monde, avec ou sans internet.",qbOpen:"Boussole",
+  qbFrom:"depuis le nord",qbKm:"km de La Mecque",qbLocNet:"Par internet",qbLocGps:"Par le téléphone (GPS)",
+  qbNetHint:"Situe votre ville approximativement via la connexion ; nécessite internet.",qbGpsHint:"Position précise par satellite, fonctionne sans internet, à condition que la localisation soit activée dans les réglages du téléphone. Sans internet, cela peut prendre une minute ; meilleure réception à découvert ou près d'une fenêtre.",
+  qbSaved:"Position enregistrée",qbSrcNet:"par internet",qbSrcGps:"par GPS",qbNoLoc:"Choisissez comment déterminer votre position.",
+  qbWait:"Localisation en cours…",qbGpsFail:"Impossible de vous localiser. Vérifiez que la localisation est activée et autorisée pour ce site.",qbNetFail:"Localisation par internet impossible. Vérifiez la connexion ou utilisez le GPS.",
+  qbStart:"Activer la boussole",qbNoSensor:"Pas de capteur d'orientation sur cet appareil. Utilisez l'angle indiqué, mesuré depuis le nord.",
+  qbAligned:"Vous êtes face à la Qibla",qbTurnR:n=>"Tournez à droite de "+n+"°",qbTurnL:n=>"Tournez à gauche de "+n+"°",qbHold:"Tenez le téléphone à plat, le haut devant vous.",
+  qbCalib:"Si la direction semble imprécise, décrivez un 8 avec le téléphone pour calibrer la boussole, loin des métaux et aimants.",
+  qbPlane:"En avion : le capteur est perturbé par le métal ; fiez-vous à l'angle indiqué et comparez-le au cap affiché sur l'écran de vol. Touchez « Par le téléphone » de temps en temps pour mettre à jour la position.",
+  qbMap:"Afficher la carte",qbMapNeed:"La carte nécessite une connexion internet.",qbDeny:"Accès au capteur d'orientation refusé.",qbMecca:"La Mecque",
+  qbDir:["nord","nord-est","est","sud-est","sud","sud-ouest","ouest","nord-ouest"],qbCard:["N","E","S","O"]
+});
+const KAABA={lat:21.422487,lon:39.826206};
+const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;
+function qiblaOf(lat,lon){
+  const p1=rad(lat),p2=rad(KAABA.lat),dl=rad(KAABA.lon-lon);
+  const b=(deg(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl)))+360)%360;
+  const a=Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2,km=2*6371*Math.asin(Math.min(1,Math.sqrt(a)));
+  return{b,km};
+}
+const qbDirName=b=>L().qbDir[Math.round(b/45)%8];
+const qbFmtKm=km=>isAr()?AR(Math.round(km).toLocaleString("en").replace(/,/g,"٬")):Math.round(km).toLocaleString("fr-FR");
+let qbHead=null,qbOn=false,qbAl=false,qbRot=0,qbBusy="",qbSensorT=0;
+const qbLoc=()=>{const pc=store.get("pc",null);if(!pc||!isFinite(pc.lat))return null;return Object.assign({},pc,store.get("pcm",{}))};
+function qbSet(lat,lon,src,name){
+  store.set("pc",{lat:+(+lat).toFixed(2),lon:+(+lon).toFixed(2)});store.set("pcm",{src,name:name||"",t:Date.now()});
+  try{prayerT=null;startPrayer()}catch(e){}
+  paintQibla();if($("qbDial"))drawQibla();
+}
+/* ----- بطاقة الرئيسية ----- */
+function qiblaHtml(){return `<section class="card" id="qiblaCard"></section>`}
+function paintQibla(){
+  const el=$("qiblaCard");if(!el)return;const loc=qbLoc();
+  const ico=`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor"/></svg>`;
+  if(!loc){el.innerHTML=`<div class="card-h"><b>${L().qbTitle}</b></div><p class="fine">${L().qbIntro}</p><div class="acts"><button type="button" class="act on" data-act="qbopen">${ico}<span>${L().qbOpen}</span></button></div>`;return}
+  const q=qiblaOf(loc.lat,loc.lon);
+  el.innerHTML=`<div class="card-h"><b>${L().qbTitle}</b>${loc.name?`<span class="badge">${esc(loc.name)}</span>`:""}</div>
+    <div class="qb-sum"><span class="qb-deg">${nLbl(Math.round(q.b))}°</span><span class="fine">${L().qbFrom} (${qbDirName(q.b)})<br>${qbFmtKm(q.km)} ${L().qbKm}</span></div>
+    <div class="acts"><button type="button" class="act on" data-act="qbopen">${ico}<span>${L().qbOpen}</span></button></div>`;
+}
+/* ----- رسم البوصلة ----- */
+function qbDialSvg(b){
+  const C=150,R=132,ticks=[];
+  for(let a=0;a<360;a+=5){const big=a%30===0,r1=R-(big?14:7),x1=C+r1*Math.sin(rad(a)),y1=C-r1*Math.cos(rad(a)),x2=C+R*Math.sin(rad(a)),y2=C-R*Math.cos(rad(a));ticks.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--gold)" stroke-width="${big?2:1}" opacity="${big?1:.55}"/>`)}
+  const lbl=L().qbCard.map((t,i)=>{const a=i*90,r=R-34;return `<text x="${(C+r*Math.sin(rad(a))).toFixed(1)}" y="${(C-r*Math.cos(rad(a))).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${isAr()?15:18}" font-weight="700" fill="${i===0?"#C0392B":"var(--ink)"}" transform="rotate(${a} ${(C+r*Math.sin(rad(a))).toFixed(1)} ${(C-r*Math.cos(rad(a))).toFixed(1)})">${t}</text>`}).join("");
+  const star=(r,rot)=>`<rect x="${C-r}" y="${C-r}" width="${2*r}" height="${2*r}" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".45" transform="rotate(${rot} ${C} ${C})"/>`;
+  const kx=C+(R-58)*Math.sin(rad(b)),ky=C-(R-58)*Math.cos(rad(b));
+  return `<svg viewBox="0 0 300 300" class="qb-svg" aria-hidden="true">
+    <circle cx="${C}" cy="${C}" r="${R+10}" fill="var(--deep)" stroke="var(--gold)" stroke-width="3"/>
+    <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="var(--gold)" stroke-width="1"/>
+    ${ticks.join("")}${star(70,0)}${star(70,45)}
+    <circle cx="${C}" cy="${C}" r="74" fill="none" stroke="var(--gold)" stroke-width=".8" opacity=".5"/>
+    ${lbl}
+    <g transform="rotate(${b.toFixed(1)} ${C} ${C})">
+      <path d="M${C} ${C+38} L${C-9} ${C} L${C} ${C-(R-70)} L${C+9} ${C} Z" fill="var(--gold)" class="qb-arrow"/>
+      <path d="M${C} ${C+38} L${C-9} ${C} L${C} ${C} Z" fill="#000" opacity=".2"/>
+    </g>
+    <g transform="translate(${kx.toFixed(1)} ${ky.toFixed(1)})"><rect x="-11" y="-11" width="22" height="22" rx="2" fill="#111" stroke="var(--gold)" stroke-width="1.5"/><rect x="-11" y="-5" width="22" height="3.5" fill="var(--gold)"/></g>
+    <circle cx="${C}" cy="${C}" r="7" fill="var(--gold)" stroke="var(--deep)" stroke-width="2"/>
+  </svg>`;
+}
+function drawQibla(){
+  const loc=qbLoc(),q=loc?qiblaOf(loc.lat,loc.lon):null;
+  const when=loc&&loc.t?new Intl.DateTimeFormat(isAr()?"ar-u-nu-arab":"fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}).format(new Date(loc.t)):"";
+  const locLine=loc?`<p class="fine"><b>${L().qbSaved}:</b> ${loc.name?esc(loc.name)+" · ":""}${nLbl(loc.lat)}, ${nLbl(loc.lon)}${loc.src?" · "+(loc.src==="gps"?L().qbSrcGps:L().qbSrcNet):""}${when?" · "+when:""}</p>`:`<p class="fine">${L().qbNoLoc}</p>`;
+  $("sheetHost").innerHTML=`<div class="scrim" data-close="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${L().qbTitle}"><div class="grab"></div>
+    <h2 class="qt">${L().qbTitle}</h2>
+    ${q?`<div class="qb-wrap"><div class="qb-lubber" aria-hidden="true"></div><div id="qbDial" class="qb-dial" style="transform:rotate(${-qbRot}deg)">${qbDialSvg(q.b)}</div></div>
+      <div class="qb-sum" style="justify-content:center"><span class="qb-deg">${nLbl(Math.round(q.b))}°</span><span class="fine">${L().qbFrom} (${qbDirName(q.b)})<br>${qbFmtKm(q.km)} ${L().qbKm}</span></div>
+      <p id="qbSt" class="qb-st" aria-live="polite">${qbOn?"":L().qbHold}</p>
+      ${qbOn?"":`<div class="acts" style="justify-content:center"><button type="button" class="act on" data-act="qbcomp">${L().qbStart}</button></div>`}`:""}
+    ${locLine}
+    <div class="acts"><button type="button" class="act${qbBusy==="net"?" on":""}" data-act="qbnet">${L().qbLocNet}</button><button type="button" class="act${qbBusy==="gps"?" on":""}" data-act="qbgps">${L().qbLocGps}</button></div>
+    ${qbBusy?`<p class="fine">${L().qbWait}</p>`:""}
+    <p class="fine">• ${L().qbNetHint}<br>• ${L().qbGpsHint}</p>
+    ${q?`<div id="qbMapBox"><div class="acts"><button type="button" class="act" data-act="qbmap">${L().qbMap}</button></div></div>`:""}
+    ${q?`<p class="fine">${L().qbCalib}</p><p class="fine">${L().qbPlane}</p>`:""}
+    <button type="button" class="btn-close" data-close="1">${L().close}</button></div>`;
+  if(qbOn)qbNeedle();
+}
+/* ----- الحسّاس ----- */
+function qbOri(e){
+  let h=null;
+  if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+  else if(e.alpha!=null&&(e.absolute||e.type==="deviceorientationabsolute"))h=360-e.alpha;
+  if(h==null)return;
+  const so=(screen.orientation&&screen.orientation.angle)||+window.orientation||0;
+  qbHead=((h+so)%360+360)%360;qbNeedle();
+}
+function qbStop(){window.removeEventListener("deviceorientationabsolute",qbOri);window.removeEventListener("deviceorientation",qbOri);qbOn=false;qbHead=null;qbAl=false}
+function qbNeedle(){
+  const dial=$("qbDial"),st=$("qbSt");
+  if(!dial){qbStop();return}
+  const loc=qbLoc();if(!loc||qbHead==null)return;
+  let d=qbHead-qbRot;d=((d+540)%360)-180;qbRot+=d;dial.style.transform=`rotate(${-qbRot}deg)`;
+  const b=qiblaOf(loc.lat,loc.lon).b,diff=((b-qbHead+540)%360)-180,al=Math.abs(diff)<=5;
+  if(al&&!qbAl&&navigator.vibrate)try{navigator.vibrate(80)}catch(e){}
+  qbAl=al;dial.parentNode.classList.toggle("ok",al);
+  if(st)st.textContent=al?L().qbAligned:diff>0?L().qbTurnR(Math.round(diff)):L().qbTurnL(Math.round(-diff));
+}
+async function qbStart(){
+  try{
+    if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+      const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted")toast(L().qbDeny)
+    }
+  }catch(e){}
+  if(typeof DeviceOrientationEvent==="undefined"){$("qbSt")&&($("qbSt").textContent=L().qbNoSensor);return}
+  window.addEventListener("ondeviceorientationabsolute" in window?"deviceorientationabsolute":"deviceorientation",qbOri);
+  qbOn=true;const b=document.querySelector('[data-act="qbcomp"]');if(b)b.closest(".acts").remove();
+  const st=$("qbSt");if(st)st.textContent=L().qbHold;
+  clearTimeout(qbSensorT);qbSensorT=setTimeout(()=>{if(qbOn&&qbHead==null){const s=$("qbSt");if(s)s.textContent=L().qbNoSensor}},3500);
+}
+/* ----- تحديد الموقع ----- */
+async function qbNet(){
+  qbBusy="net";drawQibla();
+  const get=async(u,f)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw 0;return f(await r.json())}finally{clearTimeout(t)}};
+  let res=null;
+  try{res=await get("https://ipwho.is/",j=>j&&j.success!==false&&isFinite(j.latitude)?{lat:j.latitude,lon:j.longitude,name:[j.city,j.country].filter(Boolean).join("، ")}:null)}catch(e){}
+  if(!res)try{res=await get("https://ipapi.co/json/",j=>j&&isFinite(j.latitude)?{lat:j.latitude,lon:j.longitude,name:[j.city,j.country_name].filter(Boolean).join("، ")}:null)}catch(e){}
+  qbBusy="";
+  if(res)qbSet(res.lat,res.lon,"net",res.name);else{drawQibla();toast(L().qbNetFail)}
+}
+function qbGps(){
+  if(!navigator.geolocation){toast(L().qbGpsFail);return}
+  qbBusy="gps";drawQibla();
+  navigator.geolocation.getCurrentPosition(p=>{qbBusy="";qbSet(p.coords.latitude,p.coords.longitude,"gps","")},
+    ()=>{qbBusy="";drawQibla();toast(L().qbGpsFail)},{enableHighAccuracy:true,timeout:90000,maximumAge:0});
+}
+/* ----- الخريطة (مع إنترنت) ----- */
+function qbMap(){
+  const box=$("qbMapBox"),loc=qbLoc();if(!box||!loc)return;
+  if(navigator.onLine===false){box.innerHTML=`<p class="fine">${L().qbMapNeed}</p>`;return}
+  const W=Math.min(box.clientWidth||340,520),H=260,N=48;
+  const p1=[rad(loc.lat),rad(loc.lon)],p2=[rad(KAABA.lat),rad(KAABA.lon)];
+  const dd=2*Math.asin(Math.sqrt(Math.sin((p2[0]-p1[0])/2)**2+Math.cos(p1[0])*Math.cos(p2[0])*Math.sin((p2[1]-p1[1])/2)**2));
+  const pts=[];let prev=null;
+  for(let i=0;i<=N;i++){
+    const f=i/N;let la,lo;
+    if(dd<1e-6){la=p1[0];lo=p1[1]}else{const A=Math.sin((1-f)*dd)/Math.sin(dd),B=Math.sin(f*dd)/Math.sin(dd);
+      const x=A*Math.cos(p1[0])*Math.cos(p1[1])+B*Math.cos(p2[0])*Math.cos(p2[1]),y=A*Math.cos(p1[0])*Math.sin(p1[1])+B*Math.cos(p2[0])*Math.sin(p2[1]),z=A*Math.sin(p1[0])+B*Math.sin(p2[0]);
+      la=Math.atan2(z,Math.hypot(x,y));lo=Math.atan2(y,x)}
+    let L2=deg(lo);if(prev!=null){while(L2-prev>180)L2-=360;while(L2-prev<-180)L2+=360}prev=L2;
+    pts.push([Math.max(-84,Math.min(84,deg(la))),L2]);
+  }
+  const mx=(lo,z)=>(lo+180)/360*256*2**z,my=(la,z)=>{const s=Math.sin(rad(la));return(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*2**z};
+  let z=12;
+  for(;z>1;z--){const xs=pts.map(p=>mx(p[1],z)),ys=pts.map(p=>my(p[0],z));if(Math.max(...xs)-Math.min(...xs)<=W-60&&Math.max(...ys)-Math.min(...ys)<=H-60)break}
+  const xs=pts.map(p=>mx(p[1],z)),ys=pts.map(p=>my(p[0],z)),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2,ox=cx-W/2,oy=cy-H/2,n=2**z;
+  let tiles="";
+  for(let tx=Math.floor(ox/256);tx<=Math.floor((ox+W)/256);tx++)for(let ty=Math.max(0,Math.floor(oy/256));ty<=Math.min(n-1,Math.floor((oy+H)/256));ty++){
+    const wx=((tx%n)+n)%n;tiles+=`<img alt="" src="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" style="left:${(tx*256-ox).toFixed(0)}px;top:${(ty*256-oy).toFixed(0)}px" onerror="this.closest('.qb-map').classList.add('err')">`;
+  }
+  const line=pts.map((p,i)=>(xs[i]-ox).toFixed(1)+","+(ys[i]-oy).toFixed(1)).join(" ");
+  const a=[xs[0]-ox,ys[0]-oy],k=[xs[N]-ox,ys[N]-oy];
+  box.innerHTML=`<div class="qb-map" style="height:${H}px" dir="ltr">${tiles}<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0"><polyline points="${line}" fill="none" stroke="#C99A2E" stroke-width="3.5" stroke-dasharray="8 5" stroke-linecap="round"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="7" fill="#1E6FD9" stroke="#fff" stroke-width="2.5"/><rect x="${(k[0]-8).toFixed(1)}" y="${(k[1]-8).toFixed(1)}" width="16" height="16" rx="2" fill="#111" stroke="#C99A2E" stroke-width="2"/></svg><span class="qb-att">© OpenStreetMap</span><span class="qb-merr">${L().qbMapNeed}</span></div>`;
+  box.querySelector(".qb-map").style.width=W+"px";
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b||!/^qb/.test(b.dataset.act))return;
+  switch(b.dataset.act){
+    case "qbopen":drawQibla();break;
+    case "qbcomp":qbStart();break;
+    case "qbnet":qbNet();break;
+    case "qbgps":qbGps();break;
+    case "qbmap":qbMap();break;
+  }
+});
+
 /* ---------- تجميع الرئيسية ---------- */
-function homeCards(){return calHtml()+notesHtml()+dailyHtml()+instHtml()+khatmaHtml()+qadaHtml()+favsHtml()+prayerHtml()}
-function afterHome(){paintCal();paintNotes();paintQada();clearInterval(calTimer);calTimer=setInterval(paintCal,60000);paintKh();paintFavs();refreshInstall();loadDaily();startPrayer()}
+function homeCards(){return calHtml()+notesHtml()+dailyHtml()+instHtml()+khatmaHtml()+qadaHtml()+favsHtml()+prayerHtml()+qiblaHtml()}
+function afterHome(){paintCal();paintNotes();paintQada();paintQibla();clearInterval(calTimer);calTimer=setInterval(paintCal,60000);paintKh();paintFavs();refreshInstall();loadDaily();startPrayer()}
 function afterText(n){
   markFavs();
   const ra=routeAy();
