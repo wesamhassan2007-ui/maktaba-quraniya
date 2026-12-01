@@ -242,6 +242,9 @@ main{padding-bottom:150px}
 .pr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
 .pr-grid div{background:var(--sunk);border-radius:10px;padding:6px 2px;font-size:.75rem}
 .pr-grid div b{display:block;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+.imsak{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.imsak b{font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.imsak small{font-size:.75rem;opacity:.85;margin-inline-start:6px}
 .pr-grid .nx{background:var(--accent);color:var(--accent-ink)}
 .favs-l{display:grid;gap:6px}
 .fav-i{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
@@ -1054,6 +1057,7 @@ Object.assign(T.fr,{
   pCalc:"Calculés sur votre appareil, sans Internet ; l'écart avec les tables officielles peut atteindre une ou deux minutes."
 });
 Object.assign(T.ar.pn,{Imsak:"الإمساك",Sobh:"صلاة الصبح",Midnight:"منتصف الليل",Sahar:"السحر"});
+Object.assign(T.ar,{imsakHint:"بداية الصيام"});Object.assign(T.fr,{imsakHint:"début du jeûne"});
 Object.assign(T.fr.pn,{Imsak:"Imsak",Sobh:"Prière du Sobh",Midnight:"Minuit légal",Sahar:"Dernier tiers de la nuit"});
 T.ar.prayerNote="";T.fr.prayerNote="";
 const PT_OK=s=>/^\d\d:\d\d$/.test(s||"");
@@ -1067,9 +1071,9 @@ function calcPrayer(){
 async function getTimings(){const t=calcPrayer();if(!t||!PT_OK(t.Fajr)&&!PT_OK(t.Dhuhr))throw new Error("no times");return t}
 function nextPrayer(t){
   const now=new Date(),at=k=>{const[h,m]=t[k].split(":").map(Number);const d=new Date();d.setHours(h,m,0,0);return d};
-  const ks=["Fajr","Dhuhr","Asr","Maghrib","Isha"].filter(k=>PT_OK(t[k]));
+  const ks=["Sobh","Dhuhr","Asr","Maghrib","Isha"].filter(k=>PT_OK(t[k]));
   for(const k of ks){const d=at(k);if(d>now)return{k,d}}
-  const k=ks[0]||"Fajr",d=PT_OK(t[k])?at(k):new Date();d.setDate(d.getDate()+1);return{k,d};
+  const k=ks[0]||"Sobh",d=PT_OK(t[k])?at(k):new Date();d.setDate(d.getDate()+1);return{k,d};
 }
 function paintPrayer(){
   const el=$("prayer");if(!el)return;
@@ -1080,8 +1084,9 @@ function paintPrayer(){
   if(!prayerT){el.innerHTML=h+`<p class="fine">${L().loading}</p>`;return}
   const nx=nextPrayer(prayerT),mins=Math.max(0,Math.round((nx.d-new Date())/6e4)),hh=Math.floor(mins/60),mm=mins%60,tm=k=>PT_OK(prayerT[k])?nLbl(prayerT[k]):"—";
   el.innerHTML=h+`<div class="kh-row"><span>${L().prayerNext}: <b>${L().pn[nx.k]}</b></span><span>${L().prayerIn(hh,mm)}</span></div>
-    <div class="pr-grid">${["Fajr","Dhuhr","Asr","Maghrib","Isha"].map(k=>`<div class="${k===nx.k?"nx":""}">${L().pn[k]}<b dir="ltr">${tm(k)}</b></div>`).join("")}</div>
-    <p class="fine">${["Imsak","Sobh","Sunrise","Midnight","Sahar"].map(k=>`${L().pn[k]} <bdi dir="ltr">${tm(k)}</bdi>`).join(" · ")}</p>
+    <div class="imsak"><span>${L().pn.Imsak} <small>${L().imsakHint}</small></span><b dir="ltr">${tm("Imsak")}</b></div>
+    <div class="pr-grid">${["Sobh","Dhuhr","Asr","Maghrib","Isha"].map(k=>`<div class="${k===nx.k?"nx":""}">${L().pn[k]}<b dir="ltr">${tm(k)}</b></div>`).join("")}</div>
+    <p class="fine">${["Fajr","Sunrise","Midnight","Sahar"].map(k=>`${L().pn[k]} <bdi dir="ltr">${tm(k)}</bdi>`).join(" · ")}</p>
     <div class="chips">${PM_KEYS.map(k=>`<button type="button" class="chip" data-act="pmethod" data-v="${k}" aria-pressed="${k===pMethod}">${L().pm[k]}</button>`).join("")}</div>
     <p class="fine">${L().pmNote[pMethod]} · ${L().pCalc}</p>`;
 }
