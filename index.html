@@ -1040,21 +1040,20 @@ const fmtHM=h=>{if(!isFinite(h))return"--:--";h=PT.fix(h,24);let m=Math.round(h*
 /* ---------- طرق الحساب ---------- */
 const PM={
   najaf:{fajr:18,sobh:15,maghrib:"lat",isha:15,imsakMin:5,asrFactor:1,dhuhrMin:2,riseSet:0.833},
-  jafari:{fajr:16,sobh:16,maghrib:4,isha:14,imsakMin:10,asrFactor:1,dhuhrMin:2,riseSet:0.833},
-  mwl:{fajr:18,sobh:18,maghrib:0.833,isha:17,imsakMin:10,asrFactor:1,dhuhrMin:0,riseSet:0.833}
+  jafari:{fajr:16,sobh:16,maghrib:4,isha:14,imsakMin:10,asrFactor:1,dhuhrMin:2,riseSet:0.833}
 };
-const PM_KEYS=["najaf","jafari","mwl"];
+const PM_KEYS=["najaf","jafari"];
 // زاوية المغرب (زوال الحمرة المشرقية) تنخفض قليلًا مع خط العرض؛ مضبوطة على ثلاث مدن
 const maghribLat=lat=>4-0.6*Math.min(1,Math.max(0,(Math.abs(lat)-5)/27));
 let pMethod=store.get("pm","najaf");if(!PM[pMethod])pMethod="najaf";
 Object.assign(T.ar,{
-  pm:{najaf:"النجف / الصائغ",jafari:"الجعفري (قم)",mwl:"رابطة العالم"},
-  pmNote:{najaf:"الفجر ١٨° · الصبح ١٥° · المغرب ٤° تقريبًا · العشاء ١٥°",jafari:"الفجر ١٦° · المغرب ٤° · العشاء ١٤°",mwl:"الفجر ١٨° · العشاء ١٧°"},
+  pm:{najaf:"النجف / الصائغ",jafari:"الجعفري (قم)"},
+  pmNote:{najaf:"الفجر ١٨° · الصبح ١٥° · المغرب ٤° تقريبًا · العشاء ١٥°",jafari:"الفجر ١٦° · المغرب ٤° · العشاء ١٤°"},
   pCalc:"محسوبة على جهازك بلا إنترنت، وقد تختلف دقيقة أو دقيقتين عن الجداول الرسمية."
 });
 Object.assign(T.fr,{
-  pm:{najaf:"Najaf / Sayegh",jafari:"Jaafarite (Qom)",mwl:"Ligue islamique mondiale"},
-  pmNote:{najaf:"Fajr 18° · Sobh 15° · Maghrib ≈ 4° · Isha 15°",jafari:"Fajr 16° · Maghrib 4° · Isha 14°",mwl:"Fajr 18° · Isha 17°"},
+  pm:{najaf:"Najaf / Sayegh",jafari:"Jaafarite (Qom)"},
+  pmNote:{najaf:"Fajr 18° · Sobh 15° · Maghrib ≈ 4° · Isha 15°",jafari:"Fajr 16° · Maghrib 4° · Isha 14°"},
   pCalc:"Calculés sur votre appareil, sans Internet ; l'écart avec les tables officielles peut atteindre une ou deux minutes."
 });
 Object.assign(T.ar.pn,{Imsak:"الإمساك",Sobh:"صلاة الصبح",Midnight:"منتصف الليل",Sahar:"السحر"});
