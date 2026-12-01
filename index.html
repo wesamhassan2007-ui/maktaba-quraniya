@@ -1026,7 +1026,7 @@ function computeTimes(y,m,d,lat,lon,tz,P){
   }
   const off=tz-lon/15,out={};
   for(const k in t)out[k]=t[k]+off;
-  out.imsak=out.fajr-P.imsakMin/60;
+  out.imsak=out.fajr-P.imsakMin/60-1/60;  // دقيقة إضافية قبل الإمساك (مطابقة الصائغ)
   out.zawal=out.dhuhr;                 // الزوال
   out.dhuhr=out.zawal+P.dhuhrMin/60;   // أذان الظهر
   out.maghrib+=2/60;                   // تصحيح دقيقتين للمغرب (مطابقة الصائغ)
