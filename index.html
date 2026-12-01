@@ -1029,7 +1029,7 @@ function computeTimes(y,m,d,lat,lon,tz,P){
   out.imsak=out.fajr-P.imsakMin/60;
   out.zawal=out.dhuhr;                 // الزوال
   out.dhuhr=out.zawal+P.dhuhrMin/60;   // أذان الظهر
-  out.maghrib+=1/60;                   // تصحيح دقيقة للمغرب (مطابقة الصائغ)
+  out.maghrib+=2/60;                   // تصحيح دقيقتين للمغرب (مطابقة الصائغ)
   const night=(out.fajr+24)-out.sunset;
   out.midnight=out.sunset+night/2;     // منتصف الليل الشرعي: الغروب → الفجر
   out.sahar=out.sunset+night*2/3;      // السحر: بداية الثلث الأخير
