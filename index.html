@@ -340,6 +340,20 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .qb-att{position:absolute;bottom:2px;right:4px;font-size:10px;background:rgba(255,255,255,.8);color:#333;padding:0 4px;border-radius:4px}
 .qb-merr{display:none;position:absolute;inset:auto 0 40%;text-align:center;color:#333;font-size:.85rem}
 .qb-map.err .qb-merr{display:block}
+/* ===== زر التثبيت بالهيدر ===== */
+.ins-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold);background:var(--gold);color:#0E2A22;border-radius:999px;padding:7px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap;margin-inline-end:4px;transition:transform .15s}
+.ins-btn[hidden]{display:none}
+.ins-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:insShine 3s ease-in-out infinite;pointer-events:none}
+@keyframes insShine{0%{left:-60%}20%,100%{left:120%}}
+.ins-btn:active{transform:scale(.96)}
+.ins-btn i{font-size:16px}
+@media (max-width:430px){.ins-btn span{display:none}.ins-btn{padding:8px}}
+@media (max-width:400px){.top-actions{gap:2px}.ins-btn{margin-inline-end:0}#brandT{font-size:.95rem}}
+@media (max-width:370px){#brandT{font-size:.88rem}}
+.ios-tip{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .35s ease,padding .35s ease;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);padding:0 16px}
+.ios-tip.open{max-height:140px;opacity:1;padding:12px 16px}
+.ios-tip p{margin:0;font-size:.9rem;line-height:1.7}
+@media (prefers-reduced-motion:reduce){.ins-btn::after{animation:none}}
 </style>
 </head>
 <body>
@@ -354,8 +368,10 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
       <button type="button" class="lang-btn" id="langBtn"></button>
       <button type="button" class="top-btn" id="shareBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       <button type="button" class="top-btn" id="themeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+      <button type="button" class="ins-btn" id="instBtn" hidden aria-label=""><i class="ti ti-download" aria-hidden="true"></i><span></span></button>
     </div>
   </div>
+  <div class="ios-tip" id="iosTip" role="status"><p></p></div>
 </header>
 
 <div id="viewHead"></div>
@@ -846,6 +862,7 @@ Object.assign(T.ar,{
   prayerIn:(h,m)=>h?"بعد "+AR(h)+" س و"+AR(m)+" د":"بعد "+AR(m)+" د",prayerErr:"تعذّر تحميل المواقيت.",prayerDeny:"لم يُسمح بالوصول إلى الموقع",
   prayerNote:"المصدر: Aladhan · حسب موقعك",prayerOff:"إيقاف",
   pn:{Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"},
+  instLbl:"ثبّت التطبيق",iosTip:"على الآيفون: اضغط زر المشاركة ⬆︎ في المتصفح، ثم «إضافة إلى الشاشة الرئيسية».",
   install:"ثبّت المكتبة على هاتفك لتفتحها بنقرة وتعمل بلا إنترنت",installBtn:"تثبيت",installIos:"للتثبيت على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",dismiss:"إخفاء",
   fsDown:"تصغير الخط",fsUp:"تكبير الخط",fsDownT:"أ−",fsUpT:"أ+",
   ayPlay:"استمع للآية",ayStop:"إيقاف",ayRepeat:"التكرار",ayErr:"تعذّر تشغيل تلاوة الآية",
@@ -866,6 +883,7 @@ Object.assign(T.fr,{
   prayerIn:(h,m)=>h?"dans "+h+" h "+m+" min":"dans "+m+" min",prayerErr:"Impossible de charger les horaires.",prayerDeny:"Accès à la position refusé",
   prayerNote:"Source : Aladhan · selon votre position",prayerOff:"Désactiver",
   pn:{Fajr:"Fajr",Sunrise:"Lever du soleil",Dhuhr:"Dhuhr",Asr:"Asr",Maghrib:"Maghrib",Isha:"Isha"},
+  instLbl:"Installer l'application",iosTip:"Sur iPhone : touchez le bouton Partager ⬆︎ dans le navigateur, puis « Sur l'écran d'accueil ».",
   install:"Installez la bibliothèque sur votre téléphone : un toucher pour l'ouvrir, même sans Internet",installBtn:"Installer",installIos:"Sur iPhone : touchez le bouton Partager puis « Sur l'écran d'accueil ».",dismiss:"Masquer",
   fsDown:"Réduire la taille du texte",fsUp:"Agrandir la taille du texte",fsDownT:"A−",fsUpT:"A+",
   ayPlay:"Écouter le verset",ayStop:"Arrêter",ayRepeat:"Répétition",ayErr:"Impossible de lire la récitation du verset",
@@ -1090,12 +1108,23 @@ function askLocation(){
 let deferredInstall=null;
 const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent||"");
-function instHtml(){return `<div id="instHost"></div>`}
+function instHtml(){return ""}
 function refreshInstall(){
-  const el=$("instHost");if(!el)return;
-  if(isStandalone()||store.get("instX",false)||!(deferredInstall||isIOS())){el.innerHTML="";return}
-  el.innerHTML=`<section class="card"><p class="fine" style="font-size:.85rem;color:var(--ink)">${deferredInstall?L().install:L().installIos}</p><div class="acts">${deferredInstall?`<button type="button" class="act on" data-act="install">${L().installBtn}</button>`:""}<button type="button" class="act" data-act="instx">${L().dismiss}</button></div></section>`;
+  const b=$("instBtn");if(!b)return;
+  const show=!isStandalone()&&(!!deferredInstall||isIOS());
+  b.hidden=!show;b.querySelector("span").textContent=L().instLbl;b.setAttribute("aria-label",L().instLbl);
+  if(!show)hideIosTip();
 }
+let iosTipT=null;
+function hideIosTip(){const t=$("iosTip");if(t)t.classList.remove("open");clearTimeout(iosTipT)}
+function showIosTip(){const t=$("iosTip");if(!t)return;t.querySelector("p").textContent=L().iosTip;t.classList.add("open");clearTimeout(iosTipT);iosTipT=setTimeout(hideIosTip,10000)}
+addEventListener("DOMContentLoaded",()=>{
+  const b=$("instBtn");if(!b)return;
+  b.addEventListener("click",async()=>{
+    if(deferredInstall){const d=deferredInstall;try{d.prompt();await d.userChoice}catch(err){}deferredInstall=null;refreshInstall();return}
+    if(isIOS())showIosTip();
+  });
+});
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;refreshInstall()});
 addEventListener("appinstalled",()=>{deferredInstall=null;refreshInstall()});
 
@@ -1884,8 +1913,6 @@ document.addEventListener("click",async e=>{
     case "prayeron":askLocation();break;
     case "prayerretry":startPrayer();break;
     case "prayeroff":try{localStorage.removeItem("pc");localStorage.removeItem("pt")}catch(err){}prayerT=null;prayerErr=false;clearInterval(prayerTimer);paintPrayer();break;
-    case "install":if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(err){}deferredInstall=null;refreshInstall()}break;
-    case "instx":store.set("instX",true);refreshInstall();break;
   }
 });
 
