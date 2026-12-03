@@ -1579,7 +1579,7 @@ function qiblaOf(lat,lon){
   return{b,km};
 }
 const qbDirName=b=>L().qbDir[Math.round(b/45)%8];
-const qbFmtKm=km=>isAr()?AR(Math.round(km).toLocaleString("en").replace(/,/g,"٬")):Math.round(km).toLocaleString("fr-FR");
+const qbFmtKm=km=>new Intl.NumberFormat(isAr()?"ar-u-nu-arab":"fr-FR").format(Math.round(km));
 let qbHead=null,qbOn=false,qbAl=false,qbRot=0,qbBusy="",qbSensorT=0;
 const qbLoc=()=>{const pc=store.get("pc",null);if(!pc||!isFinite(pc.lat))return null;return Object.assign({},pc,store.get("pcm",{}))};
 function qbSet(lat,lon,src,name){
