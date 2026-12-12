@@ -452,6 +452,9 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .2s}
 .sw[aria-checked="true"]{background:var(--accent)}
 .sw[aria-checked="true"]::after{inset-inline-start:23px}
+.off-all{display:flex!important;align-items:center;justify-content:center;gap:8px;height:50px!important;font-size:1rem!important;margin-top:6px}.off-all svg{width:20px;height:20px}
+.off-alld{text-align:center;margin:6px 0 2px}.off-or{margin:14px 0 0;color:var(--muted);font-weight:600}
+.off-go2{display:block;width:100%;height:42px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}.off-go2:disabled,.off-all:disabled{opacity:.6}
 .dl-i{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .dl-i:last-of-type{border-bottom:0}
 .dl-i .x{flex:1;min-width:0}
@@ -2648,7 +2651,7 @@ Object.assign(T.ar,{
   readAll:"اقرأ الفصل كاملًا",libCont:"تابع من حيث توقفت",prevItem:"السابق",nextItem:"التالي",copyAll:"نسخ النص",copiedTxt:"نُسخ النص",
   libSearch:"ابحث في العناوين",libNone:"لا نتائج.",arOnly:"",
   srcMaf:"المصدر: مفاتيح الجنان للشيخ عباس القمي، طبعة مركز القائمية للأبحاث الكمبيوترية (أصفهان)، منشورة للنشر المجاني.",
-  srcSah:"المصدر: الصحيفة السجادية الكاملة، طبعة مركز القائمية للأبحاث الكمبيوترية (أصفهان)، منشورة للنشر المجاني.",
+  srcSah:"المصدر: الصحيفة السجادية الكاملة، طبعة مركز القائمية للأبحاث الكمبيوترية (أصفهان)، منشورة للنشر المجاني. أسماء الأدعية المختصرة من «ثبت الأبواب» في مقدّمة الصحيفة (رواية المطهري)، طبعة الأعلمي، بيروت، ص ٢٧ إلى ٣٠، والعنوان الكامل داخل كل دعاء.",
   srcNahj:"المصدر: نهج البلاغة (جمع الشريف الرضي)، طبعة مركز القائمية للأبحاث الكمبيوترية (أصفهان)، منشورة للنشر المجاني.",
   srcRepo:"النص الرقمي",
   wDay:"حكمة اليوم",wWasaya:"الوصايا",wHikam:"قصار الحكم",wMore:"عرض المزيد",hikmaN:n=>"الحكمة "+AR(n),
@@ -2669,7 +2672,7 @@ Object.assign(T.fr,{
   readAll:"Lire tout le chapitre",libCont:"Reprendre la lecture",prevItem:"Précédent",nextItem:"Suivant",copyAll:"Copier le texte",copiedTxt:"Texte copié",
   libSearch:"Rechercher dans les titres",libNone:"Aucun résultat.",arOnly:"Les textes sont en arabe (sans traduction).",
   srcMaf:"Source : Mafâtîh al-Jinân de Cheikh ʿAbbâs al-Qummî, édition du centre de recherche informatique al-Qâʾimiyya (Ispahan), publiée en libre diffusion.",
-  srcSah:"Source : As-Sahîfa as-Sajjâdiyya complète, édition du centre al-Qâʾimiyya (Ispahan), publiée en libre diffusion.",
+  srcSah:"Source : As-Sahîfa as-Sajjâdiyya complète, édition du centre al-Qâʾimiyya (Ispahan), publiée en libre diffusion. Titres abrégés tirés de la liste des chapitres donnée dans l’introduction de la Sahîfa (version d’al-Mutahharî), éd. al-Aʿlamî, Beyrouth, p. 27-30 ; le titre complet figure en tête de chaque invocation.",
   srcNahj:"Source : Nahj al-Balâgha (compilé par ash-Sharîf ar-Radî), édition du centre al-Qâʾimiyya (Ispahan), publiée en libre diffusion.",
   srcRepo:"Texte numérique",
   wDay:"Sagesse du jour",wWasaya:"Testaments",wHikam:"Sentences",wMore:"Afficher plus",hikmaN:n=>"Sentence "+n,
@@ -2748,6 +2751,10 @@ const PAGES={
     {k:"all",src:[["s",0,83]]},{k:"d",src:[["s",0,61]]},{k:"w",src:[["s",62,68]]},{k:"m",src:[["s",69,83]]}
   ]
 };
+/* أسماء أدعية الصحيفة المختصرة: من «ثبت الأبواب» في مقدّمة الصحيفة نفسها (رواية المطهري)، طبعة الأعلمي، بيروت، ص ٢٧ إلى ٣٠.
+   في هذه الطبعة دعاء زائد برقم ٤ (في ذكر آل محمد)، فرقم الثبت = رقم الطبعة ناقص واحد من الدعاء ٥ إلى ٥٥.
+   الأدعية الزائدة (٤، ٥٦–٦٢) ليست في الثبت، فاسمها عنوانها في الطبعة بعد حذف «وكان من» و«عليه السلام» فقط. */
+const SAH_S=["التحميد لله عز وجل", "الصلاة على محمد وآله", "الصلاة على حملة العرش", "دعاؤه في ذكر آل محمد عليهم السلام", "الصلاة على مصدقي الرسل", "دعاؤه لنفسه وخاصته", "دعاؤه عند الصباح والمساء", "دعاؤه في المهمات", "دعاؤه في الاستعاذة", "دعاؤه في الاشتياق", "دعاؤه في اللجأ إلى الله تعالى", "دعاؤه بخواتم الخير", "دعاؤه في الاعتراف", "دعاؤه في طلب الحوائج", "دعاؤه في الظلامات", "دعاؤه عند المرض", "دعاؤه في الاستقالة", "دعاؤه على الشيطان", "دعاؤه في المحذورات", "دعاؤه في الاستسقاء", "دعاؤه في مكارم الأخلاق", "دعاؤه إذا حزنه أمر", "دعاؤه عند الشدة", "دعاؤه بالعافية", "دعاؤه لأبويه عليهما السلام", "دعاؤه لولده عليه السلام", "دعاؤه لجيرانه وأوليائه", "دعاؤه لأهل الثغور", "دعاؤه في التفزع", "دعاؤه إذا قتر عليه الرزق", "دعاؤه في المعونة على قضاء الدين", "دعاؤه بالتوبة", "دعاؤه في صلاة الليل", "دعاؤه في الاستخارة", "دعاؤه إذا ابتلي أو رأى مبتلى بفضيحة أو بذنب", "دعاؤه في الرضا بالقضاء", "دعاؤه عند سماع الرعد", "دعاؤه في الشكر", "دعاؤه في الاعتذار", "دعاؤه في طلب العفو", "دعاؤه عند ذكر الموت", "دعاؤه في طلب الستر والوقاية", "دعاؤه عند ختمه القرآن", "دعاؤه إذا نظر إلى الهلال", "دعاؤه لدخول شهر رمضان", "دعاؤه لوداع شهر رمضان", "دعاؤه لعيد الفطر والجمعة", "دعاؤه في يوم عرفة", "دعاؤه في يوم الأضحى والجمعة", "دعاؤه في دفع كيد الأعداء", "دعاؤه في الرهبة", "دعاؤه في التضرع والاستكانة", "دعاؤه في الإلحاح", "دعاؤه في التذلل لله عز وجل", "دعاؤه في استكشاف الهموم", "دعاؤه في التسبيح", "دعاء وتمجيد له عليه السلام", "دعاؤه في ذكر آل محمد عليهم السلام", "دعاؤه في الصلاة على آدم عليه السلام", "دعاؤه في الكرب والإقالة", "دعاؤه مما يحذره ويخافه", "دعاؤه في التذلل"];
 let pgTab=store.get("pgTab",{});
 async function itemsOf(tab){
   const out=[];
@@ -2763,7 +2770,7 @@ async function itemsOf(tab){
       if(!s[2]&&ch.s.length>1)out.push({h:`#r-m-${s[1]}-a`,t:L().readAll,all:1});
     }else if(s[0]==="s"){
       const d=await getData("sahifa.json");
-      for(let i=s[1];i<=s[2]&&i<d.length;i++)out.push({h:`#r-s-${i}`,t:d[i].t.replace(/^\d+-\s*/,""),n:i<62?i+1:0});
+      for(let i=s[1];i<=s[2]&&i<d.length;i++)out.push({h:`#r-s-${i}`,t:SAH_S[i]||d[i].t.replace(/^\d+-\s*/,""),n:i<62?i+1:0});
     }
   }
   return out;
@@ -3050,14 +3057,14 @@ Object.assign(T.ar,{
   offIntro:"نزّل النصوص مرة واحدة لتعمل بلا إنترنت. التلاوات الصوتية لا تُنزَّل لأن حجمها مئات الميغابايت.",
   offQ:"نص المصحف",offQd:l=>l==="fr"?"١١٤ سورة مع ترجمة المعاني · نحو ٥ م.ب":"١١٤ سورة بالرسم العثماني · نحو ٣ م.ب",
   offT:"تفسير شُبّر",offTd:"تفسير السور كلها، مع مختصر الميزان للآيات الناقصة · نحو ٤ م.ب",offL:"الأدعية والزيارات والكتب",offLd:"مفاتيح الجنان والصحيفة ونهج البلاغة وقصص القرآن · نحو ٣ م.ب",
-  offGo:"تنزيل المحدَّد",offBusy:"جارٍ التنزيل…",offDone:"اكتمل التنزيل، يعمل الآن بلا إنترنت",offFail:n=>"تعذّر تنزيل "+AR(n)+" ملفًا، أعد المحاولة لاحقًا",
+  offAll:"نزّل كل شي",offAllD:l=>"المصحف والتفسير والأدعية والكتب وقصص القرآن وصفحة رجب والخطوط · نحو "+(l==="fr"?"١٠":"٨")+" م.ب",offOr:"أو اختر ما تريد:",offGo:"تنزيل المحدَّد",offBusy:"جارٍ التنزيل…",offDone:"اكتمل التنزيل، يعمل الآن بلا إنترنت",offFail:n=>"تعذّر تنزيل "+AR(n)+" ملفًا، أعد المحاولة لاحقًا",
   offDel:"حذف المحتوى المنزَّل",offDeleted:"حُذف المحتوى المنزَّل",offHave:"منزَّل",offNo:"ميزة التنزيل غير مدعومة في هذا المتصفح.",offUsed:s=>"حجم المحتوى المنزَّل: "+s,offNone:"لا يوجد محتوى منزَّل على هذا الجهاز."
 });
 Object.assign(T.fr,{
   offIntro:"Téléchargez les textes une fois pour les utiliser hors ligne. Les récitations audio ne sont pas téléchargées (plusieurs centaines de Mo).",
   offQ:"Texte du Coran",offQd:l=>l==="fr"?"114 sourates avec la traduction · env. 5 Mo":"114 sourates · env. 3 Mo",
   offT:"Tafsir Shubbar",offTd:"Toutes les sourates (arabe), avec Mukhtasar al-Mîzân pour les versets manquants · env. 4 Mo",offL:"Invocations, ziyârât et livres",offLd:"Mafâtîh, Sahîfa, Nahj al-Balâgha, Récits du Coran · env. 3 Mo",
-  offGo:"Télécharger la sélection",offBusy:"Téléchargement…",offDone:"Terminé : disponible hors ligne",offFail:n=>n+" fichier(s) n'ont pas pu être téléchargés, réessayez plus tard",
+  offAll:"Tout télécharger",offAllD:l=>"Coran, tafsir, invocations, livres, récits du Coran, page de Rajab et polices · env. "+(l==="fr"?"10":"8")+" Mo",offOr:"Ou choisissez :",offGo:"Télécharger la sélection",offBusy:"Téléchargement…",offDone:"Terminé : disponible hors ligne",offFail:n=>n+" fichier(s) n'ont pas pu être téléchargés, réessayez plus tard",
   offDel:"Supprimer le contenu téléchargé",offDeleted:"Contenu téléchargé supprimé",offHave:"téléchargé",offNo:"Le téléchargement n'est pas pris en charge par ce navigateur.",offUsed:s=>"Taille du contenu téléchargé : "+s,offNone:"Aucun contenu téléchargé sur cet appareil."
 });
 const OFF_CACHE="maktaba-offline";
@@ -3070,9 +3077,11 @@ function offlinePage(){
   if(!("caches" in window)){body.innerHTML=`<div class="empty">${L().offNo}</div>`;return}
   const it=(k,t,d)=>`<label class="dl-i"><input type="checkbox" data-off="${k}" ${offSel[k]?"checked":""} ${offBusy?"disabled":""}><span class="x"><b>${t}${offHas[k+(k==="q"?lang:"")]?` <span class="badge ok">${L().offHave}</span>`:""}</b><span>${d}</span></span></label>`;
   body.innerHTML=`<section class="card"><p class="fine" style="font-size:.85rem">${L().offIntro}</p>
+    <button type="button" class="resume-ay off-all" data-act="offall" ${offBusy?"disabled":""}>${I.cloud}<span>${L().offAll}${offHas.all&&offHas["q"+lang]?` <span class="badge ok">${L().offHave}</span>`:""}</span></button>
+    <p class="fine off-alld">${L().offAllD(lang)}</p><p class="fine off-or">${L().offOr}</p>
     ${it("q",L().offQ,L().offQd(lang))}${it("t",L().offT,L().offTd)}${it("l",L().offL,L().offLd)}
     <div class="prog" id="offProg" ${offBusy?"":"hidden"}><i style="width:0%"></i></div><p class="fine" id="offMsg"></p>
-    <button type="button" class="resume-ay" data-act="offgo" ${offBusy?"disabled":""}>${offBusy?L().offBusy:L().offGo}</button></section>
+    <button type="button" class="off-go2" data-act="offgo" ${offBusy?"disabled":""}>${offBusy?L().offBusy:L().offGo}</button></section>
     <button type="button" class="linkbtn" data-act="offdel">${L().offDel}</button>`;
   if(!offBusy)offSize().then(b=>{const m=$("offMsg");if(m&&!offBusy)m.textContent=b?L().offUsed(nLbl(Math.max(.1,b/1048576).toFixed(1))+(isAr()?" م.ب":" Mo")):L().offNone}).catch(()=>{});
 }
@@ -3089,13 +3098,22 @@ async function offDelete(){
   try{await caches.delete(OFF_CACHE)}catch(e){}
   try{for(const n of await caches.keys()){const c=await caches.open(n);for(const k of await c.keys())if(isOffUrl(k.url))await c.delete(k)}}catch(e){}
 }
-async function offDownload(){
+/* «نزّل كل شي»: صفحة رجب وملفات الخطوط (المستعملة في التطبيق وصفحة رجب) فوق النصوص */
+async function extraUrls(){
+  const out=[new URL("rajab.html",location.href).href];
+  const css=[...new Set([...document.querySelectorAll('link[rel="stylesheet"][href^="https://fonts.googleapis.com/"]')].map(l=>l.href).concat("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap"))];
+  for(const u of css){out.push(u);try{const t=await (await fetch(u)).text();(t.match(/https:\/\/fonts\.gstatic\.com\/[^)'"\s]+/g)||[]).forEach(f=>out.push(f))}catch(e){}}
+  return [...new Set(out)];
+}
+async function offDownload(all){
   if(offBusy)return;
+  if(all===true){offSel={q:true,t:true,l:true};document.querySelectorAll("[data-off]").forEach(c=>c.checked=true)}
   document.querySelectorAll("[data-off]").forEach(c=>offSel[c.dataset.off]=c.checked);store.set("offSel",offSel);
   const fr=!isAr(),jobs=[];
   if(offSel.q)for(let n=1;n<=114;n++)jobs.push(qUrl(n,fr));
   if(offSel.t){for(let n=1;n<=114;n++)jobs.push(myUrl(n));MZ_S.forEach(n=>jobs.push(new URL(dataUrl(`mizan/${n}.json`),location.href).href))}
   if(offSel.l)try{jobs.push(...await libUrls())}catch(e){}
+  if(all===true)try{jobs.push(...await extraUrls())}catch(e){}
   if(!jobs.length)return;
   offBusy=true;offlinePage();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -3107,12 +3125,13 @@ async function offDownload(){
     done++;const p=$("offProg");if(p)p.firstElementChild.style.width=Math.round(done/jobs.length*100)+"%";const m=$("offMsg");if(m)m.textContent=nLbl(done)+" / "+nLbl(jobs.length)};
   for(let i=0;i<jobs.length;i+=4)await Promise.all(jobs.slice(i,i+4).map(one));
   offBusy=false;
-  if(!fail){if(offSel.q)offHas["q"+lang]=1;if(offSel.t)offHas.t=1;if(offSel.l)offHas.l=1;store.set("offHas",offHas);toast(L().offDone)}else toast(L().offFail(fail));
+  if(!fail){if(offSel.q)offHas["q"+lang]=1;if(offSel.t)offHas.t=1;if(offSel.l)offHas.l=1;if(all===true)offHas.all=1;store.set("offHas",offHas);toast(L().offDone)}else toast(L().offFail(fail));
   if(pageRoute()==="p-offline")offlinePage();
 }
 document.addEventListener("click",async e=>{
-  const b=e.target.closest('[data-act="offgo"],[data-act="offdel"]');if(!b)return;
-  if(b.dataset.act==="offgo")offDownload();
+  const b=e.target.closest('[data-act="offgo"],[data-act="offall"],[data-act="offdel"]');if(!b)return;
+  if(b.dataset.act==="offall")offDownload(true);
+  else if(b.dataset.act==="offgo")offDownload();
   else{await offDelete();offHas={};store.set("offHas",offHas);toast(L().offDeleted);offlinePage()}
 });
 /* ----- كتابة الوصية ----- */
