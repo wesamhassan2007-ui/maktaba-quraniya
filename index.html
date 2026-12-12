@@ -563,6 +563,59 @@ mark{background:rgba(216,170,78,.38);color:inherit;border-radius:3px;padding:0 1
 .inst-later{position:absolute;top:8px;inset-inline-end:8px;z-index:1;width:34px;height:34px;border-radius:50%;border:0;background:rgba(42,30,6,.12);color:#2A1E06;font-size:.9rem}
 .inst-ios{margin:0;padding:0 16px 14px;color:#2A1E06;font-size:.9rem;line-height:1.7}
 @media (prefers-reduced-motion:reduce){.inst-card::after{animation:none}}
+/* ===== الوصية الشرعية ===== */
+.ws{display:grid;gap:12px}
+.ws-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;background:var(--deep);color:var(--on-deep);border-radius:var(--r);padding:14px 16px;border:1px solid rgba(216,170,78,.3)}
+.ws-eb{margin:0;color:var(--gold);font-size:.8rem;font-weight:600}
+.ws-verse{margin:6px 0 0;font-size:1.15rem;line-height:1.9;color:var(--on-deep)}
+.ws-verse span{display:block;font-size:.75rem;color:var(--on-deep-2);font-family:var(--body)}
+.ws-tb{display:flex;gap:6px;flex-wrap:wrap}
+.ws-tb .act{background:rgba(255,255,255,.08);color:var(--on-deep);border-color:rgba(216,170,78,.35);height:34px;font-size:.8rem}
+.ws-prog{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--tr)}
+.ws-prog .prog{flex:1}
+.ws-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:640px){.ws-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ws-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:128px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer;transition:transform .15s,border-color .2s}
+.ws-tile:active{transform:scale(.97)}
+.ws-tile b{font-family:var(--display);font-size:1.12rem;line-height:1.3}
+[lang="fr"] .ws-tile b{font-family:var(--body);font-size:.95rem}
+.ws-tile .ws-d{font-size:.74rem;color:var(--muted);line-height:1.45}
+.ws-tile .badge{margin-top:auto}
+.ws-n{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:var(--soft);color:var(--accent-text);font-weight:700;font-size:.9rem}
+.ws-tile.done{background:linear-gradient(135deg,#1F6B52,#173B33);border-color:transparent;color:#EAF1ED}
+.ws-tile.done .ws-d{color:#B9CBC4}.ws-tile.done .ws-n{background:rgba(255,255,255,.15);color:var(--gold)}
+.ws-tile.done .badge{background:rgba(216,170,78,.2);color:var(--gold)}
+.ws-tile.final{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,#F3D58A,#D8AA4E 55%,#B88A2E);color:#2A1E06;border-color:transparent}
+.ws-tile.final .ws-d{color:#4A3A12}.ws-tile.final .ws-n{background:#173B33;color:#F3D58A}.ws-tile.final .badge{background:rgba(42,30,6,.12);color:#2A1E06}
+.ws-backhub{justify-self:start}
+.ws-vh{display:flex;align-items:center;gap:12px}
+.ws-vh .ws-n{width:40px;height:40px;font-size:1.05rem}
+.ws-vh h2{margin:0;font-family:var(--display);font-size:1.45rem;line-height:1.3}
+.ws-vh p{margin:0}
+.ws-hint{margin:0;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.7;color:var(--accent-text)}
+.ws-stack{display:grid;gap:8px}
+.ws-opt{display:grid;gap:4px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);transition:border-color .2s,background .2s}
+.ws-opt.on{border-color:var(--accent);background:var(--soft)}
+.ws-opt b{font-weight:700;font-size:.98rem}
+.ws-yn{margin-top:4px}
+.ws-qty{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:.85rem;color:var(--tr)}
+.ws-qty .inp{flex:1 1 120px;min-width:0;padding:8px 10px}
+.ws-qty .ws-n{flex:0 1 110px;width:auto;height:auto;display:block;background:var(--surface);font-weight:400}
+.ws-qty .ws-u{flex:0 1 100px}
+.ws-qty input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.ws-pair{border-top:1px dashed var(--line);margin-top:6px;padding-top:2px}
+.ws-f{display:grid;gap:4px;font-size:.85rem;color:var(--tr);font-weight:600}
+.ws-f .inp{font-weight:400}
+.ws-donebox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--gold);color:var(--accent-text);border-radius:14px;padding:10px 14px;font-weight:700}
+.ws-grow{flex:1;justify-content:center}
+.ws-out{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:240px;font-size:1.15rem;line-height:2.1;color:var(--ink)}
+.ws-lock{max-width:400px;justify-self:center;width:100%;text-align:center;justify-items:center;margin-top:10px}
+.ws-lock h2{margin:0;font-family:var(--display);font-size:1.35rem}
+.ws-lock .inp{text-align:center;font-size:1.05rem}
+.ws-lock .act{width:100%;justify-content:center;height:46px;font-size:1rem}
+.ws-lic{font-size:2.2rem}
+.ws-err{margin:0;min-height:1.2em;color:#B4453A;font-size:.85rem}
+@media print{#willPrint .ws-pr{white-space:pre-wrap;font-size:14pt;line-height:2.1}}
 </style>
 </head>
 <body>
@@ -2835,50 +2888,7 @@ Object.assign(T.fr,{
   wlTitle:"Testament",wlDate:"Date",wlSign:"Signature du testateur",wlBy:"Je soussigné(e)",wlSon:"fils/fille de",wlNote:"Ce modèle aide à la rédaction et n'est pas un avis juridique. Consultez votre référence religieuse ou un spécialiste pour les règles du testament et la limite du tiers."
 });
 const WL_K=["name","father","id","city","shahada","rel","debts","credit","thulth","exec","guard","burial","wish","w1","w2"];
-const WL_LONG=["shahada","rel","debts","credit","thulth","burial","wish"];
-let WL=store.get("wl",{}),wlDelAsk=false,wlT=0;
-function willPage(){
-  const body=$("pgBody");if(!body)return;
-  if(!WL.shahada)WL.shahada=L().wlShahadaDef;
-  const f=k=>`<label for="wl_${k}">${L().wlF[k]}</label>${WL_LONG.includes(k)?`<textarea class="inp" id="wl_${k}" data-wl="${k}" rows="${k==="shahada"?4:3}" dir="auto">${esc(WL[k]||"")}</textarea>`:`<input class="inp" id="wl_${k}" data-wl="${k}" dir="auto" value="${esc(WL[k]||"")}">`}`;
-  body.innerHTML=`<section class="card wl"><p class="fine" style="font-size:.85rem">${L().wlIntro}</p>
-    ${f("name")}${f("father")}${f("id")}${f("city")}
-    <h3>${L().wlF.shahada}</h3>${f("shahada")}
-    <h3>${L().wlF.rel}</h3>${typeof QD!=="undefined"&&QD.length?`<button type="button" class="linkbtn" data-act="wlqada">${L().wlQada}</button>`:""}${f("rel")}
-    ${f("debts")}${f("credit")}${f("thulth")}
-    <h3>${L().wlF.exec}</h3>${f("exec")}${f("guard")}${f("burial")}${f("wish")}${f("w1")}${f("w2")}
-    <p class="fine" id="wlMsg"></p></section>
-    <div class="acts"><button type="button" class="act on" data-act="wlprint">${I.pen}<span>${L().wlPrint}</span></button><button type="button" class="act" data-act="wlclear">${wlDelAsk?L().wlClearSure:L().wlClear}</button></div>
-    <p class="src-note">${L().wlNote}</p>`;
-}
-document.addEventListener("input",e=>{
-  const t=e.target.closest("[data-wl]");if(!t)return;
-  WL[t.dataset.wl]=t.value;clearTimeout(wlT);wlT=setTimeout(()=>{store.set("wl",WL);const m=$("wlMsg");if(m){m.textContent=L().wlSaved;setTimeout(()=>{if(m)m.textContent=""},1200)}},400);
-});
-function willDoc(){
-  const ar=isAr(),d=new Date(),h=hijriOf(d),sec=k=>WL[k]&&WL[k].trim()?`<h2>${esc(L().wlF[k])}</h2><p>${esc(WL[k].trim())}</p>`:"";
-  return `<h1>${L().wlTitle}</h1>
-    <p>${L().wlBy}: <b>${esc(WL.name||"…………")}</b> ${L().wlSon} ${esc(WL.father||"…………")}${WL.id?" · "+esc(WL.id):""}</p>
-    <p>${L().wlDate}: ${esc(fmtG(d))}${h?" · "+esc(fmtH(h)):""}${WL.city?" · "+esc(WL.city):""}</p>
-    ${["shahada","rel","debts","credit","thulth","exec","guard","burial","wish"].map(sec).join("")}
-    <div class="sig"><p>${L().wlSign}<br>…………………</p><p>${esc(L().wlF.w1)}: ${esc(WL.w1||"…………")}<br>…………………</p><p>${esc(L().wlF.w2)}: ${esc(WL.w2||"…………")}<br>…………………</p></div>`;
-}
-document.addEventListener("click",e=>{
-  const b=e.target.closest('[data-act="wlprint"],[data-act="wlclear"],[data-act="wlqada"]');if(!b)return;
-  if(b.dataset.act==="wlprint"){
-    store.set("wl",WL);let p=$("willPrint");if(!p){p=document.createElement("div");p.id="willPrint";document.body.appendChild(p)}
-    p.setAttribute("dir",isAr()?"rtl":"ltr");p.innerHTML=willDoc();const old=document.title;document.title=L().wlTitle+(WL.name?" - "+WL.name:"");
-    setTimeout(()=>{window.print();document.title=old},50);
-  }else if(b.dataset.act==="wlclear"){
-    if(!wlDelAsk){wlDelAsk=true;willPage();setTimeout(()=>{wlDelAsk=false},4000);return}
-    WL={};wlDelAsk=false;store.set("wl",WL);willPage();
-  }else{
-    const lines=QD.map(p=>{const left=Math.max(0,(p.tot||0)-qMin(p)),fl=Math.max(0,(p.sTot||0)-(p.sDone||0));
-      return (p.name||L().qSelf)+": "+(left?L().qPray+" "+qYMD(left):"")+(fl?(left?" · ":"")+L().qFast+" "+nLbl(fl):"")}).join("\n");
-    WL.rel=((WL.rel||"").trim()+"\n"+lines).trim();store.set("wl",WL);willPage();
-  }
-});
-
+/* نموذج الوصية القديم استُبدل بـ«الوصية الشرعية» (انظر أسفل الملف). */
 /* ----- التنقّل بالجزء والحزب داخل المصحف ----- */
 Object.assign(T.ar,{juzBtn:"الأجزاء والأحزاب",juzT:"انتقل إلى جزء أو حزب",juzL:"الأجزاء",hizbL:"الأحزاب",juzOf:(j,h)=>"الجزء "+AR(j)+" · الحزب "+AR(h)});
 Object.assign(T.fr,{juzBtn:"Juz et hizb",juzT:"Aller à un juz ou un hizb",juzL:"Juz",hizbL:"Hizb",juzOf:(j,h)=>"Juz "+j+" · hizb "+h});
@@ -3270,7 +3280,7 @@ function statsPage(){
 }
 
 /* ----- النسخ الاحتياطي ----- */
-const BK_KEYS=["kh","favs","cn","qd","qc","wl","nt","ts","lst","ayLast","qpos","pgTab","libLast","hjs","hjm","pm","pc","pcm","fsIdx","theme","lang","rec","qfont","hifz","rdFollow","shareMy","offSel"];
+const BK_KEYS=["kh","favs","cn","qd","qc","wl","wasiya_v2","wasiya_pin","nt","ts","lst","ayLast","qpos","pgTab","libLast","hjs","hjm","pm","pc","pcm","fsIdx","theme","lang","rec","qfont","hifz","rdFollow","shareMy","offSel"];
 let bkAsk=null;
 function backupPage(){
   const body=$("pgBody");const n=BK_KEYS.filter(k=>localStorage.getItem(k)!=null).length;
@@ -3318,6 +3328,356 @@ PAGE_FN.mushaf=function(){
   if(g==="sq"){const q=$("sq");if(q)setTimeout(()=>q.focus(),60)}
   else if(g==="reciters"){const r=$("reciters");if(r)r.scrollIntoView({block:"center"})}
 };
+const WS_THIRD=["مجالس العزاء الحسيني على سيد الشهداء عليه السلام","الصدقات الجارية ومساعدة الفقراء والمحتاجين","تشييد المساجد والحسينيات","إنشاء مشروع صدقة جارية (مثل سبيل الماء أو غيره)","التبرع للجهة الخيرية","تجهيز حاج لحج بيت الله الحرام","تجهيز زائر لزيارة العتبات المقدسة","تزويج العزاب","القرض الحسن"];
+
+const WS_THIRD_F=[
+ {t:"check",k:"t_0",l:WS_THIRD[0],q:"العدد"},
+ {t:"check",k:"t_1",l:WS_THIRD[1],amt:"القيمة"},
+ {t:"check",k:"t_2",l:WS_THIRD[2],amt:"القيمة"},
+ {t:"check",k:"t_3",l:WS_THIRD[3],rep:{k:"t_3_cnt",l:"عدد المشاريع",a:"اسم المشروع",b:"القيمة"}},
+ {t:"check",k:"t_4",l:WS_THIRD[4],rep:{k:"t_4_cnt",l:"عدد الجهات الخيرية",a:"اسم الجهة الخيرية",b:"القيمة"}},
+ {t:"check",k:"t_5",l:WS_THIRD[5],q:"العدد"},
+ {t:"check",k:"t_6",l:WS_THIRD[6],q:"العدد"},
+ {t:"check",k:"t_7",l:WS_THIRD[7],q:"العدد"},
+ {t:"check",k:"t_8",l:WS_THIRD[8],amt:"القيمة",sub:[{k:"t_8_cur",l:"العملة",opts:["اختر","دولار","ليرة","يورو","أو غيرها"]}]},
+ {t:"area",k:"t_other",l:"وجوه أخرى (اختياري)"}
+];
+
+const WS_SEC=[
+ {id:"info",title:"بيانات الموصي",desc:"الاسم والعنوان والوصي",fields:[
+   {t:"text",k:"name",l:"الاسم الكامل",ph:"مثال: علي محمد حسن"},
+   {t:"text",k:"father",l:"اسم الأب"},
+   {t:"text",k:"dob",l:"تاريخ الميلاد",ph:"يوم/شهر/سنة، مثال: 1/11/1984"},
+   {t:"text",k:"address",l:"العنوان",ph:"المدينة، الحي، الشارع"},
+   {t:"text",k:"wtitle",l:"عنوان الوصية (يظهر باسم الصفحة، ولا يدخل بنص الوصية)",ph:"مثلاً: وصية علي حسن"},
+ ]},
+ {id:"guardian",title:"الوصي والقيّم",desc:"الوصي على تنفيذ الوصية، والقيّم على الصغار",fields:[
+   {t:"text",k:"executor",l:"الوصي على تنفيذ الوصية"},
+   {t:"text",k:"guardian",l:"القيّم على الصغار (إن وُجد)"}
+ ]},
+ {id:"prayer",title:"الصلاة",desc:"الصلوات اليومية فائتة وصلاة الآيات",fields:[
+   {t:"check",k:"p_daily",l:"قضاء الصلوات اليومية فائتة",d:"أوصي بقضاء ما فاتني منها",q:"العدد"},
+   {t:"check",k:"p_ayat",l:"صلاة الآيات",d:"الكسوف والخسوف والزلزلة، إن فاتتني",q:"العدد"},
+   {t:"check",k:"p_vow",l:"صلاة نذرتها أو عاهدت عليها أو حلفت بها",d:"أوصي بقضائها عني",q:"العدد"}
+ ]},
+ {id:"fast",title:"الصوم",desc:"قضاء الصوم الواجب وفدية الإفطار",fields:[
+   {t:"check",k:"f_fast",l:"قضاء الصوم الواجب الفائت",d:"صوم شهر رمضان",q:"عدد الأيام"},
+   {t:"check",k:"f_fidya",l:"فدية الإفطار",d:"عن الأيام التي أفطرتها لمرض أو تأخير القضاء",q:"العدد"},
+   {t:"check",k:"f_vow",l:"صوم نذرته أو عاهدت عليه أو حلفت به",d:"أوصي بقضائه عني",q:"العدد"}
+ ]},
+ {id:"hajj",title:"الحج",desc:"الحج الواجب والاستنابة فيه",fields:[
+   {t:"check",k:"h_self",l:"الحج الواجب عني",d:"إن كنت مستطيعاً ولم أحجّ"},
+   {t:"check",k:"h_hire",l:"استئجار من يحج عني",d:"إن لم أتمكن من الحج قبل وفاتي"}
+ ]},
+ {id:"ziyara",title:"الزيارات والقراءات",desc:"اختياري: زيارات وقراءات وصدقات باسمي",fields:[
+   {t:"check",k:"z_visit",l:"زيارة نيابة عني",d:"للمشاهد المشرفة"},
+   {t:"text",k:"z_visit_place",l:"المشهد أو المكان (اختياري)"},
+   {t:"check",k:"z_quran",l:"ختمة كاملة للقرآن على قبري",d:"من لحظة الدفن"},
+   {t:"check",k:"z_sadaqa",l:"صدقة جارية باسمي"},
+   {t:"text",k:"z_sadaqa_what",l:"وجه الصدقة (اختياري)"}
+ ]},
+ {id:"rights",title:"الحقوق المالية وغير المالية",desc:"الخمس والزكاة والمظالم والديون ومهر الزوجة",fields:[
+   {t:"check",k:"r_khums",l:"الخمس",d:"أوصي بأداء ما عليّ من خمس",amt:"قيمة المبلغ",sub:[{k:"r_khums_t",l:"النوع",opts:["اختر","من السهمين","من سهم واحد"]},{k:"r_khums_s",l:"أي سهم",opts:["اختر","سهم الإمام (عليه السلام)","سهم السادة"],when:{k:"r_khums_t",v:"من سهم واحد"}},{k:"r_khums_2",l:"عندك من السهم الثاني؟",cb:true},{k:"r_khums_a1",l:"قيمة سهم الإمام",when:{k:"r_khums_2",v:true}},{k:"r_khums_a2",l:"قيمة السهم الثاني",when:{k:"r_khums_2",v:true}}]},
+   {t:"check",k:"r_zakat",l:"الزكاة",d:"أوصي بأداء ما عليّ من زكاة",sub:[{k:"r_zk_g_yn",l:"الذهب",opts:["اختر","يوجد","لا يوجد"]},{k:"r_zk_g",l:"الذهب: الكمية المطلوبة",when:{k:"r_zk_g_yn",v:"يوجد"}},{k:"r_zk_g_v",l:"الذهب: القيمة",when:{k:"r_zk_g_yn",v:"يوجد"}},{k:"r_zk_s_yn",l:"الفضة",opts:["اختر","يوجد","لا يوجد"]},{k:"r_zk_s",l:"الفضة: الكمية المطلوبة",when:{k:"r_zk_s_yn",v:"يوجد"}},{k:"r_zk_s_v",l:"الفضة: القيمة",when:{k:"r_zk_s_yn",v:"يوجد"}},{k:"r_zk_c_yn",l:"النقد",opts:["اختر","يوجد","لا يوجد"]},{k:"r_zk_c",l:"النقد: الكمية المطلوبة",when:{k:"r_zk_c_yn",v:"يوجد"}},{k:"r_zk_c_v",l:"النقد: القيمة",when:{k:"r_zk_c_yn",v:"يوجد"}},{k:"r_zk_a_yn",l:"الأنعام",opts:["اختر","يوجد","لا يوجد"]},{k:"r_zk_a",l:"الأنعام: الكمية المطلوبة",when:{k:"r_zk_a_yn",v:"يوجد"}},{k:"r_zk_a_v",l:"الأنعام: القيمة",when:{k:"r_zk_a_yn",v:"يوجد"}}]},
+   {t:"check",k:"r_fitra",l:"زكاة الفطرة",d:"عني وعمّن أنفق عليهم",amt:"المبلغ العالق في ذمته"},
+   {t:"check",k:"r_mazalim",l:"رد المظالم",d:"أوصي بدفع رد مظالم من حرّ مالي بقيمة",amt:"القيمة"},
+   {t:"check",k:"r_mahr",l:"مهر الزوجة",d:"أوصي بأداء ما عليّ من مهر لزوجتي"},
+   {t:"area",k:"r_debts",l:"الديون التي عليّ (الجهة والمبلغ)",ph:"مثال: دين لفلان بمبلغ كذا"}
+ ]},
+ {id:"amanat",title:"الأمانات والودائع",desc:"ما عندي من أمانات أو ودائع للناس",fields:[
+   {t:"area",k:"am_held",l:"أمانات وودائع لي عند الآخرين",ph:"الجهة، والمبلغ أو الشيء، ورقم التواصل والعنوان"},
+   {t:"area",k:"am_text",l:"أمانات وودائع للناس عندي (أعيدها لأصحابها)",ph:"الجهة، والشيء، وما يلزم"}
+ ]},
+ {id:"kaff",title:"الكفارات",desc:"حنث اليمين والنذر والعهد والإفطار العمدي",hint:"الكفارات المرتبة (صوم ثم إطعام) يعتمد الترتيب فيها على حالك وقت الأداء، فاسأل مرجعك عن التفاصيل.",fields:[
+   {t:"check",k:"k_oath",l:"كفارة حنث اليمين",d:"عن الأيمان التي حنثتها",q:"العدد"},
+   {t:"check",k:"k_vow",l:"كفارة حنث النذر",d:"عن النذور التي لم أوفِ بها",q:"العدد"},
+   {t:"check",k:"k_cov",l:"كفارة حنث العهد",d:"عن العهود التي لم أوفِ بها",q:"العدد"},
+   {t:"check",k:"k_bf",l:"كفارة الإفطار العمدي في رمضان",d:"عن كل يوم أفطرته عمداً",q:"العدد"},
+   {t:"area",k:"k_text",l:"كفارات أخرى (كبيرة وصغيرة) وما يلزم",ph:""},
+ ]},
+ {id:"tajhiz",title:"التجهيز",desc:"التجهيز والدفن حسب الطريقة الإسلامية المعتمدة في مذهب أهل البيت عليهم السلام",fields:[
+   {t:"check",k:"w_burial",l:"تجهيزي ودفني على سنّة الشرع",d:"الغسل والتكفين والدفن"},
+   {t:"check",k:"w_extra",l:"إحياء ليلة الدفن بالصلاة والصدقة",d:"من الأعمال المستحبة المطلوبة"},
+   {t:"check",k:"w_write",l:"أن تُكتب الوصية وتُحفظ عند أهلي",d:"لا يُشترط لصحتها، لكن يُستحب كتابتها"},
+ ]},
+ {id:"shuhud",title:"الشهود",desc:"شهود الوصية",hint:"الوصاية على القاصرين تثبت بشهادة عدلين من الرجال، ولا تُقبل شهادة النساء منفردات ولا منضمّات إلى الرجال.",fields:[
+   {t:"text",k:"w1",l:"الشاهد الأول"},
+   {t:"text",k:"w2",l:"الشاهد الثاني"}
+ ]},
+ {id:"third",title:"الثلث",desc:"وجوه الصرف من الثلث",hint:"الوصية لا تنفذ إلا في الثلث فما دون، إلا برضا الورثة. ويمكن أن يُصرف ما يزيد من الثلث بعد اكتمال تجهيزي ودفني وسداد ديني.",fields:WS_THIRD_F},
+ {id:"extra",title:"وصايا أخرى",desc:"أي وصية إضافية تريد ذكرها",fields:[
+   {t:"area",k:"x_extra",l:"الوصية",ph:"اكتب الوصية هنا"}
+ ]}
+];
+
+
+function wsItems(id){
+  const out=[];
+  const cnt=(k)=>{ if(!wsStr(k+"_n")) return ""; const u=wsStr(k+"_u")||"عدد"; return u==="عدد" ? " وعددها "+wsStr(k+"_n") : " ("+wsStr(k+"_n")+" "+u+")"; };
+  if(id==="info") return out;
+  if(id==="prayer"){
+    if(wsChk("p_daily")) out.push("قضاء ما فاتني من الصلوات اليومية"+cnt("p_daily"));
+    if(wsChk("p_ayat")) out.push("قضاء صلاة الآيات إن فاتتني"+cnt("p_ayat"));
+    if(wsChk("p_vow")) out.push("قضاء ما نذرته أو عاهدت عليه أو حلفت به من صلاة"+cnt("p_vow"));
+  }
+  if(id==="fast"){
+    if(wsChk("f_fast")) out.push("قضاء ما عليّ من صوم واجب"+cnt("f_fast"));
+    if(wsChk("f_fidya")) out.push("أداء فدية الإفطار"+cnt("f_fidya"));
+    if(wsChk("f_vow")) out.push("قضاء ما نذرته أو عاهدت عليه أو حلفت به من صوم"+cnt("f_vow"));
+  }
+  if(id==="hajj"){
+    if(wsChk("h_self")) out.push("أداء الحج الواجب عني بالاستطاعة");
+    if(wsChk("h_hire")) out.push("استئجار من يحج عني إن لم أتمكن من الحج");
+  }
+  if(id==="ziyara"){
+    if(wsChk("z_visit")) out.push("زيارة نيابة عني"+(wsStr("z_visit_place")?" في "+wsStr("z_visit_place"):""));
+    if(wsChk("z_quran")) out.push("قراءة ختمة كاملة للقرآن على قبري منذ لحظة الدفن");
+    if(wsChk("z_sadaqa")) out.push("صدقة جارية باسمي"+(wsStr("z_sadaqa_what")?": "+wsStr("z_sadaqa_what"):""));
+  }
+  if(id==="rights"){
+    if(wsChk("r_khums")){
+      let t=(wsStr("r_khums_t")&&wsStr("r_khums_t")!=="اختر")?wsStr("r_khums_t"):"";
+      if(t==="من سهم واحد"&&wsStr("r_khums_s")&&wsStr("r_khums_s")!=="اختر") t+=" ("+wsStr("r_khums_s")+")";
+      let line="أداء ما عليّ من الخمس"+(t?" "+t:"")+(wsStr("r_khums_amt")?" بمبلغ "+wsStr("r_khums_amt"):"");
+      if(wsChk("r_khums_2")) line+=" (قيمة سهم الإمام: "+(wsStr("r_khums_a1")||"....")+"، وقيمة السهم الثاني: "+(wsStr("r_khums_a2")||"....")+")";
+      out.push(line);
+    }
+    if(wsChk("r_zakat")){
+      out.push("أداء ما عليّ من الزكاة");
+      [["r_zk_g","الذهب"],["r_zk_s","الفضة"],["r_zk_c","النقد"],["r_zk_a","الأنعام"]].forEach(([k,l])=>{
+        if(wsStr(k+"_yn")!=="يوجد") return;
+        out.push("أداء زكاة "+l+(wsStr(k)?" بمقدار "+wsStr(k):"")+(wsStr(k+"_v")?" بقيمة "+wsStr(k+"_v"):""));
+      });
+    }
+    if(wsChk("r_fitra")) out.push("أداء زكاة الفطرة عني وعمّن أنفق عليهم"+(wsStr("r_fitra_amt")?" بمبلغ "+wsStr("r_fitra_amt"):""));
+    if(wsChk("r_mazalim")) out.push("رد المظالم إلى أهلها"+(wsStr("r_mazalim_amt")?" بمبلغ "+wsStr("r_mazalim_amt"):""));
+    if(wsChk("r_mahr")) out.push("أداء مهر الزوجة");
+    if(wsStr("r_debts")) out.push("تسديد الديون التي عليّ: "+wsStr("r_debts"));
+  }
+  if(id==="kaff"){
+    if(wsStr("k_text")) out.push("كفارات أخرى: "+wsStr("k_text"));
+    [["k_oath","كفارة حنث اليمين"],["k_vow","كفارة حنث النذر"],["k_cov","كفارة حنث العهد"],["k_bf","كفارة الإفطار العمدي"]].forEach(([k,l])=>{ if(wsChk(k)) out.push("أداء "+l+cnt(k)); });
+  }
+  if(id==="amanat"){ if(wsStr("am_held")) out.push("استرداد الأمانات والودائع التي لي عند الآخرين: "+wsStr("am_held")); if(wsStr("am_text")) out.push("رد الأمانات والودائع التي عندي إلى أصحابها: "+wsStr("am_text")); }
+  if(id==="tajhiz"){
+    if(wsChk("w_burial")) out.push("أن يكون غسلي وتجهيزي ودفني على سنّة الشرع");
+    if(wsChk("w_extra")) out.push("إحياء ليلة الدفن بالصلاة والصدقة");
+    if(wsChk("w_write")) out.push("أن تُكتب هذه الوصية وتُحفظ عند أهلي");
+  }
+  if(id==="third"){
+    WS_THIRD_F.forEach((f,i)=>{
+      if(f.t!=="check"||!wsChk(f.k)) return;
+      if(f.rep){
+        const n=parseInt(wsStr(f.rep.k),10)||0;
+        let any=false;
+        for(let j=1;j<=n;j++){
+          const a=wsStr(f.k+"_r"+j+"a"), b=wsStr(f.k+"_r"+j+"b");
+          if(!a&&!b) continue;
+          any=true;
+          out.push(WS_THIRD[i]+": "+(a||"....")+(b?" بقيمة "+b:""));
+        }
+        if(!any) out.push(WS_THIRD[i]);
+        return;
+      }
+      let line=WS_THIRD[i];
+      if(f.q&&wsStr(f.k+"_n")) line+=cnt(f.k);
+      if(f.amt&&wsStr(f.k+"_amt")) line+=" بمبلغ "+wsStr(f.k+"_amt");
+      (f.sub||[]).forEach(x=>{ if(wsStr(x.k)&&wsStr(x.k)!=="اختر") line+=" ("+x.l.replace(/:$/,"")+": "+wsStr(x.k)+")"; });
+      out.push(line);
+    });
+    if(wsStr("t_other")) out.push(wsStr("t_other"));
+  }
+  if(id==="extra"){ if(wsStr("x_extra")) out.push(wsStr("x_extra")); }
+  return out;
+}
+
+function wsBuild(){
+  const L=[];/* محلي: أسطر النص */
+  const name=wsStr("name")||"..................";
+  L.push("بسم الله الرحمن الرحيم");
+  L.push("");
+  L.push("هذا ما أوصى به العبد الفقير إلى الله تعالى: "+name+(wsStr("father")?" بن "+wsStr("father"):"")+(wsStr("dob")?"، مولود بتاريخ "+wsStr("dob"):"")+(wsStr("address")?"، ساكن في "+wsStr("address"):"")+".");
+  L.push("أوصي وأنا بكامل قواي العقلية وباختياري التام، بأن تُنفَّذ وصيتي بعد أداء الديون وأداء الواجبات من فروض الله تعالى، وأن لا تنفذ إلا في الثلث فما دون إلا برضا الورثة.");
+  L.push("");
+  if(wsStr("executor")) L.push("لقد اخترت "+wsStr("executor")+" وصياً على تنفيذ هذه الوصية.");
+  if(wsStr("guardian")) L.push("وأولادي القصّر يكون وليّهم "+wsStr("guardian")+"، يحفظ لهم حقهم من التركة حتى يبلغوا.");
+  if(wsStr("executor")||wsStr("guardian")) L.push("");
+  WS_SEC.forEach(s=>{
+    if(s.id==="info") return;
+    const it=wsItems(s.id);
+    if(!it.length) return;
+    L.push(s.title+":");
+    it.forEach(x=>L.push("- "+x+"."));
+    L.push("");
+  });
+  L.push("أسأل الله تعالى أن يتقبّل مني، وأن يغفر لي ويرحمني.");
+  L.push("");
+  L.push("الموصي: "+name+"  ..............................");
+  if(wsStr("w1")||wsStr("w2")) L.push("الشاهد الأول: "+(wsStr("w1")||"....")+"    الشاهد الثاني: "+(wsStr("w2")||"...."));
+  if(wsStr("w_date")) L.push("التاريخ: "+wsStr("w_date"));
+  return L.join("\n");
+}
+
+/* ===================== الوصية الشرعية (المذهب الجعفري) =====================
+   المحتوى والصياغة من صفحة الوصية التي أرسلها صاحب التطبيق، بنفس مفاتيح الحفظ:
+   wasiya_v2 للبيانات، wasiya_pin لبصمة الرمز (SHA-256). */
+Object.assign(T.ar,{ws:{
+  eyebrow:"الوصية الشرعية · المذهب الجعفري",prog:(a,b)=>AR(a)+" من "+AR(b)+" خانات مكتملة",done:"✓ مكتملة",notDone:"لم تكتمل بعد",
+  final:"المعاينة والنسخ",finalD:"يجمع كل الخانات بنص واحد جاهز للنسخ",open:"افتح",backHub:"رجوع للخانات",doneBtn:"تم",edit:"تعديل",isDone:"✓ هذه الخانة مكتملة",
+  note:"ملاحظات",notePh:"أي ملاحظة تخص هذه الخانة",date:"تاريخ كتابة الوصية",datePh:"يوم/شهر/سنة، مثال: 1/11/1984",
+  copy:"نسخ النص",copied:"تم نسخ النص.",copyErr:"تعذّر النسخ، حدّد النص من المعاينة وانسخه يدوياً.",print:"طباعة / حفظ PDF",
+  lock:"قفل",chPin:"تغيير الرمز",setT:"أنشئ رمز دخول لهذه الوصية",setS:"هذا الرمز يحمي الوصية على هذا الجهاز. احفظه في مكان آمن، لأنه لا توجد طريقة لاستعادته.",
+  inT:"أدخل رمز الدخول",pin:"الرمز",pin2:"أعد كتابة الرمز",save:"حفظ الرمز",enter:"دخول",eShort:"الرمز لازم يكون 4 أحرف أو أرقام على الأقل.",eMatch:"الرمزان غير متطابقين.",eBad:"الرمز غلط، جرّب مرة ثانية.",
+  forgot:"نسيت الرمز؟ امسح الوصية وابدأ من جديد",forgotSure:"سيُمسح نص الوصية كله من هذا الجهاز. اضغط مرة أخرى للتأكيد.",
+  yes:"يوجد",no:"لا يوجد",units:["عدد","أيام","شهور","سنين"],amtPh:"المبلغ",
+  imported:"نقلت ما كتبته سابقًا (الاسم والوصي والشهود) إلى الخانات."}});
+Object.assign(T.fr,{ws:{
+  eyebrow:"Testament religieux · école ja'farite",prog:(a,b)=>a+" sur "+b+" rubriques complétées",done:"✓ Complétée",notDone:"À compléter",
+  final:"Aperçu et copie",finalD:"Rassemble toutes les rubriques en un seul texte",open:"Ouvrir",backHub:"Retour aux rubriques",doneBtn:"Terminé",edit:"Modifier",isDone:"✓ Rubrique complétée",
+  note:"Notes",notePh:"Une remarque sur cette rubrique",date:"Date de rédaction",datePh:"jj/mm/aaaa",
+  copy:"Copier le texte",copied:"Texte copié.",copyErr:"Copie impossible : sélectionnez le texte et copiez-le.",print:"Imprimer / PDF",
+  lock:"Verrouiller",chPin:"Changer le code",setT:"Créez un code pour ce testament",setS:"Ce code protège le testament sur cet appareil. Notez-le : il ne peut pas être récupéré.",
+  inT:"Entrez votre code",pin:"Code",pin2:"Confirmez le code",save:"Enregistrer",enter:"Entrer",eShort:"Le code doit contenir au moins 4 caractères.",eMatch:"Les deux codes ne correspondent pas.",eBad:"Code incorrect, réessayez.",
+  forgot:"Code oublié ? Effacer le testament et recommencer",forgotSure:"Tout le testament sera effacé de cet appareil. Touchez encore pour confirmer.",
+  yes:"Oui",no:"Non",units:["عدد","أيام","شهور","سنين"],amtPh:"Montant",
+  imported:"Vos anciennes saisies (nom, exécuteur, témoins) ont été reprises.",frNote:"Le texte du testament est rédigé en arabe, selon le modèle fourni."}});
+T.ar.pg.will=["الوصية الشرعية","على المذهب الجعفري · تُحفظ على جهازك فقط"];
+T.fr.pg.will=["Testament religieux","École ja'farite · enregistré sur votre appareil uniquement"];
+const WS_KEY="wasiya_v2",WS_PIN="wasiya_pin";
+let wsS={v:{},done:{}};try{const s=JSON.parse(localStorage.getItem(WS_KEY)||"null");if(s&&s.v)wsS=s}catch(e){}
+// نقل ما كتبه المستخدم في نموذج الوصية السابق (مرة واحدة)
+(function(){try{
+  if(Object.keys(wsS.v).length||store.get("wsMig",false))return;
+  const o=store.get("wl",{}),m={name:"name",father:"father",city:"address",exec:"executor",guard:"guardian",w1:"w1",w2:"w2",wish:"x_extra",debts:"r_debts"};
+  let n=0;for(const k in m)if(o[k]&&String(o[k]).trim()){wsS.v[m[k]]=String(o[k]).trim();n++}
+  store.set("wsMig",true);if(n){localStorage.setItem(WS_KEY,JSON.stringify(wsS));wsS.imp=1}
+}catch(e){}})();
+function wsSave(){try{localStorage.setItem(WS_KEY,JSON.stringify({v:wsS.v,done:wsS.done}))}catch(e){}}
+const wsChk=k=>wsS.v[k]===true||wsS.v[k]==="yes";
+const wsStr=k=>String(wsS.v[k]==null?"":wsS.v[k]).trim();
+const W=()=>L().ws;
+let wsView="hub",wsOpen=false,wsLockMode=null,wsForgot=false;
+async function wsDigest(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("wasiya|"+s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of ("wasiya|"+s))h=(h*31+c.charCodeAt(0))|0;return "x"+h}}
+const wsPinGet=()=>{try{return localStorage.getItem(WS_PIN)}catch(e){return null}};
+
+/* --- أجزاء الواجهة --- */
+function wsSubHTML(x){
+  if(x.cb)return `<label class="ws-qty"><input type="checkbox" data-wk="${x.k}" ${wsS.v[x.k]?"checked":""}><span>${x.l}</span></label>`;
+  if(x.opts)return `<label class="ws-qty"><span>${x.l}:</span><select class="inp" data-wk="${x.k}">${x.opts.map(o=>`<option ${((wsS.v[x.k]||x.opts[0])===o)?"selected":""}>${o}</option>`).join("")}</select></label>`;
+  return `<label class="ws-qty"><span>${x.l}:</span><input class="inp" type="text" data-wk="${x.k}" value="${esc(wsS.v[x.k]||"")}" placeholder="${esc(x.ph||"")}"></label>`;
+}
+function wsRepHTML(f){
+  const r=f.rep,n=Math.min(30,parseInt(wsS.v[r.k],10)||0);
+  let h=`<label class="ws-qty"><span>${r.l}:</span><input class="inp" type="number" inputmode="numeric" min="0" data-wk="${r.k}" value="${esc(wsS.v[r.k]||"")}" placeholder="0"></label>`;
+  for(let i=1;i<=n;i++)h+=`<div class="ws-pair"><label class="ws-qty"><span>${r.a} ${i}:</span><input class="inp" type="text" data-wk="${f.k}_r${i}a" value="${esc(wsS.v[f.k+"_r"+i+"a"]||"")}"></label><label class="ws-qty"><span>${r.b}:</span><input class="inp" type="text" data-wk="${f.k}_r${i}b" value="${esc(wsS.v[f.k+"_r"+i+"b"]||"")}" placeholder="${W().amtPh}"></label></div>`;
+  return h;
+}
+function wsFieldHTML(f){
+  if(f.t==="check"){
+    const cur=wsS.v[f.k]===true?"yes":wsS.v[f.k],on=cur==="yes";
+    const yn=`<div class="chips ws-yn">${[["yes",W().yes],["no",W().no]].map(([v,l])=>`<button type="button" class="chip" data-wyn="${f.k}" data-v="${v}" aria-pressed="${cur===v}">${l}</button>`).join("")}</div>`;
+    const q=(f.q&&on)?`<div class="ws-qty"><span>${f.q}:</span><input class="inp ws-n" type="number" inputmode="numeric" min="0" data-wk="${f.k}_n" value="${esc(wsS.v[f.k+"_n"]||"")}" placeholder="0"><select class="inp ws-u" data-wk="${f.k}_u">${W().units.map(u=>`<option ${(wsS.v[f.k+"_u"]||"عدد")===u?"selected":""}>${u}</option>`).join("")}</select></div>`:"";
+    const amt=(f.amt&&on)?`<label class="ws-qty"><span>${f.amt}:</span><input class="inp" type="text" data-wk="${f.k}_amt" value="${esc(wsS.v[f.k+"_amt"]||"")}" placeholder="${W().amtPh}"></label>`:"";
+    const sub=(f.sub&&on)?f.sub.filter(x=>!x.when||wsS.v[x.when.k]===x.when.v).map(wsSubHTML).join(""):"";
+    const rep=(f.rep&&on)?wsRepHTML(f):"";
+    return `<div class="ws-opt${on?" on":""}"><b>${f.l}</b>${f.d?`<span class="fine">${f.d}</span>`:""}${yn}${q}${amt}${sub}${rep}</div>`;
+  }
+  if(f.t==="area")return `<label class="ws-f"><span>${f.l}</span><textarea class="inp" data-wk="${f.k}" placeholder="${esc(f.ph||"")}" dir="auto">${esc(wsS.v[f.k]||"")}</textarea></label>`;
+  return `<label class="ws-f"><span>${f.l}</span><input class="inp" type="text" data-wk="${f.k}" value="${esc(wsS.v[f.k]||"")}" placeholder="${esc(f.ph||"")}" dir="auto"></label>`;
+}
+function wsTop(){
+  return `<div class="ws-top"><div><p class="ws-eb">${W().eyebrow}</p><p class="ws-verse arb" lang="ar">﴿كُتِبَ عَلَيْكُمْ إِذَا حَضَرَ أَحَدَكُمُ الْمَوْتُ إِن تَرَكَ خَيْراً الْوَصِيَّةُ لِلْوَالِدَيْنِ وَالْأَقْرَبِينَ بِالْمَعْرُوفِ﴾<span>${isAr()?"سورة البقرة: ١٨٠":"Al-Baqara, 180"}</span></p></div>
+    <div class="ws-tb"><button type="button" class="act" data-ws="lock">🔒 ${W().lock}</button><button type="button" class="act" data-ws="chpin">${W().chPin}</button></div></div>`;
+}
+function wsHub(){
+  const dn=WS_SEC.filter(s=>wsS.done[s.id]).length,tot=WS_SEC.length;
+  return wsTop()+(wsS.imp?`<p class="src-note">${W().imported}</p>`:"")+(isAr()?"":`<p class="src-note">${W().frNote}</p>`)+
+  `<section class="card"><div class="ws-prog"><span>${W().prog(dn,tot)}</span><div class="prog"><i style="width:${dn/tot*100}%"></i></div></div>
+  <div class="ws-tiles" dir="rtl" lang="ar">${WS_SEC.map((s,i)=>`<button type="button" class="ws-tile${wsS.done[s.id]?" done":""}" data-wopen="${s.id}"><span class="ws-n">${nLbl(i+1)}</span><b>${s.title}</b><span class="ws-d">${s.desc}</span><span class="badge">${wsS.done[s.id]?W().done:W().notDone}</span></button>`).join("")}
+  <button type="button" class="ws-tile final" data-wopen="final"><span class="ws-n">✓</span><b>${W().final}</b><span class="ws-d">${W().finalD}</span><span class="badge">${W().open}</span></button></div></section>`;
+}
+function wsSec(s){
+  const i=WS_SEC.indexOf(s);
+  return `<button type="button" class="act ws-backhub" data-wopen="hub">${I.back}<span>${W().backHub}</span></button>
+  <section class="card" dir="rtl" lang="ar"><div class="ws-vh"><span class="ws-n">${nLbl(i+1)}</span><div><h2>${s.title}</h2><p class="fine">${s.desc}</p></div></div>
+  ${s.hint?`<p class="ws-hint">${s.hint}</p>`:""}<div class="ws-stack">${s.fields.map(wsFieldHTML).join("")}</div>
+  <label class="ws-f"><span>${W().note}</span><textarea class="inp" data-wk="${s.id}_note" placeholder="${W().notePh}" dir="auto">${esc(wsS.v[s.id+"_note"]||"")}</textarea></label>
+  ${wsS.done[s.id]?`<div class="ws-donebox"><span>${W().isDone}</span><button type="button" class="act" data-wedit="${s.id}">${W().edit}</button></div>`
+    :`<div class="acts"><button type="button" class="act" data-wopen="hub">${W().backHub}</button><button type="button" class="act on ws-grow" data-wdone="${s.id}">${W().doneBtn}</button></div>`}</section>`;
+}
+function wsFinal(){
+  return `<button type="button" class="act ws-backhub" data-wopen="hub">${I.back}<span>${W().backHub}</span></button>
+  <section class="card"><div class="ws-vh"><span class="ws-n">✓</span><div><h2>${W().final}</h2><p class="fine">${W().finalD}</p></div></div>
+  <label class="ws-f"><span>${W().date}</span><input class="inp" type="text" data-wk="w_date" value="${esc(wsS.v.w_date||"")}" placeholder="${W().datePh}" dir="auto"></label>
+  <div class="ws-out arb" id="wsOut" lang="ar" dir="rtl"></div>
+  <div class="acts"><button type="button" class="act on ws-grow" data-ws="copy">${W().copy}</button><button type="button" class="act" data-ws="print">${I.pen}<span>${W().print}</span></button></div></section>`;
+}
+function wsLock(){
+  const setup=wsLockMode==="setup";
+  return `<section class="card ws-lock"><div class="ws-lic">🔒</div><h2>${setup?W().setT:W().inT}</h2>${setup?`<p class="fine">${W().setS}</p>`:""}
+    <input class="inp" type="password" id="wsPin" placeholder="${W().pin}" autocomplete="new-password">
+    ${setup?`<input class="inp" type="password" id="wsPin2" placeholder="${W().pin2}" autocomplete="new-password">`:""}
+    <p class="ws-err" id="wsErr" role="alert"></p><button type="button" class="act on" data-ws="pinok">${setup?W().save:W().enter}</button>
+    ${!setup?`<button type="button" class="linkbtn" data-ws="forgot">${wsForgot?W().forgotSure:W().forgot}</button>`:""}</section>`;
+}
+function willPage(){
+  const body=$("pgBody");if(!body)return;body.classList.add("ws");
+  if(!wsOpen){wsLockMode=wsPinGet()?"unlock":"setup";body.innerHTML=wsLock();setTimeout(()=>{const p=$("wsPin");if(p)p.focus()},80);return}
+  if(wsView==="hub")body.innerHTML=wsHub();
+  else if(wsView==="final"){body.innerHTML=wsFinal();$("wsOut").textContent=wsBuild()}
+  else{const s=WS_SEC.find(x=>x.id===wsView);if(!s){wsView="hub";return willPage()}body.innerHTML=wsSec(s)}
+  const t=wsStr("wtitle");if(t)document.title=t;
+}
+function wsGo(v){wsView=v;willPage();scrollTo({top:0,behavior:"smooth"})}
+async function wsPinOk(){
+  const p=($("wsPin")||{}).value||"",err=$("wsErr");
+  if(wsLockMode==="setup"){
+    if(p.length<4){err.textContent=W().eShort;return}
+    if(p!==(($("wsPin2")||{}).value||"")){err.textContent=W().eMatch;return}
+    try{localStorage.setItem(WS_PIN,await wsDigest(p))}catch(e){}
+    wsOpen=true;willPage();return;
+  }
+  if(await wsDigest(p)===wsPinGet()){wsOpen=true;willPage()}else{err.textContent=W().eBad;$("wsPin").value=""}
+}
+document.addEventListener("click",async e=>{
+  if(!e.target.closest(".ws"))return;
+  const o=e.target.closest("[data-wopen]");if(o)return wsGo(o.dataset.wopen);
+  const d=e.target.closest("[data-wdone]");if(d){wsS.done[d.dataset.wdone]=true;wsSave();return wsGo("hub")}
+  const ed=e.target.closest("[data-wedit]");if(ed){wsS.done[ed.dataset.wedit]=false;wsSave();return willPage()}
+  const yn=e.target.closest("[data-wyn]");if(yn){wsS.v[yn.dataset.wyn]=yn.dataset.v;wsSave();const y=scrollY;willPage();scrollTo(0,y);return}
+  const b=e.target.closest("[data-ws]");if(!b)return;const a=b.dataset.ws;
+  if(a==="pinok")return wsPinOk();
+  if(a==="lock"){wsOpen=false;wsView="hub";return willPage()}
+  if(a==="chpin"){try{localStorage.removeItem(WS_PIN)}catch(err){}wsOpen=false;return willPage()}
+  if(a==="forgot"){
+    if(!wsForgot){wsForgot=true;willPage();setTimeout(()=>{wsForgot=false},5000);return}
+    wsForgot=false;wsS={v:{},done:{}};try{localStorage.removeItem(WS_KEY);localStorage.removeItem(WS_PIN)}catch(err){}wsView="hub";return willPage();
+  }
+  if(a==="copy"){
+    const txt=wsBuild();let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){}
+    if(!ok){const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(err){}ta.remove()}
+    toast(ok?W().copied:W().copyErr);return;
+  }
+  if(a==="print"){
+    let p=$("willPrint");if(!p){p=document.createElement("div");p.id="willPrint";document.body.appendChild(p)}
+    p.setAttribute("dir","rtl");p.innerHTML=`<p class="ws-pr">${esc(wsBuild())}</p>`;
+    const old=document.title;document.title=wsStr("wtitle")||"الوصية الشرعية";setTimeout(()=>{window.print();document.title=old},50);
+  }
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="wsPin"||e.target.id==="wsPin2"))wsPinOk()});
+document.addEventListener("input",e=>{
+  const el=e.target;if(!el.dataset||!el.dataset.wk||!el.closest(".ws"))return;
+  if(el.type==="checkbox"){wsS.v[el.dataset.wk]=el.checked;wsSave();const y=scrollY;willPage();scrollTo(0,y);return}
+  wsS.v[el.dataset.wk]=el.value;wsSave();
+  if(el.dataset.wk==="w_date"){const o=$("wsOut");if(o)o.textContent=wsBuild()}
+});
+document.addEventListener("change",e=>{
+  const el=e.target;if(!el.dataset||!el.dataset.wk||!el.closest(".ws"))return;
+  if(el.tagName==="SELECT"||el.type==="number"){wsS.v[el.dataset.wk]=el.value;wsSave();const y=scrollY;willPage();scrollTo(0,y)}
+});
+// إغلاق القفل عند مغادرة النافذة
+addEventListener("hashchange",()=>{if(location.hash!=="#p-will"){wsOpen=false;wsView="hub"}});
+
 applyLang();render();probeAudio();loadFrNames();
 </script>
 
