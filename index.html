@@ -393,7 +393,12 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 [lang="fr"] .tile span{font-family:var(--body);font-size:.74rem;font-weight:500}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 .tools .act{flex:1 1 140px;justify-content:center}
-.vhead .vtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+/* شريط «رجوع» يلتصق تحت الشريط العلوي فلا ينقصّ عند التمرير */
+#viewHead{display:contents}
+.vbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdrH,60px));z-index:25;background:var(--deep);color:var(--on-deep)}
+.vbar .wrap{padding-block:8px 4px}
+.vbar+.vhead .wrap{padding-top:0}
 .xbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(216,170,78,.45);background:none;color:var(--gold);text-decoration:none;font-size:1.1rem;line-height:1}
 .xbtn:hover{background:rgba(216,170,78,.12)}
 .exit-btn{height:34px;padding:0 12px;border-radius:999px;border:0;background:#B4453A;color:#fff;font-size:.8rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -1148,7 +1153,7 @@ function readHead(n){
   const btn=canPlay?`<button type="button" class="btn-play" id="readPlay" data-play="${keyOf(n)}">${readPlayInner(n)}</button>`
     :`<a class="btn-play" href="${mp3(reciter,n)}" target="_blank" rel="noopener">${I.play}<span>${L().listen}</span></a>`;
   const title=isAr()?`<h1>سورة ${s.name}</h1>`:`<div class="ttl"><h1>${s.tr}</h1><span class="arb">${s.name}</span></div>`;
-  return `<div class="vhead"><div class="wrap"><a class="back" href="#p-mushaf" aria-label="${L().backW} · ${L().back}" title="${L().back}">${I.back}<span>${L().backW}</span></a>${title}<p>${fr?esc(fr)+" · ":""}${typeLbl(s.type)} · ${L().ayat(s.ayat)}</p>${btn}</div></div>`;
+  return `<div class="vbar"><div class="wrap vtop"><a class="back" href="#p-mushaf" aria-label="${L().backW} · ${L().back}" title="${L().back}">${I.back}<span>${L().backW}</span></a></div></div><div class="vhead"><div class="wrap">${title}<p>${fr?esc(fr)+" · ":""}${typeLbl(s.type)} · ${L().ayat(s.ayat)}</p>${btn}</div></div>`;
 }
 function readBody(){
   return `<div class="view"><div class="hintrow"><button type="button" class="act" data-act="juz">${I.book}<span>${L().juzBtn}</span></button><span class="fine" id="juzLbl">${(()=>{const g=SOFF[readingN-1]+1;return L().juzOf(unitAt(JUZ_START,g),unitAt(HIZB_START,g))})()}</span></div><div class="hintrow"><p class="hint">${I.tap}${L().tapHint}</p><span class="fsb"><button type="button" data-act="fs-" aria-label="${L().fsDown}">${L().fsDownT}</button><button type="button" data-act="fs+" aria-label="${L().fsUp}">${L().fsUpT}</button><button type="button" data-act="rdset" aria-label="${L().rdSet}" title="${L().rdSet}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button></span></div><div class="hzbar" id="hzBar" hidden></div><div class="${isAr()?"mushaf":"verses"}" id="mushaf"><div class="loading">${L().loading}</div></div><div class="endrow"><button type="button" class="resume-ay" data-act="khdone">${L().khDoneBtn}</button></div>${L().credit?`<p class="credit">${L().credit}</p>`:""}</div>`;
@@ -2573,6 +2578,7 @@ $("langBtn").onclick=()=>{lang=isAr()?"fr":"ar";store.set("lang",lang);closeShee
 
 /* theme */
 const root=document.documentElement;
+{const h=document.querySelector("header.top"),f=()=>document.documentElement.style.setProperty("--hdrH",h.offsetHeight+"px");f();if(window.ResizeObserver)new ResizeObserver(f).observe(h)}
 const savedTheme=store.get("theme",null);if(savedTheme)root.setAttribute("data-theme",savedTheme);
 function curDark(){const t=root.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
 // زر الألوان: كل ضغطة تنقل إلى لون مختلف، ويُحفظ الاختيار
@@ -2751,7 +2757,7 @@ async function itemsOf(tab){
 function pageRoute(){const h=decodeURIComponent(location.hash.slice(1));return /^(p|r)-[a-z]/.test(h)?h:""}
 const sess={get(k,f){try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function vHead(title,sub,backHref,backLbl){
-  return `<div class="vhead"><div class="wrap"><div class="vtop"><a class="back" href="${backHref}" aria-label="${L().backW} · ${esc(backLbl)}" title="${esc(backLbl)}">${I.back}<span>${L().backW}</span></a><a class="xbtn" href="#" aria-label="${L().closeWin}" title="${L().closeWin}">✕</a></div><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:""}</div></div>`;
+  return `<div class="vbar"><div class="wrap vtop"><a class="back" href="${backHref}" aria-label="${L().backW} · ${esc(backLbl)}" title="${esc(backLbl)}">${I.back}<span>${L().backW}</span></a><a class="xbtn" href="#" aria-label="${L().closeWin}" title="${L().closeWin}">✕</a></div></div><div class="vhead"><div class="wrap"><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:""}</div></div>`;
 }
 function renderPage(r){
   clearInterval(prayerTimer);clearInterval(calTimer);
@@ -3029,14 +3035,14 @@ Object.assign(T.ar,{
   offQ:"نص المصحف",offQd:l=>l==="fr"?"١١٤ سورة مع ترجمة المعاني · نحو ٥ م.ب":"١١٤ سورة بالرسم العثماني · نحو ٣ م.ب",
   offT:"تفسير شُبّر",offTd:"تفسير السور كلها، مع مختصر الميزان للآيات الناقصة · نحو ٤ م.ب",offL:"الأدعية والزيارات والكتب",offLd:"مفاتيح الجنان والصحيفة ونهج البلاغة · نحو ٣ م.ب",
   offGo:"تنزيل المحدَّد",offBusy:"جارٍ التنزيل…",offDone:"اكتمل التنزيل، يعمل الآن بلا إنترنت",offFail:n=>"تعذّر تنزيل "+AR(n)+" ملفًا، أعد المحاولة لاحقًا",
-  offDel:"حذف المحتوى المنزَّل",offDeleted:"حُذف المحتوى المنزَّل",offHave:"منزَّل",offNo:"ميزة التنزيل غير مدعومة في هذا المتصفح.",offUsed:s=>"المساحة المستعملة تقريبًا: "+s
+  offDel:"حذف المحتوى المنزَّل",offDeleted:"حُذف المحتوى المنزَّل",offHave:"منزَّل",offNo:"ميزة التنزيل غير مدعومة في هذا المتصفح.",offUsed:s=>"حجم المحتوى المنزَّل: "+s,offNone:"لا يوجد محتوى منزَّل على هذا الجهاز."
 });
 Object.assign(T.fr,{
   offIntro:"Téléchargez les textes une fois pour les utiliser hors ligne. Les récitations audio ne sont pas téléchargées (plusieurs centaines de Mo).",
   offQ:"Texte du Coran",offQd:l=>l==="fr"?"114 sourates avec la traduction · env. 5 Mo":"114 sourates · env. 3 Mo",
   offT:"Tafsir Shubbar",offTd:"Toutes les sourates (arabe), avec Mukhtasar al-Mîzân pour les versets manquants · env. 4 Mo",offL:"Invocations, ziyârât et livres",offLd:"Mafâtîh, Sahîfa, Nahj al-Balâgha · env. 3 Mo",
   offGo:"Télécharger la sélection",offBusy:"Téléchargement…",offDone:"Terminé : disponible hors ligne",offFail:n=>n+" fichier(s) n'ont pas pu être téléchargés, réessayez plus tard",
-  offDel:"Supprimer le contenu téléchargé",offDeleted:"Contenu téléchargé supprimé",offHave:"téléchargé",offNo:"Le téléchargement n'est pas pris en charge par ce navigateur.",offUsed:s=>"Espace utilisé (approx.) : "+s
+  offDel:"Supprimer le contenu téléchargé",offDeleted:"Contenu téléchargé supprimé",offHave:"téléchargé",offNo:"Le téléchargement n'est pas pris en charge par ce navigateur.",offUsed:s=>"Taille du contenu téléchargé : "+s,offNone:"Aucun contenu téléchargé sur cet appareil."
 });
 const OFF_CACHE="maktaba-offline";
 const qUrl=(n,fr)=>fr?`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,fr.hamidullah`:`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`;
@@ -3052,7 +3058,20 @@ function offlinePage(){
     <div class="prog" id="offProg" ${offBusy?"":"hidden"}><i style="width:0%"></i></div><p class="fine" id="offMsg"></p>
     <button type="button" class="resume-ay" data-act="offgo" ${offBusy?"disabled":""}>${offBusy?L().offBusy:L().offGo}</button></section>
     <button type="button" class="linkbtn" data-act="offdel">${L().offDel}</button>`;
-  if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const m=$("offMsg");if(m&&e.usage&&!offBusy)m.textContent=L().offUsed(nLbl((e.usage/1048576).toFixed(1))+(isAr()?" م.ب":" Mo"))}).catch(()=>{});
+  if(!offBusy)offSize().then(b=>{const m=$("offMsg");if(m&&!offBusy)m.textContent=b?L().offUsed(nLbl(Math.max(.1,b/1048576).toFixed(1))+(isAr()?" م.ب":" Mo")):L().offNone}).catch(()=>{});
+}
+/* حجم ما نزّله المستخدم فعلًا (مجموع ملفات المحتوى المنزَّل فقط، لا مساحة التطبيق كلها) */
+async function offSize(){
+  if(!(await caches.has(OFF_CACHE)))return 0;
+  const c=await caches.open(OFF_CACHE);let t=0;
+  for(const k of await c.keys()){try{const r=await c.match(k);if(r)t+=(await r.blob()).size}catch(e){}}
+  return t;
+}
+/* حذف المحتوى المنزَّل: مخزن التنزيل كله + أي نسخة من النصوص نفسها حُفظت أثناء التصفّح */
+const isOffUrl=u=>/api\.alquran\.cloud\/v1\/surah\//.test(u)||/\/data\/(shubbar|mizan|mafatih)\/|\/data\/(sahifa|nahj)\.json/.test(u);
+async function offDelete(){
+  try{await caches.delete(OFF_CACHE)}catch(e){}
+  try{for(const n of await caches.keys()){const c=await caches.open(n);for(const k of await c.keys())if(isOffUrl(k.url))await c.delete(k)}}catch(e){}
 }
 async function offDownload(){
   if(offBusy)return;
@@ -3075,7 +3094,7 @@ async function offDownload(){
 document.addEventListener("click",async e=>{
   const b=e.target.closest('[data-act="offgo"],[data-act="offdel"]');if(!b)return;
   if(b.dataset.act==="offgo")offDownload();
-  else{try{await caches.delete(OFF_CACHE)}catch(err){}offHas={};store.set("offHas",offHas);toast(L().offDeleted);offlinePage()}
+  else{await offDelete();offHas={};store.set("offHas",offHas);toast(L().offDeleted);offlinePage()}
 });
 /* ----- كتابة الوصية ----- */
 Object.assign(T.ar,{
