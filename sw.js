@@ -2,7 +2,8 @@
    - هيكل التطبيق يُخزَّن مسبقًا فيعمل بلا إنترنت
    - نصوص السور (API) والخطوط: الشبكة أولًا مع الرجوع إلى المخزَّن
    - ملفات الصوت MP3 لا تُخزَّن (كبيرة وتعتمد على طلبات Range) */
-const VER = "maktaba-v21";
+const VER = "maktaba-v22";
+const KEEP = ["maktaba-offline"]; // المحتوى الذي ينزّله المستخدم يبقى بعد التحديث
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "og-image.png"];
 const RUNTIME_HOSTS = ["api.alquran.cloud", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "api.aladhan.com"];
 
@@ -10,7 +11,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER && !KEEP.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
