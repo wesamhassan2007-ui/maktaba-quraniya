@@ -235,6 +235,7 @@ main{padding-bottom:150px}
 .d-my summary{cursor:pointer;color:var(--accent-text);font-size:.85rem;min-height:32px;display:flex;align-items:center}
 .my{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:var(--display);font-size:1.2rem;line-height:2;direction:rtl;text-align:justify;margin-top:6px}
 .sheet .my{margin-top:0}
+.my .q{color:var(--accent-text);font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .act{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.85rem;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .act:hover{border-color:var(--accent)}
@@ -1073,7 +1074,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 const SITE="https://wesamhassan2007-ui.github.io/maktaba-quraniya/";
 Object.assign(T.ar,{
   shareApp:"شارك المكتبة",shareText:"المكتبة القرآنية — القرآن الكريم قراءةً واستماعًا مع التفاسير",copied:"نُسخ رابط المكتبة",
-  daily:"آية اليوم",dailyRead:"اقرأ السورة",dailyErr:"تعذّر تحميل آية اليوم. تحقق من الاتصال.",dailyTafsir:"التفسير الميسّر",
+  daily:"آية اليوم",dailyRead:"اقرأ السورة",dailyErr:"تعذّر تحميل آية اليوم. تحقق من الاتصال.",dailyTafsir:"تفسير شُبّر",
   ref:(n,a)=>"سورة "+SURAHS[n-1].name+" · الآية "+AR(a),
   fav:"حفظ",faved:"محفوظة",favAdd:"أُضيفت الآية إلى المفضّلة",favDel:"أُزيلت الآية من المفضّلة",favs:"المفضّلة",
   favAll:n=>"عرض الكل ("+AR(n)+")",favLess:"عرض أقل",remove:"إزالة",
@@ -1090,8 +1091,8 @@ Object.assign(T.ar,{
   install:"ثبّت المكتبة على هاتفك لتفتحها بنقرة وتعمل بلا إنترنت",installBtn:"تثبيت",installIos:"للتثبيت على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",dismiss:"إخفاء",
   fsDown:"تصغير الخط",fsUp:"تكبير الخط",fsDownT:"أ−",fsUpT:"أ+",
   ayPlay:"استمع للآية",ayStop:"إيقاف",ayRepeat:"التكرار",ayErr:"تعذّر تشغيل تلاوة الآية",
-  my:"التفسير الميسّر",myLoad:"جارٍ تحميل التفسير…",myErr:"تعذّر تحميل التفسير الميسّر.",
-  copy:"نسخ",shareMy:"مع التفسير الميسّر",copiedAy:"نُسخت الآية",copiedDua:"نُسخ الدعاء",copyErr:"تعذّر النسخ",
+  my:"تفسير شُبّر",myLoad:"جارٍ تحميل التفسير…",myErr:"تعذّر تحميل تفسير شُبّر.",shbWith:a=>"تفسير هذه الآية مذكور مع الآية "+AR(a)+":",shbNone:"لا يتوفر تفسير شُبّر لهذه الآية.",
+  copy:"نسخ",shareMy:"مع تفسير شُبّر",copiedAy:"نُسخت الآية",copiedDua:"نُسخ الدعاء",copyErr:"تعذّر النسخ",
   readResume:"تابع القراءة",readAt:a=>"الآية "+AR(a),
   khUnitL:"احسب الورد بـ",khUnits:{a:"الآيات",j:"الأجزاء",h:"الأحزاب"},khUnitGoal:{j:"الهدف اليومي (جزء)",h:"الهدف اليومي (حزب)"},
   khUnitDone:(u,a,b)=>(u==="j"?"الأجزاء المكتملة: ":"الأحزاب المكتملة: ")+AR(a)+" من "+AR(b),
@@ -1102,7 +1103,7 @@ Object.assign(T.ar,{
 });
 Object.assign(T.fr,{
   shareApp:"Partager la bibliothèque",shareText:"Bibliothèque coranique — lecture, écoute, traduction et tafsirs",copied:"Lien copié",
-  daily:"Verset du jour",dailyRead:"Lire la sourate",dailyErr:"Impossible de charger le verset du jour. Vérifiez votre connexion.",dailyTafsir:"Tafsir al-Muyassar (arabe)",
+  daily:"Verset du jour",dailyRead:"Lire la sourate",dailyErr:"Impossible de charger le verset du jour. Vérifiez votre connexion.",dailyTafsir:"Tafsir Shubbar (arabe)",
   ref:(n,a)=>"Sourate "+SURAHS[n-1].tr+" · verset "+a,
   fav:"Enregistrer",faved:"Enregistré",favAdd:"Verset ajouté aux favoris",favDel:"Verset retiré des favoris",favs:"Favoris",
   favAll:n=>"Tout afficher ("+n+")",favLess:"Afficher moins",remove:"Retirer",
@@ -1119,8 +1120,8 @@ Object.assign(T.fr,{
   install:"Installez la bibliothèque sur votre téléphone : un toucher pour l'ouvrir, même sans Internet",installBtn:"Installer",installIos:"Sur iPhone : touchez le bouton Partager puis « Sur l'écran d'accueil ».",dismiss:"Masquer",
   fsDown:"Réduire la taille du texte",fsUp:"Agrandir la taille du texte",fsDownT:"A−",fsUpT:"A+",
   ayPlay:"Écouter le verset",ayStop:"Arrêter",ayRepeat:"Répétition",ayErr:"Impossible de lire la récitation du verset",
-  my:"Tafsir al-Muyassar (arabe)",myLoad:"Chargement du tafsir…",myErr:"Impossible de charger le tafsir al-Muyassar.",
-  copy:"Copier",shareMy:"Avec le tafsir al-Muyassar",copiedAy:"Verset copié",copiedDua:"Invocation copiée",copyErr:"Copie impossible",
+  my:"Tafsir Shubbar (arabe)",myLoad:"Chargement du tafsir…",myErr:"Impossible de charger le tafsir Shubbar.",shbWith:a=>"Ce verset est commenté avec le verset "+a+" :",shbNone:"Le tafsir Shubbar n'est pas disponible pour ce verset.",
+  copy:"Copier",shareMy:"Avec le tafsir Shubbar",copiedAy:"Verset copié",copiedDua:"Invocation copiée",copyErr:"Copie impossible",
   readResume:"Reprendre la lecture",readAt:a=>"Verset "+a,
   khUnitL:"Compter le wird en",khUnits:{a:"versets",j:"juz",h:"hizb"},khUnitGoal:{j:"Objectif quotidien (juz)",h:"Objectif quotidien (hizb)"},
   khUnitDone:(u,a,b)=>(u==="j"?"Juz terminés : ":"Hizb terminés : ")+a+" / "+b,
@@ -1260,13 +1261,13 @@ function dailyHtml(){return `<section class="card daily" id="daily"></section>`}
 async function loadDaily(){
   const[n,a]=todayAyah(),k=dayKey();
   let d=store.get("aod",null);
-  if(d&&d.k===k&&d.n===n&&d.a===a&&d.ar){dailyData=d;paintDaily();return}
+  if(d&&d.k===k&&d.n===n&&d.a===a&&d.ar&&d.tf==="shb"){dailyData=d;paintDaily();return}
   dailyData=null;paintDaily();
   try{
-    const r=await fetch(`https://api.alquran.cloud/v1/ayah/${n}:${a}/editions/quran-uthmani,ar.muyassar,fr.hamidullah`);
+    const r=await fetch(`https://api.alquran.cloud/v1/ayah/${n}:${a}/editions/quran-uthmani,fr.hamidullah`);
     if(!r.ok)throw new Error("http "+r.status);
     const j=await r.json();
-    d={k,n,a,ar:j.data[0].text,my:j.data[1].text,fr:j.data[2].text};
+    d={k,n,a,ar:j.data[0].text,fr:j.data[1].text};await shbDaily(d);
     store.set("aod",d);dailyData=d;
   }catch(e){dailyData=false}
   paintDaily();
@@ -1279,7 +1280,7 @@ function paintDaily(){
   const d=dailyData,isF=favIdx(d.n,d.a)>=0;
   el.innerHTML=h+`<div class="arb d-ar" lang="ar">${esc(d.ar)} <span class="an">﴿${AR(d.a)}﴾</span></div>
     <p class="d-ref">${esc(L().ref(d.n,d.a))}</p>
-    ${isAr()?`<details class="d-my" open><summary>${L().dailyTafsir}</summary><div class="my">${esc(d.my)}</div></details>`:`<p class="trn d-tr">${esc(d.fr)}</p><details class="d-my" open><summary>${L().dailyTafsir}</summary><div class="my">${esc(d.my)}</div></details>`}
+    ${isAr()?`<details class="d-my" open><summary>${L().dailyTafsir}</summary><div class="my">${d.my?shbHtml(d.my):`<span class="fine">${d.myNote||L().shbNone}</span>`}</div></details>`:`<p class="trn d-tr">${esc(d.fr)}</p><details class="d-my" open><summary>${L().dailyTafsir}</summary><div class="my">${d.my?shbHtml(d.my):`<span class="fine">${d.myNote||L().shbNone}</span>`}</div></details>`}
     <div class="acts"><a class="act" href="#s-${d.n}-${d.a}">${L().dailyRead}</a><button type="button" class="act" data-act="dshare">${I.img}<span>${L().share}</span></button><button type="button" class="act" data-act="dcopy">${I.copy}<span>${L().copy}</span></button><button type="button" class="act${isF?" on":""}" data-act="dfav">${I.star2}<span>${isF?L().faved:L().fav}</span></button></div>`;
 }
 
@@ -2118,15 +2119,24 @@ function playAyah(){
   paintAy();
 }
 const MY={};
-async function loadMuyassar(n,a){
+// تفسير شُبّر: ملف لكل سورة في data/shubbar، لكل آية نص، أو رقم آية ذُكر تفسيرها معها، أو null
+const shbSurah=n=>getData(`shubbar/${n}.json`);
+async function shbGet(n,a){
+  const d=await shbSurah(n),x=d.a[a-1];
+  if(typeof x==="string")return{t:x};
+  if(typeof x==="number")return{t:d.a[x-1],with:x};
+  return{t:""};
+}
+const shbHtml=t=>esc(t).replace(/﴿[^﴾]*﴾/g,m=>`<span class="q">${m}</span>`).replace(/\n/g,"<br>");
+const shbPlain=t=>String(t||"").replace(/\n/g," ");
+const shbBox=(r)=>(r.with?`<span class="fine">${L().shbWith(r.with)}</span><br>`:"")+(r.t?shbHtml(r.t):`<span class="fine">${L().shbNone}</span>`);
+async function shbDaily(d){
+  try{const r=await shbGet(d.n,d.a);d.my=r.t;d.myNote=r.with?L().shbWith(r.with):"";d.tf="shb"}catch(e){d.my="";d.tf=""}
+}
+async function loadShubbar(n,a){
   const key=n+":"+a;
-  if(MY[key]){const b=$("myBox");if(b&&b.dataset.k===key)b.textContent=MY[key];return}
-  try{
-    const r=await fetch(`https://api.alquran.cloud/v1/ayah/${n}:${a}/ar.muyassar`);
-    if(!r.ok)throw new Error("http "+r.status);
-    MY[key]=(await r.json()).data.text;
-  }catch(e){const off=await myOffline(n,a);if(off){MY[key]=off;const b=$("myBox");if(b&&b.dataset.k===key)b.textContent=off;return}const b=$("myBox");if(b&&b.dataset.k===key)b.innerHTML=`<span class="fine">${L().myErr}</span>`;return}
-  const b=$("myBox");if(b&&b.dataset.k===key)b.textContent=MY[key];
+  try{const r=await shbGet(n,a);MY[key]=r.t;const b=$("myBox");if(b&&b.dataset.k===key)b.innerHTML=shbBox(r)}
+  catch(e){const b=$("myBox");if(b&&b.dataset.k===key)b.innerHTML=`<span class="fine">${L().myErr}</span>`}
 }
 
 /* ---------- نافذة الآية ---------- */
@@ -2152,7 +2162,7 @@ function openSheet(n,a,btn){
     ${tafsirLinks(n,a).map(t=>`<a class="tf" href="${esc(t.u)}" target="_blank" rel="noopener"><span class="av">${t.k}</span><span class="x"><span class="t">${t.t}${t.ar?`<span class="arb">${t.ar}</span>`:""}</span><span class="s">${t.by}</span></span><span class="badge${t.ok?" ok":""}">${t.b}</span>${I.ext}</a>`).join("")}
     ${L().fine?`<p class="fine">${L().fine}</p>`:""}
     <button type="button" class="btn-close" data-close="1">${L().close}</button></div>`;
-  loadMuyassar(n,a);
+  loadShubbar(n,a);
   store.set("ayLast",{n,a});markRead(n,a);
   const f=document.querySelector(".sheet .act");f&&f.focus();
 }
@@ -2201,9 +2211,9 @@ async function drawCard(){
   c.font=AR_FONT(A.size);
   A.lines.forEach((ln,i)=>c.fillText(ln,W/2,aTop+(aBot-aTop-aH)/2+(i+0.78)*A.size*1.95));
   if(hasFr&&secAr){
-    c.direction="rtl";c.fillStyle=st.acc;c.font=AR_FONT(36);c.fillText(isAr()?"التفسير الميسّر":"التفسير الميسّر · Tafsir al-Muyassar",W/2,690);
+    c.direction="rtl";c.fillStyle=st.acc;c.font=AR_FONT(36);c.fillText(isAr()?"تفسير شُبّر":"تفسير شُبّر · Tafsir Shubbar",W/2,690);
     const fTop=710,fBot=1080;c.fillStyle=st.mut;
-    const F=fitText(c,sec,AR_FONT,W-220,fBot-fTop,40,20,1.7),fH=F.lines.length*F.size*1.7;
+    const F=fitText(c,shbPlain(sec),AR_FONT,W-220,fBot-fTop,40,20,1.7),fH=F.lines.length*F.size*1.7;
     c.font=AR_FONT(F.size);
     F.lines.forEach((ln,i)=>c.fillText(ln,W/2,fTop+(fBot-fTop-fH)/2+(i+0.8)*F.size*1.7));
   }else if(hasFr){
@@ -2233,11 +2243,12 @@ function openShare(ctx,fromSheet){
   drawCard();if(shareMy)ensureShareMy();
 }
 let shareFrom=false,shareMy=store.get("shareMy",false)===true;
-// يجلب نص التفسير الميسّر للآية المعروضة في بطاقة المشاركة إن لم يكن محمّلًا
+// يجلب نص تفسير شُبّر للآية المعروضة في بطاقة المشاركة إن لم يكن محمّلًا
 async function ensureShareMy(){
   const d=shareCtx;if(!d||d.my)return;
   const key=d.n+":"+d.a;
-  if(!MY[key]){try{const r=await fetch(`https://api.alquran.cloud/v1/ayah/${key}/ar.muyassar`);if(!r.ok)throw 0;MY[key]=(await r.json()).data.text}catch(e){toast(L().myErr);return}}
+  if(MY[key]===undefined){try{MY[key]=(await shbGet(d.n,d.a)).t}catch(e){toast(L().myErr);return}}
+  if(!MY[key]){toast(L().shbNone);return}
   if(shareCtx===d){d.my=MY[key];drawCard()}
 }
 async function shareImg(save){
@@ -2754,20 +2765,20 @@ document.addEventListener("click",async e=>{
 Object.assign(T.ar,{
   offIntro:"نزّل النصوص مرة واحدة لتعمل بلا إنترنت. التلاوات الصوتية لا تُنزَّل لأن حجمها مئات الميغابايت.",
   offQ:"نص المصحف",offQd:l=>l==="fr"?"١١٤ سورة مع ترجمة المعاني · نحو ٥ م.ب":"١١٤ سورة بالرسم العثماني · نحو ٣ م.ب",
-  offT:"التفسير الميسّر",offTd:"تفسير كل الآيات · نحو ٥ م.ب",offL:"الأدعية والزيارات والكتب",offLd:"مفاتيح الجنان والصحيفة ونهج البلاغة · نحو ٣ م.ب",
+  offT:"تفسير شُبّر",offTd:"تفسير السور كلها · نحو ٣ م.ب",offL:"الأدعية والزيارات والكتب",offLd:"مفاتيح الجنان والصحيفة ونهج البلاغة · نحو ٣ م.ب",
   offGo:"تنزيل المحدَّد",offBusy:"جارٍ التنزيل…",offDone:"اكتمل التنزيل، يعمل الآن بلا إنترنت",offFail:n=>"تعذّر تنزيل "+AR(n)+" ملفًا، أعد المحاولة لاحقًا",
   offDel:"حذف المحتوى المنزَّل",offDeleted:"حُذف المحتوى المنزَّل",offHave:"منزَّل",offNo:"ميزة التنزيل غير مدعومة في هذا المتصفح.",offUsed:s=>"المساحة المستعملة تقريبًا: "+s
 });
 Object.assign(T.fr,{
   offIntro:"Téléchargez les textes une fois pour les utiliser hors ligne. Les récitations audio ne sont pas téléchargées (plusieurs centaines de Mo).",
   offQ:"Texte du Coran",offQd:l=>l==="fr"?"114 sourates avec la traduction · env. 5 Mo":"114 sourates · env. 3 Mo",
-  offT:"Tafsir al-Muyassar",offTd:"Tous les versets (arabe) · env. 5 Mo",offL:"Invocations, ziyârât et livres",offLd:"Mafâtîh, Sahîfa, Nahj al-Balâgha · env. 3 Mo",
+  offT:"Tafsir Shubbar",offTd:"Toutes les sourates (arabe) · env. 3 Mo",offL:"Invocations, ziyârât et livres",offLd:"Mafâtîh, Sahîfa, Nahj al-Balâgha · env. 3 Mo",
   offGo:"Télécharger la sélection",offBusy:"Téléchargement…",offDone:"Terminé : disponible hors ligne",offFail:n=>n+" fichier(s) n'ont pas pu être téléchargés, réessayez plus tard",
   offDel:"Supprimer le contenu téléchargé",offDeleted:"Contenu téléchargé supprimé",offHave:"téléchargé",offNo:"Le téléchargement n'est pas pris en charge par ce navigateur.",offUsed:s=>"Espace utilisé (approx.) : "+s
 });
 const OFF_CACHE="maktaba-offline";
 const qUrl=(n,fr)=>fr?`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,fr.hamidullah`:`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`;
-const myUrl=n=>`https://api.alquran.cloud/v1/surah/${n}/ar.muyassar`;
+const myUrl=n=>new URL(dataUrl(`shubbar/${n}.json`),location.href).href;
 async function libUrls(){const idx=await getData("mafatih/index.json");return ["mafatih/index.json","sahifa.json","nahj.json",...idx.map(c=>`mafatih/${c.c}.json`)].map(p=>new URL(dataUrl(p),location.href).href)}
 let offBusy=false,offSel=store.get("offSel",{q:true,t:true,l:true}),offHas=store.get("offHas",{});
 function offlinePage(){
@@ -2804,10 +2815,6 @@ document.addEventListener("click",async e=>{
   if(b.dataset.act==="offgo")offDownload();
   else{try{await caches.delete(OFF_CACHE)}catch(err){}offHas={};store.set("offHas",offHas);toast(L().offDeleted);offlinePage()}
 });
-// التفسير الميسّر: إن تعذّر جلب الآية من الشبكة يُقرأ من نسخة السورة المنزَّلة
-async function myOffline(n,a){
-  try{const r=await caches.match(myUrl(n));if(!r)return null;const j=await r.json();const x=j.data.ayahs[a-1];return x?x.text:null}catch(e){return null}
-}
 /* ----- كتابة الوصية ----- */
 Object.assign(T.ar,{
   wlIntro:"اكتب وصيتك على مهل، وتُحفظ تلقائيًا على جهازك فقط. ثم اطبعها أو احفظها PDF من نافذة الطباعة، ووقّعها أمام شاهدين.",
@@ -2979,13 +2986,13 @@ const AODC={};
 loadDaily=async function(){
   const[n,a]=todayAyah(),k=dayKey(),key=n+":"+a;
   let d=aodOff?AODC[key]:store.get("aod",null);
-  if(d&&(aodOff||d.k===k)&&d.n===n&&d.a===a&&d.ar){dailyData=d;paintDaily();return}
+  if(d&&(aodOff||d.k===k)&&d.n===n&&d.a===a&&d.ar&&d.tf==="shb"){dailyData=d;paintDaily();return}
   dailyData=null;paintDaily();
   try{
-    const r=await fetch(`https://api.alquran.cloud/v1/ayah/${n}:${a}/editions/quran-uthmani,ar.muyassar,fr.hamidullah`);
+    const r=await fetch(`https://api.alquran.cloud/v1/ayah/${n}:${a}/editions/quran-uthmani,fr.hamidullah`);
     if(!r.ok)throw new Error("http "+r.status);
     const j=await r.json();
-    d={k,n,a,ar:j.data[0].text,my:j.data[1].text,fr:j.data[2].text};AODC[key]=d;
+    d={k,n,a,ar:j.data[0].text,fr:j.data[1].text};await shbDaily(d);AODC[key]=d;
     if(!aodOff)store.set("aod",d);
     if(todayAyah()[0]===n&&todayAyah()[1]===a)dailyData=d;
   }catch(e){dailyData=false}
