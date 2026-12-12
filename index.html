@@ -460,6 +460,9 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .aud-hl{margin:14px 0 4px;font-weight:600}.aud-have{list-style:none;margin:0;padding:0}
 .aud-have li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.88rem}
 .aud-x{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font-size:1.1rem;line-height:1}
+.home-sx{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border-radius:20px;text-decoration:none;color:var(--gt);background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));border:1px solid var(--gb);box-shadow:0 6px 14px -8px rgba(140,100,20,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+.home-sx-i{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);border:1px solid var(--gb)}.home-sx-i .ico{width:24px;height:24px}
+.home-sx-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.home-sx-t b{font-size:1.12rem}.home-sx-t small{font-size:.8rem;opacity:.8}
 .sx-l{margin:4px 0 8px}.sx-pick{display:flex;flex-wrap:wrap;gap:8px}
 .sx-c{font:inherit;font-size:.88rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .sx-c[aria-pressed="true"]{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));border-color:var(--gb);color:var(--gt);font-weight:600}
@@ -3320,11 +3323,12 @@ Object.assign(I,{
 const TILES2=[["mushaf","mushaf","#1F6B52","#p-mushaf"],["duas","dua","#9C7426"],["ziyarat","dome","#1E7F86"],["months","moon","#3F5A8C"],
   ["sahifa","scroll","#7A3E4C"],["mafatih","key","#2E6B3F"],["wisdom","quote","#8A6A2A"],["events","calb","#6A4C82"],
   ["khatma","ring","#B0752A"],["qibla","compass","#2F6F73"],["tasbih","beads","#8C3B4A"],["prayer","clock","#355C7D"],
-  ["hifz","brain","#5D7A2E"],["search","srch","#4A5D66"],["qada","qada","#6B5B3E"],["will","pen","#5B4636"]];
+  ["hifz","brain","#5D7A2E"],["will","pen","#5B4636"],["qada","qada","#6B5B3E"]];
 const tileName=k=>(L().tl[k]||L().tl2[k]);
 libHtml=function(){
   return `<section class="card" id="libCard"><div class="lib-h"><b>${L().lib}</b><span class="fine">${L().libSub}</span></div>
     <nav class="tiles" aria-label="${L().lib}">${TILES2.map(([k,ic,c,h])=>`<a class="tile" href="${h||"#p-"+k}" style="--tc:${c}"><i>${I[ic]}</i><span>${tileName(k)}</span></a>`).join("")}</nav>
+    <a class="home-sx" href="#p-search"><span class="home-sx-i">${I.search}</span><span class="home-sx-t"><b>${L().homeSx}</b><small>${L().homeSxD}</small></span></a>
     <div class="tools"><a class="act" href="#p-notify">${I.bell}<span>${L().tNotify}</span></a><a class="act" href="#p-offline">${I.cloud}<span>${L().tOffline}</span></a><a class="act" href="#p-stats">${I.chart}<span>${L().tStats}</span></a><a class="act" href="#p-backup">${I.save}<span>${L().tBackup}</span></a></div></section>`;
 };
 const todClass=h=>h>=4&&h<7?"tod-dawn":h>=7&&h<16?"tod-day":h>=16&&h<19?"tod-dusk":"tod-night";
@@ -3418,7 +3422,7 @@ Object.assign(T.ar,{
     backup:["النسخ الاحتياطي","احفظ بياناتك في ملف واسترجعها"],hifz:["وضع الحفظ","إخفاء تدريجي للكلمات واختبار سريع"]},
   sPh:"اكتب كلمة أو اسم سورة",sSurahs:"السور",sAyat:n=>"الآيات ("+AR(n)+")",sNone:"لا نتائج.",sOnline:"نتائج من الإنترنت",sLocal:"من النصوص المحفوظة على جهازك",
   sHint:"البحث يتجاهل التشكيل والهمزات والتاء المربوطة، ويجد مشتقّات الكلمة. للبحث بلا إنترنت نزّل المحتوى من صفحة «بلا إنترنت».",sMore:"عرض المزيد",sBusy:"جارٍ البحث…",
-  sxPick:"١. اختر أين تبحث",sxPickN:"(يمكنك اختيار أكثر من باب)",sxAll:"اختر الكل",sxNone:"امسح الاختيار",sxWord:"٢. اكتب كلمة البحث",sxNeed:"اختر بابًا واحدًا على الأقل.",sxForms:(w,n)=>"«"+w+"» ومشتقّاتها في الأبواب المختارة ("+AR(n)+"):",sxPhrase:(w,n)=>"«"+w+"» في الأبواب المختارة ("+AR(n)+"):",sxMiss:"هذا الباب غير منزَّل على جهازك. نزّله من صفحة «بلا إنترنت» أو اتصل بالإنترنت.",sxArOnly:"نصوص هذا الباب عربية، فاكتب الكلمة بالعربي.",sxHk:n=>"قصار الحكم "+AR(n),sxRjh:"أحاديث رجب",
+  homeSx:"ابحث في المكتبة",homeSxD:"القرآن، التفسير، الأدعية، نهج البلاغة…",sxPick:"١. اختر أين تبحث",sxPickN:"(يمكنك اختيار أكثر من باب)",sxAll:"اختر الكل",sxNone:"امسح الاختيار",sxWord:"٢. اكتب كلمة البحث",sxNeed:"اختر بابًا واحدًا على الأقل.",sxForms:(w,n)=>"«"+w+"» ومشتقّاتها في الأبواب المختارة ("+AR(n)+"):",sxPhrase:(w,n)=>"«"+w+"» في الأبواب المختارة ("+AR(n)+"):",sxMiss:"هذا الباب غير منزَّل على جهازك. نزّله من صفحة «بلا إنترنت» أو اتصل بالإنترنت.",sxArOnly:"نصوص هذا الباب عربية، فاكتب الكلمة بالعربي.",sxHk:n=>"قصار الحكم "+AR(n),sxRjh:"أحاديث رجب",
   sxB:{q:"القرآن الكريم",t:"تفسير شُبّر",s:"الصحيفة السجادية",m:"مفاتيح الجنان",n:"نهج البلاغة",k:"قصص القرآن",r:"أحاديث رجب"},
   rdSet:"إعدادات القراءة",rdFont:"خط المصحف",rdSize:"حجم الخط",rdFollow:"متابعة التلاوة (تمييز الآية وتمرير تلقائي)",rdHifz:"وضع الحفظ",
   hz:["بلا إخفاء","إخفاء خفيف","إخفاء النصف","أول كلمة فقط"],hzQuiz:"اختبرني",hzQuizT:"أكمل الآية المظلّلة، ثم اضغط الكلمات لتظهر",hzHint:"اضغط أي كلمة مخفية لإظهارها.",
@@ -3436,7 +3440,7 @@ Object.assign(T.fr,{
     backup:["Sauvegarde","Enregistrez vos données dans un fichier"],hifz:["Mémorisation","Masquage progressif des mots et quiz"]},
   sPh:"Un mot ou un nom de sourate",sSurahs:"Sourates",sAyat:n=>"Versets ("+n+")",sNone:"Aucun résultat.",sOnline:"Résultats en ligne",sLocal:"Textes enregistrés sur l'appareil",
   sHint:"La recherche ignore voyelles, hamzas et tâ’ marbûta, et trouve les mots de même racine. Hors ligne, téléchargez d’abord le contenu (page « Hors ligne »).",sMore:"Afficher plus",sBusy:"Recherche…",
-  sxPick:"1. Où chercher",sxPickN:"(plusieurs sections possibles)",sxAll:"Tout choisir",sxNone:"Tout effacer",sxWord:"2. Le mot à chercher",sxNeed:"Choisissez au moins une section.",sxForms:(w,n)=>"Recherche de « "+w+" » et de ses dérivés dans "+n+" section(s) :",sxPhrase:(w,n)=>"Recherche de « "+w+" » dans "+n+" section(s) :",sxMiss:"Cette section n’est pas téléchargée sur l’appareil. Téléchargez-la (page « Hors ligne ») ou connectez-vous.",sxArOnly:"Les textes de cette section sont en arabe : tapez le mot en arabe.",sxHk:n=>"Sentence "+n,sxRjh:"Hadiths de Rajab",
+  homeSx:"Rechercher",homeSxD:"Coran, tafsir, invocations, Nahj al-Balâgha…",sxPick:"1. Où chercher",sxPickN:"(plusieurs sections possibles)",sxAll:"Tout choisir",sxNone:"Tout effacer",sxWord:"2. Le mot à chercher",sxNeed:"Choisissez au moins une section.",sxForms:(w,n)=>"Recherche de « "+w+" » et de ses dérivés dans "+n+" section(s) :",sxPhrase:(w,n)=>"Recherche de « "+w+" » dans "+n+" section(s) :",sxMiss:"Cette section n’est pas téléchargée sur l’appareil. Téléchargez-la (page « Hors ligne ») ou connectez-vous.",sxArOnly:"Les textes de cette section sont en arabe : tapez le mot en arabe.",sxHk:n=>"Sentence "+n,sxRjh:"Hadiths de Rajab",
   sxB:{q:"Coran",t:"Tafsir Shubbar",s:"Sahîfa Sajjâdiyya",m:"Mafâtîh al-Jinân",n:"Nahj al-Balâgha",k:"Récits du Coran",r:"Hadiths de Rajab"},
   rdSet:"Réglages de lecture",rdFont:"Police du mushaf",rdSize:"Taille",rdFollow:"Suivre la récitation (surlignage et défilement)",rdHifz:"Mémorisation",
   hz:["Aucun masquage","Léger","La moitié","Premier mot seulement"],hzQuiz:"Quiz",hzQuizT:"Complétez le verset surligné, puis touchez les mots pour les révéler",hzHint:"Touchez un mot masqué pour le révéler.",
