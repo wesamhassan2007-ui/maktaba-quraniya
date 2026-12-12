@@ -792,6 +792,7 @@ header.top{background:var(--deep);border-bottom:1px solid var(--line);box-shadow
 .qs-tf details summary{cursor:pointer;font-size:.82rem;color:var(--muted)}
 .qs-src{font-size:.78rem;color:var(--muted)}
 .qs-q{color:var(--accent-text)}
+.qs-d{font-family:var(--display);font-size:1.12em;line-height:1}
 .qs-band{padding-block:10px}.qs-band .qs-art{max-height:110px}
 .qs-nav{display:flex;justify-content:space-between;gap:8px}
 .qs-nav .act{min-height:44px}.qs-nav .act:disabled{opacity:.45}
@@ -2351,9 +2352,10 @@ function playAyah(){
   stopAyah();if(playing)pause();
   const{n,a}=sheetCtx,urls=ayUrls(n,a);let i=0;ayLeft=ayRep||1;
   const au=new Audio();ayA=au;
-  au.addEventListener("error",()=>{if(ayA!==au)return;if(++i<urls.length){au.src=urls[i];au.play().catch(()=>{})}else{stopAyah();toast(L().ayErr)}});
+  // الفشل الواحد يطلق حدث error ويرفض play معًا؛ لا يُحسب إلا مرة واحدة لكل مصدر
+  au.addEventListener("error",()=>{if(ayA!==au||au.dataset.f===au.src)return;au.dataset.f=au.src;if(++i<urls.length){au.src=urls[i];au.play().catch(()=>{})}else{stopAyah();toast(L().ayErr)}});
   au.addEventListener("ended",()=>{if(ayA!==au)return;if(ayRep===0){au.currentTime=0;au.play().catch(()=>{});return}if(--ayLeft>0){au.currentTime=0;au.play().catch(()=>{});paintAy()}else stopAyah()});
-  au.src=urls[0];au.play().catch(err=>{if(ayA===au&&!(err&&err.name==="AbortError")){if(++i<urls.length){au.src=urls[i];au.play().catch(()=>{})}else{stopAyah();toast(L().ayErr)}}});
+  au.src=urls[0];au.play().catch(err=>{if(ayA===au&&!(err&&err.name==="AbortError")&&au.dataset.f!==au.src){au.dataset.f=au.src;if(++i<urls.length){au.src=urls[i];au.play().catch(()=>{})}else{stopAyah();toast(L().ayErr)}}});
   paintAy();
 }
 const MY={};
@@ -3990,6 +3992,7 @@ let QS=null;
 async function qsLoad(){if(QS)return QS;const d=await getData("qisas.json");QS=d;return d}
 const qsGet=id=>QS&&QS.stories.find(s=>s.id===id);
 const qsQ=t=>esc(t).replace(/\{\s*([^{}]*?)\s*\}/g,'<span class="qs-q">﴿$1﴾</span>');
+const qsDg=t=>esc(t).replace(/[٠-٩]+(?:–[٠-٩]+)?/g,m=>`<span class="qs-d">${m}</span>`);
 const qsTx=x=>Array.isArray(x)?x[isAr()?0:1]:x;
 function qsCover(st,tag,kicker,extra){
   return `<${tag} class="qs-cover"${tag==="a"?` href="#p-qisas-${st.id}"`:""}><span class="qs-cx"><span class="qs-k">${esc(kicker)}</span><b class="qs-h">${esc(qsTx(st.t))}</b><span class="qs-sub"${isAr()?"":' lang="fr"'}>${esc(qsTx(st.sub))}</span>${extra||""}</span>${qsArt(st.art)}</${tag}>`;
@@ -4013,7 +4016,7 @@ afterHome=function(){_qsAfter();paintQw()};
 PAGE_FN.qisas=async function(){
   const body=$("pgBody");
   try{await qsLoad()}catch(e){body.innerHTML=`<p class="fine">${L().qsErr}</p>`;return}
-  body.innerHTML=`<div class="qs-list">${QS.stories.map(st=>qsCover(st,"a",qsKick(st),`<span class="qs-meta">${L().qsScenes(st.scenes.length)}</span>`)).join("")}</div>
+  body.innerHTML=`<div class="qs-list">${QS.stories.map(st=>qsCover(st,"a",qsKick(st),`<span class="qs-meta">${qsDg(L().qsScenes(st.scenes.length))}</span>`)).join("")}</div>
     <p class="fine qs-note">${isAr()?"الشرح منقول بنصّه من تفسير القمي (علي بن إبراهيم القمي، ت ٣٢٩هـ) عن نسخة موقع ثقلين، مع ذكر موضعه في كل مشهد.":"Le commentaire vient du Tafsîr d’al-Qummî (m. 329 H), d’après l’édition de Thaqalayn ; sa référence est indiquée à chaque scène. Les résumés français sont traduits par l’application."}</p>`;
 };
 // صفحة القصة: "p-qisas-ID"
@@ -4045,12 +4048,12 @@ function qsPaint(focus){
       <section class="card"><b>${L().qsMore}</b><div class="qs-mini">${others.map(s=>`<a href="#p-qisas-${s.id}">${qsArt(s.art)}<span>${esc(qsTx(s.t))}</span></a>`).join("")}</div></section>`;
   }else{
     const sc=st.scenes[qsI],a=sc.a,first=a[0];
-    el.innerHTML=`${dots}<article class="card qs-sc"><p class="qs-seq">${L().qsScene(qsI+1,n)}</p><h3 id="qsTitle" tabindex="-1">${esc(qsTx(sc.t))}</h3>
+    el.innerHTML=`${dots}<article class="card qs-sc"><p class="qs-seq">${qsDg(L().qsScene(qsI+1,n))}</p><h3 id="qsTitle" tabindex="-1">${esc(qsTx(sc.t))}</h3>
       <blockquote class="qs-ay"><p class="arb" lang="ar" dir="rtl" id="qsAy">${L().loading}</p>${ar?"":`<p class="trn" lang="fr" id="qsAyFr"></p>`}
-        <a class="qs-ref" href="#s-${st.s}-${first}">${esc(L().qsAyRef(st.s,a))}</a></blockquote>
+        <a class="qs-ref" href="#s-${st.s}-${first}">${qsDg(L().qsAyRef(st.s,a))}</a></blockquote>
       <div class="acts"><button type="button" class="act" data-act="qsplay">${I.play}<span>${L().qsListen}</span></button><button type="button" class="act" data-act="qsshare">${I.share}<span>${L().qsShare}</span></button></div>
       <div class="qs-tf"><p class="qs-tfh">${L().qsTf}</p>${ar?`<p class="arb" lang="ar">${qsQ(sc.q)}</p>`:`<p lang="fr">${esc(sc.fr)}</p><details><summary>${L().qsOrig}</summary><p class="arb" lang="ar" dir="rtl">${qsQ(sc.q)}</p></details>`}
-        <p class="qs-src">${esc(L().qsSrc(st.s,sc.src[0],sc.src[1]))}</p></div>
+        <p class="qs-src">${qsDg(L().qsSrc(st.s,sc.src[0],sc.src[1]))}</p></div>
       ${nav}</article>`;
     qsFillAyah(st,sc);
   }
@@ -4073,10 +4076,12 @@ function qsPlay(){
   const st=qsGet(qsCur);if(!st||qsI>=st.scenes.length)return;
   if(qsA){qsStopAudio();return}
   if(typeof stopAyah==="function")stopAyah();if(playing)pause();
-  const list=st.scenes[qsI].a.slice();let k=0,u=0;const au=new Audio();qsA=au;
-  const load=()=>{const urls=ayUrls(st.s,list[k]);au.src=urls[u];au.play().catch(err=>{if(qsA===au&&!(err&&err.name==="AbortError"))fail()})};
-  const fail=()=>{if(qsA!==au)return;if(++u<2)load();else{qsStopAudio();toast(L().ayErr)}};
-  au.addEventListener("error",fail);
+  // كل محاولة لها رقم، فلا يُحسب الفشل الواحد مرتين (حدث error ورفض play معًا) فيُتخطّى المصدر البديل
+  const list=st.scenes[qsI].a.slice();let k=0,u=0,try_=0;const au=new Audio();au.preload="auto";qsA=au;
+  const load=()=>{const t=++try_,urls=ayUrls(st.s,list[k]);au.src=urls[u];au.dataset.t=t;
+    au.play().catch(err=>{if(err&&err.name==="AbortError")return;if(err&&err.name==="NotAllowedError"){qsStopAudio();return}fail(t)})};
+  const fail=t=>{if(qsA!==au||t!==try_)return;if(++u<ayUrls(st.s,list[k]).length)load();else{qsStopAudio();toast(L().ayErr)}};
+  au.addEventListener("error",()=>fail(+au.dataset.t));
   au.addEventListener("ended",()=>{if(qsA!==au)return;if(++k<list.length){u=0;load()}else qsStopAudio()});
   load();qsBtn();
 }
