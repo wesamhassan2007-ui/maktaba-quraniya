@@ -856,13 +856,21 @@ function readResumeRow(){
 function shelfHtml(){
   const ar=isAr();
   const V=ar
-    ?[{t:"المصحف",s:"١١٤ سورة",c:"#173B33",go:"mushaf",d:"١١٤ سورة كاملة، بالنص العثماني والترجمة.",l:"افتح الفاتحة"},
+    ?[{t:"المصحف",s:"١١٤ سورة",c:"#173B33",go:"mushaf",d:"١١٤ سورة كاملة، بالنص العثماني والترجمة.",l:"افتح المصحف"},
       {t:"القرّاء",s:"سبعة أصوات",c:"#9C7426",go:"reciters",d:"اختر صوت التلاوة الذي تفضّله.",l:"اختر القارئ"},
       {t:"البحث",s:"اسم السورة",c:"#3E5A53",go:"sq",d:"ابحث باسم السورة أو برقمها.",l:"ابدأ البحث"}]
-    :[{t:"Mushaf",s:"114 sourates",c:"#173B33",go:"mushaf",d:"114 sourates, texte arabe et traduction.",l:"Ouvrir Al-Fatiha"},
+    :[{t:"Mushaf",s:"114 sourates",c:"#173B33",go:"mushaf",d:"114 sourates, texte arabe et traduction.",l:"Ouvrir le mushaf"},
       {t:"Récitateurs",s:"sept voix",c:"#9C7426",go:"reciters",d:"Choisissez la voix de la récitation.",l:"Choisir le récitateur"},
       {t:"Recherche",s:"par nom",c:"#3E5A53",go:"sq",d:"Cherchez par nom ou par numéro.",l:"Commencer la recherche"}];
   return `<div class="shelf" role="group" aria-label="${ar?"رفوف المكتبة":"Étagère"}">${V.map(v=>`<button type="button" class="vol" data-vol="${v.go}" data-title="${esc(v.t)}" data-desc="${esc(v.d)}" data-lbl="${esc(v.l)}" aria-expanded="false" style="--c:${v.c}"><span class="vol-face"><span class="vol-t">${v.t}</span><span class="vol-s">${v.s}</span></span></button>`).join("")}</div><div class="vol-panel" id="volPanel" hidden></div>`;
+}
+function mushafHtml(){
+  const c=L().chips;
+  return `<div><p class="label">${L().chooseRec}</p><div class="reciters" id="reciters">${RECITERS.map(r=>`<button type="button" class="rc" data-rec="${r.id}" aria-pressed="${r.id===reciter}"><span class="av">${r.ar[0]}</span><span class="t">${recName(r)}</span></button>`).join("")}</div></div>
+    <div class="toolbar"><label class="search">${I.search}<input id="sq" type="search" placeholder="${L().searchPh}" aria-label="${L().searchAria}" value="${esc(surahQ)}"></label>
+    <div class="chips">${[["all",c[0]],["m",c[1]],["d",c[2]]].map(([v,t])=>`<button type="button" class="chip" data-tf="${v}" aria-pressed="${typeF===v}">${t}</button>`).join("")}<button type="button" class="chip" data-act="juz">${L().juzBtn}</button></div></div>
+    <p class="label">${L().listHint}</p>
+    <div class="surahs" id="surahs"></div><div class="empty" id="noRes" hidden>${L().noRes}</div>`;
 }
 function quranBody(){
   const c=L().chips;
@@ -871,11 +879,7 @@ function quranBody(){
     ${resumeRow()}
     ${homeCards()}
     ${shelfHtml()}
-    <div><p class="label">${L().chooseRec}</p><div class="reciters" id="reciters">${RECITERS.map(r=>`<button type="button" class="rc" data-rec="${r.id}" aria-pressed="${r.id===reciter}"><span class="av">${r.ar[0]}</span><span class="t">${recName(r)}</span></button>`).join("")}</div></div>
-    <div class="toolbar"><label class="search">${I.search}<input id="sq" type="search" placeholder="${L().searchPh}" aria-label="${L().searchAria}" value="${esc(surahQ)}"></label>
-    <div class="chips">${[["all",c[0]],["m",c[1]],["d",c[2]]].map(([v,t])=>`<button type="button" class="chip" data-tf="${v}" aria-pressed="${typeF===v}">${t}</button>`).join("")}<button type="button" class="chip" data-act="juz">${L().juzBtn}</button></div></div>
-    <p class="label">${L().listHint}</p>
-    <div class="surahs" id="surahs"></div><div class="empty" id="noRes" hidden>${L().noRes}</div></div>`;
+    </div>`;
 }
 function visibleSurahs(){const nq=norm(surahQ);return SURAHS.filter(s=>(typeF==="all"||s.type===typeF)&&(!nq||norm(s.name).includes(nq)||norm(s.tr).includes(nq)||norm(frName(s.n)).includes(nq)||String(s.n)===nq))}
 function playBtn(n,label){
@@ -901,7 +905,7 @@ function readHead(n){
   const btn=canPlay?`<button type="button" class="btn-play" id="readPlay" data-play="${keyOf(n)}">${readPlayInner(n)}</button>`
     :`<a class="btn-play" href="${mp3(reciter,n)}" target="_blank" rel="noopener">${I.play}<span>${L().listen}</span></a>`;
   const title=isAr()?`<h1>سورة ${s.name}</h1>`:`<div class="ttl"><h1>${s.tr}</h1><span class="arb">${s.name}</span></div>`;
-  return `<div class="vhead"><div class="wrap"><a class="back" href="#" aria-label="${L().backW} · ${L().back}" title="${L().back}">${I.back}<span>${L().backW}</span></a>${title}<p>${fr?esc(fr)+" · ":""}${typeLbl(s.type)} · ${L().ayat(s.ayat)}</p>${btn}</div></div>`;
+  return `<div class="vhead"><div class="wrap"><a class="back" href="#p-mushaf" aria-label="${L().backW} · ${L().back}" title="${L().back}">${I.back}<span>${L().backW}</span></a>${title}<p>${fr?esc(fr)+" · ":""}${typeLbl(s.type)} · ${L().ayat(s.ayat)}</p>${btn}</div></div>`;
 }
 function readBody(){
   return `<div class="view"><div class="hintrow"><button type="button" class="act" data-act="juz">${I.book}<span>${L().juzBtn}</span></button><span class="fine" id="juzLbl">${(()=>{const g=SOFF[readingN-1]+1;return L().juzOf(unitAt(JUZ_START,g),unitAt(HIZB_START,g))})()}</span></div><div class="hintrow"><p class="hint">${I.tap}${L().tapHint}</p><span class="fsb"><button type="button" data-act="fs-" aria-label="${L().fsDown}">${L().fsDownT}</button><button type="button" data-act="fs+" aria-label="${L().fsUp}">${L().fsUpT}</button><button type="button" data-act="rdset" aria-label="${L().rdSet}" title="${L().rdSet}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button></span></div><div class="hzbar" id="hzBar" hidden></div><div class="${isAr()?"mushaf":"verses"}" id="mushaf"><div class="loading">${L().loading}</div></div><div class="endrow"><button type="button" class="resume-ay" data-act="khdone">${L().khDoneBtn}</button></div>${L().credit?`<p class="credit">${L().credit}</p>`:""}</div>`;
@@ -1053,7 +1057,7 @@ document.addEventListener("click",e=>{
   const t=e.target;
   if(t.closest("[data-close]")){closeSheet();return}
   const vol=t.closest("[data-vol]");if(vol){if(suppressClick){suppressClick=false;return}setOpen(vol.classList.contains("open")?null:vol);return}
-  const go=t.closest("[data-go]");if(go){const id=go.dataset.go;if(id==="mushaf"){location.hash="s-1";return}if(id==="sq"){const q=$("sq");if(q)q.focus()}else{const el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}return}
+  const go=t.closest("[data-go]");if(go){const id=go.dataset.go;if(!$("surahs")){sess.set("mGo",id);location.hash="p-mushaf";return}if(id==="mushaf"){const el=$("surahs");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}if(id==="sq"){const q=$("sq");if(q)q.focus()}else{const el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}return}
   const gt=t.closest("[data-goto]");if(gt){const el=document.querySelector(`.ay[data-ay="${gt.dataset.goto}"]`);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});gt.remove();return}
   const ay=t.closest("[data-ay]");if(ay&&readingN){store.set("ayLast",{n:readingN,a:+ay.dataset.ay});openSheet(readingN,+ay.dataset.ay,ay);return}
   if(t.closest("[data-retry]")&&readingN){$("mushaf").innerHTML=`<div class="loading">${L().loading}</div>`;loadText(readingN);return}
@@ -2923,7 +2927,7 @@ Object.assign(I,{
   qada:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg>'
 });
 // [المفتاح، الأيقونة، اللون، الرابط]
-const TILES2=[["mushaf","mushaf","#1F6B52","#s-1"],["duas","dua","#9C7426"],["ziyarat","dome","#1E7F86"],["months","moon","#3F5A8C"],
+const TILES2=[["mushaf","mushaf","#1F6B52","#p-mushaf"],["duas","dua","#9C7426"],["ziyarat","dome","#1E7F86"],["months","moon","#3F5A8C"],
   ["sahifa","scroll","#7A3E4C"],["mafatih","key","#2E6B3F"],["wisdom","quote","#8A6A2A"],["events","calb","#6A4C82"],
   ["khatma","ring","#B0752A"],["qibla","compass","#2F6F73"],["tasbih","beads","#8C3B4A"],["prayer","clock","#355C7D"],
   ["hifz","brain","#5D7A2E"],["search","srch","#4A5D66"],["qada","qada","#6B5B3E"],["will","pen","#5B4636"]];
@@ -3297,6 +3301,16 @@ document.addEventListener("click",e=>{if(!e.target.closest('[data-act="hzgo"]'))
 Object.assign(PAGE_FN,{search:searchPage,tasbih:tasbihPage,stats:statsPage,backup:backupPage,hifz:hifzPage});
 
 $("sleepBtn").onclick=setSleep;paintSleep();const _applyLang=applyLang;applyLang=function(){_applyLang();paintSleep();paintHzBar()};
+
+/* ----- نافذة المصحف: القرّاء والبحث والتصفية وقائمة السور ----- */
+T.ar.pg.mushaf=["المصحف","١١٤ سورة، اختر القارئ أو ابحث عن سورة"];
+T.fr.pg.mushaf=["Mushaf","114 sourates : choisissez un récitateur ou cherchez"];
+PAGE_FN.mushaf=function(){
+  $("pgBody").innerHTML=mushafHtml();renderSurahs();
+  const g=sess.get("mGo",null);sess.set("mGo",null);
+  if(g==="sq"){const q=$("sq");if(q)setTimeout(()=>q.focus(),60)}
+  else if(g==="reciters"){const r=$("reciters");if(r)r.scrollIntoView({block:"center"})}
+};
 applyLang();render();probeAudio();loadFrNames();
 </script>
 
