@@ -548,6 +548,20 @@ mark{background:rgba(216,170,78,.38);color:inherit;border-radius:3px;padding:0 1
 .st-lb{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:.68rem;color:var(--muted);margin-top:4px}
 .st-lb b{display:block;color:var(--ink);font-size:.78rem;font-weight:600}
 .badge.ok{background:rgba(47,111,115,.14);color:#2F6F73}
+/* ===== بطاقة التثبيت ===== */
+.inst-card{position:relative;margin-bottom:14px;border-radius:18px;background:linear-gradient(135deg,#F3D58A,#D8AA4E 45%,#B88A2E);box-shadow:0 10px 24px -12px rgba(156,116,38,.8),inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden;animation:riseIn .5s cubic-bezier(.2,.7,.2,1) both}
+.inst-card::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:insShine 3.2s ease-in-out infinite;pointer-events:none}
+.inst-go{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 16px;padding-inline-end:52px;border:0;background:none;color:#2A1E06;font:inherit;text-align:start;cursor:pointer}
+.inst-go:active{transform:scale(.98)}
+.inst-ic{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:14px;background:#173B33;color:#F3D58A;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.inst-ic svg{width:24px;height:24px}
+.inst-x{display:flex;flex-direction:column;gap:2px;min-width:0}
+.inst-x b{font-family:var(--display);font-size:1.25rem;line-height:1.3}
+[lang="fr"] .inst-x b{font-family:var(--body);font-size:1.05rem}
+.inst-x small{font-size:.8rem;opacity:.85;line-height:1.5}
+.inst-later{position:absolute;top:8px;inset-inline-end:8px;z-index:1;width:34px;height:34px;border-radius:50%;border:0;background:rgba(42,30,6,.12);color:#2A1E06;font-size:.9rem}
+.inst-ios{margin:0;padding:0 16px 14px;color:#2A1E06;font-size:.9rem;line-height:1.7}
+@media (prefers-reduced-motion:reduce){.inst-card::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1068,7 +1082,7 @@ Object.assign(T.ar,{
   prayerIn:(h,m)=>h?"بعد "+AR(h)+" س و"+AR(m)+" د":"بعد "+AR(m)+" د",prayerErr:"تعذّر تحميل المواقيت.",prayerDeny:"لم يُسمح بالوصول إلى الموقع",
   prayerNote:"المصدر: Aladhan · حسب موقعك",prayerOff:"إيقاف",
   pn:{Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"},
-  instLbl:"ثبّت التطبيق",iosTip:"على الآيفون: اضغط زر المشاركة ⬆︎ في المتصفح، ثم «إضافة إلى الشاشة الرئيسية».",
+  instLbl:"ثبّت التطبيق على جهازك",instSub:"اضغط هنا ليصبح التطبيق على شاشتك، ويعمل أسرع وبلا متصفح",instLater:"لاحقًا",iosTip:"على الآيفون: اضغط زر المشاركة ⬆︎ في المتصفح، ثم «إضافة إلى الشاشة الرئيسية».",
   install:"ثبّت المكتبة على هاتفك لتفتحها بنقرة وتعمل بلا إنترنت",installBtn:"تثبيت",installIos:"للتثبيت على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",dismiss:"إخفاء",
   fsDown:"تصغير الخط",fsUp:"تكبير الخط",fsDownT:"أ−",fsUpT:"أ+",
   ayPlay:"استمع للآية",ayStop:"إيقاف",ayRepeat:"التكرار",ayErr:"تعذّر تشغيل تلاوة الآية",
@@ -1097,7 +1111,7 @@ Object.assign(T.fr,{
   prayerIn:(h,m)=>h?"dans "+h+" h "+m+" min":"dans "+m+" min",prayerErr:"Impossible de charger les horaires.",prayerDeny:"Accès à la position refusé",
   prayerNote:"Source : Aladhan · selon votre position",prayerOff:"Désactiver",
   pn:{Fajr:"Fajr",Sunrise:"Lever du soleil",Dhuhr:"Dhuhr",Asr:"Asr",Maghrib:"Maghrib",Isha:"Isha"},
-  instLbl:"Installer l'application",iosTip:"Sur iPhone : touchez le bouton Partager ⬆︎ dans le navigateur, puis « Sur l'écran d'accueil ».",
+  instLbl:"Installer l'application",instSub:"Touchez ici pour l'ajouter à votre écran : plus rapide, sans navigateur",instLater:"Plus tard",iosTip:"Sur iPhone : touchez le bouton Partager ⬆︎ dans le navigateur, puis « Sur l'écran d'accueil ».",
   install:"Installez la bibliothèque sur votre téléphone : un toucher pour l'ouvrir, même sans Internet",installBtn:"Installer",installIos:"Sur iPhone : touchez le bouton Partager puis « Sur l'écran d'accueil ».",dismiss:"Masquer",
   fsDown:"Réduire la taille du texte",fsUp:"Agrandir la taille du texte",fsDownT:"A−",fsUpT:"A+",
   ayPlay:"Écouter le verset",ayStop:"Arrêter",ayRepeat:"Répétition",ayErr:"Impossible de lire la récitation du verset",
@@ -1440,25 +1454,29 @@ function askLocation(){
 let deferredInstall=null;
 const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent||"");
-function instHtml(){return ""}
+function instHtml(){return `<div id="instSlot"></div>`}
+const instDone=()=>isStandalone()||store.get("instOk",false);
 function refreshInstall(){
-  const b=$("instBtn");if(!b)return;
-  const show=!isStandalone()&&(!!deferredInstall||isIOS());
-  b.hidden=!show;b.querySelector("span").textContent=L().instLbl;b.setAttribute("aria-label",L().instLbl);
-  if(!show)hideIosTip();
+  const hb=$("instBtn");if(hb)hb.hidden=true; // زر الهيدر القديم لم يعد يُستخدم
+  const slot=$("instSlot");if(!slot)return;
+  const snooze=store.get("instLater",0);
+  const show=!instDone()&&(!!deferredInstall||isIOS())&&Date.now()>snooze;
+  if(!show){slot.innerHTML="";return}
+  if(slot.firstChild)return;
+  slot.innerHTML=`<section class="inst-card" id="instCard"><button type="button" class="inst-go" data-act="install">
+      <span class="inst-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span>
+      <span class="inst-x"><b>${L().instLbl}</b><small>${L().instSub}</small></span></button>
+    <button type="button" class="inst-later" data-act="instlater" aria-label="${L().instLater}" title="${L().instLater}">✕</button>
+    <p class="inst-ios" hidden>${L().iosTip}</p></section>`;
 }
-let iosTipT=null;
-function hideIosTip(){const t=$("iosTip");if(t)t.classList.remove("open");clearTimeout(iosTipT)}
-function showIosTip(){const t=$("iosTip");if(!t)return;t.querySelector("p").textContent=L().iosTip;t.classList.add("open");clearTimeout(iosTipT);iosTipT=setTimeout(hideIosTip,10000)}
-addEventListener("DOMContentLoaded",()=>{
-  const b=$("instBtn");if(!b)return;
-  b.addEventListener("click",async()=>{
-    if(deferredInstall){const d=deferredInstall;try{d.prompt();await d.userChoice}catch(err){}deferredInstall=null;refreshInstall();return}
-    if(isIOS())showIosTip();
-  });
+document.addEventListener("click",async e=>{
+  if(e.target.closest('[data-act="instlater"]')){store.set("instLater",Date.now()+7*864e5);refreshInstall();return}
+  if(!e.target.closest('[data-act="install"]'))return;
+  if(deferredInstall){const d=deferredInstall;deferredInstall=null;try{d.prompt();const c=await d.userChoice;if(c&&c.outcome==="accepted")store.set("instOk",true)}catch(err){}refreshInstall();return}
+  if(isIOS()){const t=document.querySelector("#instCard .inst-ios");if(t)t.hidden=!t.hidden}
 });
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;refreshInstall()});
-addEventListener("appinstalled",()=>{deferredInstall=null;refreshInstall()});
+addEventListener("appinstalled",()=>{deferredInstall=null;store.set("instOk",true);refreshInstall()});
 
 /* ---------- التقويم الهجري والميلادي ---------- */
 const HM_AR=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
@@ -2994,7 +3012,7 @@ Object.assign(PAGE_FN,{
   prayer(){$("pgBody").innerHTML=prayerHtml();startPrayer()},
   qada(){$("pgBody").innerHTML=qadaHtml();paintQada()}
 });
-homeCards=function(){return calHtml()+nextPrHtml()+libHtml()+notesHtml()+dailyHtml()+duaHtml()+khRingHtml()+favsHtml()+instHtml()};
+homeCards=function(){return instHtml()+calHtml()+nextPrHtml()+libHtml()+notesHtml()+dailyHtml()+duaHtml()+khRingHtml()+favsHtml()};
 afterHome=function(){
   paintCal();paintNotes();clearInterval(calTimer);calTimer=setInterval(paintCal,60000);paintFavs();refreshInstall();loadDaily();paintDua();paintKhRing();
   startPrayer();paintNextPr();clearInterval(homeTimer);
@@ -3282,6 +3300,17 @@ $("sleepBtn").onclick=setSleep;paintSleep();const _applyLang=applyLang;applyLang
 applyLang();render();probeAudio();loadFrNames();
 </script>
 
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>
+/* تسجيل ذاكرة الخدمة مع فحص التحديث عند كل فتح، وإعادة التحميل مرة واحدة حين تصل نسخة جديدة */
+if("serviceWorker" in navigator)addEventListener("load",()=>{
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had||reloaded)return;reloaded=true;location.reload()});
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
+    const chk=()=>reg.update().catch(()=>{});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});
+    setInterval(chk,30*60*1000);
+  }).catch(()=>{});
+});
+</script>
 </body>
 </html>
