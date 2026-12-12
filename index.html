@@ -757,6 +757,52 @@ header.top{background:var(--deep);border-bottom:1px solid var(--line);box-shadow
 .rjh-btns .rjh-nx{width:44px;height:44px}
 .np-x .np-t{align-self:flex-start}
 </style>
+<style>
+/* ===================== قصص القرآن ===================== */
+.qs-cover{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:10px;padding:16px 18px;border-radius:var(--r);background:var(--deep);color:var(--on-deep);border:1px solid rgba(216,170,78,.28);text-decoration:none;overflow:hidden;min-width:0}
+.qs-cx{display:grid;gap:4px;min-width:0}
+.qs-k{color:var(--gold);font-size:.76rem;font-weight:700;letter-spacing:.02em}
+.qs-h{font-family:var(--display);font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.qs-sub{font-family:var(--display);font-size:1.02rem;line-height:1.6;color:var(--on-deep-2);overflow-wrap:anywhere}
+.qs-meta{font-size:.8rem;color:var(--on-deep-2)}
+.qs-btn{justify-self:start;margin-top:6px;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--gold);color:var(--accent-ink);font-weight:700;font-size:.88rem}
+.qs-art{width:100%;height:auto;max-height:160px}
+.qs-art .g{fill:var(--gold)}.qs-art .l{fill:var(--on-deep)}.qs-art .bg{fill:var(--deep)}.qs-art .ac{fill:var(--accent)}
+.qs-art .ln,.qs-art .lng{fill:none;stroke-width:2;stroke-linecap:round}.qs-art .ln{stroke:var(--on-deep)}.qs-art .lng{stroke:var(--gold)}
+.qs-list{display:grid;gap:12px}
+@media (min-width:720px){.qs-list{grid-template-columns:1fr 1fr}}
+.qs-note{margin:0}
+.qs-story{display:grid;gap:14px;min-width:0}
+.qs-dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.qs-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.qs-dots i.done{background:var(--accent);opacity:.45}.qs-dots i.on{background:var(--accent);transform:scale(1.25)}
+.qs-dots i.end{border-radius:2px}
+.qs-sc{gap:12px}
+.qs-sc h3{margin:0;font-family:var(--display);font-size:clamp(1.45rem,5vw,1.9rem);line-height:1.3;outline:none}
+.qs-seq{margin:0;color:var(--accent-text);font-size:.8rem;font-weight:700}
+.qs-ay{margin:0;padding:14px 16px;background:var(--soft);border-inline-start:3px solid var(--accent);border-radius:10px;display:grid;gap:6px;min-width:0}
+.qs-ay .arb{margin:0;font-size:calc(1.4rem*var(--fs,1));line-height:2.1;text-align:justify;overflow-wrap:anywhere}
+.qs-ay .trn{margin:0;color:var(--tr);font-size:.92rem;line-height:1.6}
+.qs-n{color:var(--accent);font-size:.9em}
+.qs-ref{font-size:.82rem;color:var(--accent-text);justify-self:start}
+.qs-tf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;min-width:0}
+.qs-tf p{margin:0}
+.qs-tfh{font-size:.8rem;font-weight:700;color:var(--accent-text)}
+.qs-tf .arb{font-size:1.18rem;line-height:2;text-align:justify;overflow-wrap:anywhere}
+.qs-tf details summary{cursor:pointer;font-size:.82rem;color:var(--muted)}
+.qs-src{font-size:.78rem;color:var(--muted)}
+.qs-q{color:var(--accent-text)}
+.qs-band{padding-block:10px}.qs-band .qs-art{max-height:110px}
+.qs-nav{display:flex;justify-content:space-between;gap:8px}
+.qs-nav .act{min-height:44px}.qs-nav .act:disabled{opacity:.45}
+.qs-nav .act.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.qs-box{display:grid;gap:4px}.qs-box h3{font-size:1.25rem!important}.qs-box p{margin:0;font-family:var(--display);font-size:1.15rem;line-height:1.9}
+.qs-mine{margin:0;font-size:.76rem;color:var(--muted)}
+.qs-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.qs-mini a{display:grid;gap:4px;padding:8px;border-radius:12px;background:var(--deep);color:var(--on-deep);text-decoration:none;font-family:var(--display);font-size:1.02rem;text-align:center}
+.qs-mini .qs-art{max-height:70px}
+@media (max-width:420px){.qs-cover{padding:14px}.qs-art{max-height:120px}.qs-h{font-size:1.5rem}}
+</style>
 </head>
 <body>
 
@@ -3912,6 +3958,148 @@ quranBody=function(){
 homeCards=function(){return `<div class="duo">${calHtml()}${isRajab()?rjhHtml():""}</div>`+suggHtml()+nextPrHtml()+libHtml()+notesHtml()+dailyHtml()+duaHtml()+favsHtml()};
 const _afterHome=afterHome;
 afterHome=function(){paintRjh();_afterHome()};
+/* ===================== قصص القرآن: مشاهد من القصص مع الآيات وشرح تفسير القمي (data/qisas.json) ===================== */
+Object.assign(T.ar,{qsK:"قصص القرآن",qsWeek:"قصة الأسبوع",qsStart:"ابدأ القصة",qsScene:(i,n)=>`المشهد ${AR(i)} من ${AR(n)}`,qsScenes:n=>AR(n)+" مشاهد",
+  qsPrev:"السابق",qsNext:"التالي",qsEnd:"الخاتمة",qsAgain:"من البداية",qsListen:"استمع للآيات",qsStop:"إيقاف",qsShare:"مشاركة",qsCopied:"نُسخت القصة",
+  qsTf:"من تفسير القمي",qsSrc:(s,a,b)=>`تفسير القمي، سورة ${SURAHS[s-1].name}، ${a===b?"ذيل الآية "+AR(a):"الآيات "+AR(a)+"–"+AR(b)}`,
+  qsRef:"للتأمّل",qsLes:"درس عملي",qsMine:"من إعداد التطبيق، وليس من التفسير",qsMore:"قصص أخرى",qsAll:"كل القصص",
+  qsAyRef:(s,a)=>`سورة ${SURAHS[s-1].name}، ${a.length>1?"الآيات "+AR(a[0])+"–"+AR(a[a.length-1]):"الآية "+AR(a[0])}`,qsErr:"تعذّر تحميل القصص",qsAyErr:"تعذّر تحميل نص الآية"});
+Object.assign(T.fr,{qsK:"Récits du Coran",qsWeek:"Récit de la semaine",qsStart:"Commencer le récit",qsScene:(i,n)=>`Scène ${i} sur ${n}`,qsScenes:n=>n+" scènes",
+  qsPrev:"Précédent",qsNext:"Suivant",qsEnd:"Conclusion",qsAgain:"Recommencer",qsListen:"Écouter les versets",qsStop:"Arrêter",qsShare:"Partager",qsCopied:"Récit copié",
+  qsTf:"Résumé traduit de l’arabe (Tafsîr al-Qummî)",qsSrc:(s,a,b)=>`Tafsîr al-Qummî, sourate ${SURAHS[s-1].tr}, ${a===b?"v. "+a:"v. "+a+"–"+b}`,
+  qsRef:"Pour réfléchir",qsLes:"Leçon pratique",qsMine:"Rédigé par l’application, ne fait pas partie du tafsir",qsMore:"Autres récits",qsAll:"Tous les récits",
+  qsAyRef:(s,a)=>`${SURAHS[s-1].tr}, ${a.length>1?"v. "+a[0]+"–"+a[a.length-1]:"v. "+a[0]}`,qsErr:"Impossible de charger les récits",qsAyErr:"Texte du verset indisponible",qsOrig:"Texte arabe du tafsir"});
+T.ar.tl2.qisas="قصص القرآن";T.fr.tl2.qisas="Récits";
+T.ar.pg.qisas=["قصص القرآن","مشهدًا مشهدًا، مع الآيات وشرحها من تفسير القمي"];
+T.fr.pg.qisas=["Récits du Coran","Scène par scène, avec les versets et le commentaire d’al-Qummî"];
+const QS_IDS=["musa","ibrahim","nuh","kahf","yusuf"];
+QS_IDS.forEach(id=>{T.ar.pg["qisas-"+id]=T.ar.pg.qisas;T.fr.pg["qisas-"+id]=T.fr.pg.qisas});
+I.qisas='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6c2.5-1.4 5.5-1.5 8-.5V19c-2.5-1-5.5-.9-8 .5-2.5-1.4-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/><path d="M16 9.5c.9.6 1.4 1.5 1.4 2.5M7 10h2.5M7 13h2.5"/></svg>';
+TILES2.splice(1,0,["qisas","qisas","#7A4B2A"]);
+
+// رسومات أصلية بسيطة تتبع ألوان التطبيق (لا تصوير للأنبياء أو الأشخاص)
+const QS_ART={
+  sea:'<circle cx="140" cy="58" r="30" class="g" opacity=".25"/><circle cx="140" cy="58" r="19" class="g"/><path d="M140 92 188 200H92Z" class="g" opacity=".3"/><path d="M0 60c48 12 52 40 100 55 10 22-8 58-24 85H0zM280 56c-50 16-54 41-104 58-9 25 8 60 26 86h78z" class="l" opacity=".22"/><g class="ln" opacity=".5"><path d="M0 84c42 12 52 38 88 50M0 106c35 10 48 33 85 44M0 128c30 10 42 27 76 40M280 82c-42 13-55 40-93 51M280 104c-35 10-48 33-85 44M280 126c-30 11-43 28-76 40"/></g><g class="g"><circle cx="64" cy="34" r="2"/><circle cx="214" cy="28" r="2"/><circle cx="236" cy="54" r="1.3"/><circle cx="100" cy="22" r="1.5"/></g>',
+  fire:'<g class="l" opacity=".16"><circle cx="140" cy="120" r="82"/></g><path d="M140 30c22 34 52 52 52 96a52 52 0 0 1-104 0c0-26 14-38 22-58 6 16 14 22 20 26 4-22 2-42 10-64z" class="g" opacity=".55"/><path d="M140 82c12 18 28 28 28 52a28 28 0 0 1-56 0c0-14 8-22 12-32 4 9 8 12 12 14 2-12 0-22 4-34z" class="g"/><g class="ac"><path d="M70 176c10-18 28-22 42-14-12 2-24 8-42 14z"/><path d="M210 176c-10-18-28-22-42-14 12 2 24 8 42 14z"/><path d="M96 190c4-14 16-20 28-16-8 4-16 8-28 16zM184 190c-4-14-16-20-28-16 8 4 16 8 28 16z"/></g><g class="g"><circle cx="60" cy="40" r="1.6"/><circle cx="224" cy="48" r="2"/><circle cx="200" cy="22" r="1.3"/></g>',
+  ark:'<g class="ln" opacity=".35"><path d="M40 10 30 60M80 4 70 54M200 8l-10 50M240 14l-10 50M120 2l-8 40M162 4l-8 40"/></g><path d="M150 120 200 70l40 50z" class="l" opacity=".18"/><path d="M58 122h164l-18 34H78z" class="g"/><path d="M98 98h70v24H98z" class="l" opacity=".55"/><path d="M110 104h10v10h-10zM130 104h10v10h-10zM150 104h10v10h-10z" class="g" opacity=".8"/><path d="M128 98l12-16 12 16" class="g"/><g class="ln" opacity=".55"><path d="M0 164c24-10 46-10 70 0s46 10 70 0 46-10 70 0 46 10 70 0M0 184c24-10 46-10 70 0s46 10 70 0 46-10 70 0 46 10 70 0"/></g>',
+  cave:'<circle cx="214" cy="40" r="18" class="g"/><circle cx="222" cy="34" r="16" class="bg"/><path d="M0 200 70 70l40 30 40-56 130 156z" class="l" opacity=".2"/><path d="M104 200v-46a36 36 0 0 1 72 0v46z" class="bg"/><path d="M104 200v-46a36 36 0 0 1 72 0v46" class="lng"/><g class="g"><circle cx="40" cy="40" r="2"/><circle cx="90" cy="24" r="1.5"/><circle cx="150" cy="16" r="1.8"/><circle cx="250" cy="90" r="1.4"/></g><path d="M140 170c-6 0-10 4-10 8h20c0-4-4-8-10-8z" class="g" opacity=".7"/>',
+  stars:'<circle cx="140" cy="54" r="22" class="g"/><circle cx="196" cy="50" r="12" class="g" opacity=".9"/><circle cx="201" cy="46" r="11" class="bg"/>'+[[40,40],[70,22],[96,52],[60,80],[230,26],[252,60],[226,92],[96,96],[184,98],[30,110],[250,120]].map(([x,y])=>`<path d="M${x} ${y-6}l1.8 4.2 4.2 1.8-4.2 1.8L${x} ${y+6}l-1.8-4.2-4.2-1.8 4.2-1.8z" class="g"/>`).join("")+'<ellipse cx="140" cy="176" rx="46" ry="12" class="l" opacity=".25"/><path d="M94 176v14a46 12 0 0 0 92 0v-14" class="lng"/>'
+};
+const qsArt=k=>`<svg class="qs-art" viewBox="0 0 280 200" aria-hidden="true" focusable="false">${QS_ART[k]||QS_ART.sea}</svg>`;
+let QS=null;
+async function qsLoad(){if(QS)return QS;const d=await getData("qisas.json");QS=d;return d}
+const qsGet=id=>QS&&QS.stories.find(s=>s.id===id);
+const qsQ=t=>esc(t).replace(/\{\s*([^{}]*?)\s*\}/g,'<span class="qs-q">﴿$1﴾</span>');
+const qsTx=x=>Array.isArray(x)?x[isAr()?0:1]:x;
+function qsCover(st,tag,kicker,extra){
+  return `<${tag} class="qs-cover"${tag==="a"?` href="#p-qisas-${st.id}"`:""}><span class="qs-cx"><span class="qs-k">${esc(kicker)}</span><b class="qs-h">${esc(qsTx(st.t))}</b><span class="qs-sub"${isAr()?"":' lang="fr"'}>${esc(qsTx(st.sub))}</span>${extra||""}</span>${qsArt(st.art)}</${tag}>`;
+}
+const qsKick=st=>isAr()?`${L().qsK} · سورة ${SURAHS[st.s-1].name}`:`${L().qsK} · ${SURAHS[st.s-1].tr}`;
+// قصة الأسبوع: تتغيّر كل جمعة
+function qsWeekIdx(n){const d=new Date(),day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5));return ((Math.floor((day-1)/7)%n)+n)%n}
+function qwHtml(){return `<section class="qs-week" id="qwCard" aria-label="${L().qsWeek}"></section>`}
+async function paintQw(){
+  const el=$("qwCard");if(!el)return;
+  try{await qsLoad()}catch(e){el.remove();return}
+  const st=QS.stories[qsWeekIdx(QS.stories.length)];if(!$("qwCard"))return;
+  el.innerHTML=qsCover(st,"a",L().qsWeek+" · "+(isAr()?"سورة "+SURAHS[st.s-1].name:SURAHS[st.s-1].tr),`<span class="qs-btn">${L().qsStart}</span>`);
+}
+const _qsHome=homeCards;
+homeCards=function(){const h=_qsHome(),m='<section class="card" id="libCard"';return h.includes(m)?h.replace(m,qwHtml()+m):h+qwHtml()};
+const _qsAfter=afterHome;
+afterHome=function(){_qsAfter();paintQw()};
+
+// صفحة القائمة
+PAGE_FN.qisas=async function(){
+  const body=$("pgBody");
+  try{await qsLoad()}catch(e){body.innerHTML=`<p class="fine">${L().qsErr}</p>`;return}
+  body.innerHTML=`<div class="qs-list">${QS.stories.map(st=>qsCover(st,"a",qsKick(st),`<span class="qs-meta">${L().qsScenes(st.scenes.length)}</span>`)).join("")}</div>
+    <p class="fine qs-note">${isAr()?"الشرح منقول بنصّه من تفسير القمي (علي بن إبراهيم القمي، ت ٣٢٩هـ) عن نسخة موقع ثقلين، مع ذكر موضعه في كل مشهد.":"Le commentaire vient du Tafsîr d’al-Qummî (m. 329 H), d’après l’édition de Thaqalayn ; sa référence est indiquée à chaque scène. Les résumés français sont traduits par l’application."}</p>`;
+};
+// صفحة القصة: "p-qisas-ID"
+let qsCur=null,qsI=0;
+QS_IDS.forEach(id=>{PAGE_FN["qisas-"+id]=()=>qsOpen(id)});
+async function qsOpen(id){
+  const body=$("pgBody");
+  try{await qsLoad()}catch(e){body.innerHTML=`<p class="fine">${L().qsErr}</p>`;return}
+  const st=qsGet(id);if(!st){location.hash="#p-qisas";return}
+  if(qsCur!==id){qsCur=id;qsI=0}
+  $("viewHead").innerHTML=vHead(qsTx(st.t),"","#p-qisas",L().qsAll);
+  body.innerHTML=`<div class="qs-story"><div class="qs-cover qs-band"><span class="qs-cx"><span class="qs-k">${esc(qsKick(st))}</span><span class="qs-sub"${isAr()?"":' lang="fr"'}>${esc(qsTx(st.sub))}</span></span>${qsArt(st.art)}</div><div id="qsSc"></div></div>`;
+  qsPaint(false);
+}
+function qsPaint(focus){
+  const el=$("qsSc"),st=qsGet(qsCur);if(!el||!st)return;
+  qsStopAudio();
+  const n=st.scenes.length,end=qsI>=n,ar=isAr();
+  const dots=`<div class="qs-dots" aria-hidden="true">${st.scenes.map((_,i)=>`<i class="${i===qsI?"on":i<qsI?"done":""}"></i>`).join("")}<i class="end${end?" on":""}"></i></div>`;
+  const nav=`<nav class="qs-nav" aria-label="${esc(qsTx(st.t))}"><button type="button" class="act" data-act="qsgo" data-d="-1"${qsI===0?" disabled":""}>${L().qsPrev}</button>${end?`<button type="button" class="act on" data-act="qsgo" data-d="0">${L().qsAgain}</button>`:`<button type="button" class="act on" data-act="qsgo" data-d="1">${qsI===n-1?L().qsEnd:L().qsNext}</button>`}</nav>`;
+  if(end){
+    const others=QS.stories.filter(s=>s.id!==st.id);
+    el.innerHTML=`${dots}<article class="card qs-sc"><p class="qs-seq">${L().qsEnd}</p>
+      <div class="qs-box"><h3>${L().qsRef}</h3><p>${esc(qsTx(st.ref))}</p></div>
+      <div class="qs-box"><h3>${L().qsLes}</h3><p>${esc(qsTx(st.les))}</p></div>
+      <p class="qs-mine">${L().qsMine}</p>
+      <div class="acts"><button type="button" class="act" data-act="qsshare">${I.share}<span>${L().qsShare}</span></button></div>
+      ${nav}</article>
+      <section class="card"><b>${L().qsMore}</b><div class="qs-mini">${others.map(s=>`<a href="#p-qisas-${s.id}">${qsArt(s.art)}<span>${esc(qsTx(s.t))}</span></a>`).join("")}</div></section>`;
+  }else{
+    const sc=st.scenes[qsI],a=sc.a,first=a[0];
+    el.innerHTML=`${dots}<article class="card qs-sc"><p class="qs-seq">${L().qsScene(qsI+1,n)}</p><h3 id="qsTitle" tabindex="-1">${esc(qsTx(sc.t))}</h3>
+      <blockquote class="qs-ay"><p class="arb" lang="ar" dir="rtl" id="qsAy">${L().loading}</p>${ar?"":`<p class="trn" lang="fr" id="qsAyFr"></p>`}
+        <a class="qs-ref" href="#s-${st.s}-${first}">${esc(L().qsAyRef(st.s,a))}</a></blockquote>
+      <div class="acts"><button type="button" class="act" data-act="qsplay">${I.play}<span>${L().qsListen}</span></button><button type="button" class="act" data-act="qsshare">${I.share}<span>${L().qsShare}</span></button></div>
+      <div class="qs-tf"><p class="qs-tfh">${L().qsTf}</p>${ar?`<p class="arb" lang="ar">${qsQ(sc.q)}</p>`:`<p lang="fr">${esc(sc.fr)}</p><details><summary>${L().qsOrig}</summary><p class="arb" lang="ar" dir="rtl">${qsQ(sc.q)}</p></details>`}
+        <p class="qs-src">${esc(L().qsSrc(st.s,sc.src[0],sc.src[1]))}</p></div>
+      ${nav}</article>`;
+    qsFillAyah(st,sc);
+  }
+  if(focus){const t=el.querySelector("#qsTitle")||el.querySelector(".qs-seq");el.scrollIntoView({block:"start",behavior:"smooth"});if(t&&t.focus)t.focus({preventScroll:true})}
+}
+async function qsFillAyah(st,sc){
+  const key=st.id+":"+qsI;
+  try{
+    const d=await getSurahText(st.s,!isAr());
+    if(st.id+":"+qsI!==key||!$("qsAy"))return;
+    $("qsAy").innerHTML=sc.a.map(a=>`${esc(d.ar[a-1])} <span class="qs-n">﴿${AR(a)}﴾</span>`).join(" ");
+    const f=$("qsAyFr");if(f)f.textContent=d.fr&&d.fr.length?sc.a.map(a=>d.fr[a-1]).join(" "):"";
+  }catch(e){const x=$("qsAy");if(x&&st.id+":"+qsI===key)x.textContent=L().qsAyErr}
+}
+// تلاوة آيات المشهد بصوت القارئ المختار
+let qsA=null;
+function qsBtn(){const b=document.querySelector('[data-act="qsplay"]');if(b)b.innerHTML=(qsA?I.pause:I.play)+`<span>${qsA?L().qsStop:L().qsListen}</span>`}
+function qsStopAudio(){if(qsA){const a=qsA;qsA=null;a.pause();a.removeAttribute("src")}qsBtn()}
+function qsPlay(){
+  const st=qsGet(qsCur);if(!st||qsI>=st.scenes.length)return;
+  if(qsA){qsStopAudio();return}
+  if(typeof stopAyah==="function")stopAyah();if(playing)pause();
+  const list=st.scenes[qsI].a.slice();let k=0,u=0;const au=new Audio();qsA=au;
+  const load=()=>{const urls=ayUrls(st.s,list[k]);au.src=urls[u];au.play().catch(err=>{if(qsA===au&&!(err&&err.name==="AbortError"))fail()})};
+  const fail=()=>{if(qsA!==au)return;if(++u<2)load();else{qsStopAudio();toast(L().ayErr)}};
+  au.addEventListener("error",fail);
+  au.addEventListener("ended",()=>{if(qsA!==au)return;if(++k<list.length){u=0;load()}else qsStopAudio()});
+  load();qsBtn();
+}
+addEventListener("hashchange",()=>{if(qsA)qsStopAudio()});
+async function qsShare(){
+  const st=qsGet(qsCur);if(!st)return;const ar=isAr(),n=st.scenes.length,url=SITE+"#p-qisas-"+st.id;
+  let txt=qsTx(st.t)+"\n";
+  if(qsI<n){
+    const sc=st.scenes[qsI];let ay="";try{const d=await getSurahText(st.s,false);ay=sc.a.map(a=>d.ar[a-1]).join(" ")}catch(e){}
+    txt+=qsTx(sc.t)+"\n"+(ay?"﴿"+ay+"﴾ ("+L().qsAyRef(st.s,sc.a)+")\n":"")+(ar?sc.q:sc.fr)+"\n— "+L().qsSrc(st.s,sc.src[0],sc.src[1]);
+  }else txt+=L().qsRef+": "+qsTx(st.ref)+"\n"+L().qsLes+": "+qsTx(st.les);
+  txt+="\n"+url;
+  if(navigator.share){try{await navigator.share({title:qsTx(st.t),text:txt});return}catch(err){if(err&&err.name==="AbortError")return}}
+  doCopy(txt,L().qsCopied);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest('[data-act="qsgo"],[data-act="qsplay"],[data-act="qsshare"]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==="qsplay")return qsPlay();
+  if(a==="qsshare")return qsShare();
+  const st=qsGet(qsCur);if(!st)return;const d=+b.dataset.d;
+  qsI=d===0?0:Math.max(0,Math.min(st.scenes.length,qsI+d));qsPaint(true);
+});
 applyLang();render();probeAudio();loadFrNames();
 </script>
 
