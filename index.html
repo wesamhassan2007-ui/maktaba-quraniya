@@ -463,6 +463,12 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .home-sx{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border-radius:20px;text-decoration:none;color:var(--gt);background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));border:1px solid var(--gb);box-shadow:0 6px 14px -8px rgba(140,100,20,.8),inset 0 1px 0 rgba(255,255,255,.6)}
 .home-sx-i{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);border:1px solid var(--gb)}.home-sx-i .ico{width:24px;height:24px}
 .home-sx-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.home-sx-t b{font-size:1.12rem}.home-sx-t small{font-size:.8rem;opacity:.8}
+.hseg{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);margin:0}
+.view>#instSlot:empty{display:none}
+.hseg button{flex:1;font:inherit;font-weight:600;font-size:.95rem;padding:9px 6px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.hseg button[aria-selected="true"]{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));color:var(--gt);box-shadow:0 3px 8px -4px rgba(140,100,20,.7)}
+.view[data-htab="today"] #libCard{display:none}
+.view[data-htab="lib"]>*:not(#libCard):not(.hseg){display:none}
 .sx-l{margin:4px 0 8px}.sx-pick{display:flex;flex-wrap:wrap;gap:8px}
 .sx-c{font:inherit;font-size:.88rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .sx-c[aria-pressed="true"]{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));border-color:var(--gb);color:var(--gt);font-weight:600}
@@ -4276,6 +4282,19 @@ async function paintQw(){
 }
 const _qsHome=homeCards;
 homeCards=function(){const h=_qsHome(),m='<section class="card" id="libCard"';return h.includes(m)?h.replace(m,qwHtml()+m):h+qwHtml()};
+/* ----- الرئيسية بتبويبين: «اليوم» (البطاقات) و«المكتبة» (الأقسام والبحث)، ويُحفظ آخر تبويب ----- */
+Object.assign(T.ar,{htToday:"اليوم",htLib:"المكتبة"});Object.assign(T.fr,{htToday:"Aujourd’hui",htLib:"Bibliothèque"});
+let homeTab=store.get("homeTab","today");if(homeTab!=="lib")homeTab="today";
+const hsegHtml=()=>`<div class="hseg" role="tablist" aria-label="${L().h1}">${[["today",L().htToday],["lib",L().htLib]].map(([k,t])=>`<button type="button" role="tab" data-act="htab" data-v="${k}" aria-selected="${homeTab===k}">${t}</button>`).join("")}</div>`;
+const _quranBodyT=quranBody;
+quranBody=function(){return _quranBodyT().replace('<div class="view">',`<div class="view" data-htab="${homeTab}">${hsegHtml()}`)};
+document.addEventListener("click",e=>{
+  const b=e.target.closest('[data-act="htab"]');if(!b)return;
+  homeTab=b.dataset.v;store.set("homeTab",homeTab);
+  const v=b.closest(".view");if(v)v.dataset.htab=homeTab;
+  document.querySelectorAll('[data-act="htab"]').forEach(x=>x.setAttribute("aria-selected",x.dataset.v===homeTab));
+  const sg=document.querySelector(".hseg");if(sg&&sg.getBoundingClientRect().top<0)sg.scrollIntoView({block:"start"});
+});
 const _qsAfter=afterHome;
 afterHome=function(){_qsAfter();paintQw()};
 
