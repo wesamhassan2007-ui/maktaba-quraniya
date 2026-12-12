@@ -746,6 +746,16 @@ header.top{background:var(--deep);border-bottom:1px solid var(--line);box-shadow
 :root[data-theme="green"] .exit-btn,:root[data-theme="navy"] .exit-btn,:root[data-theme="black"] .exit-btn{color:#F0A08C;border-color:#7A4234}
 #themeBtn{position:relative}
 #themeBtn .th-dot{position:absolute;bottom:7px;inset-inline-end:7px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--deep);background:var(--thc,#E9C55C)}
+
+/* بطاقة التاريخ في رجب: «مستحبات رجب» تملأ الفراغ، و«التقويم» تحتها */
+.duo.two>.cal{display:flex;flex-direction:column}
+.duo.two .cal .cal-t{flex:1;display:flex;flex-direction:column;align-items:stretch}
+.duo.two .cal-btns{flex:1;display:flex;flex-direction:column;gap:8px;width:100%}
+.duo.two .cal-btns .rj-btn{order:-1;flex:1;height:auto;min-height:120px;flex-direction:column;gap:6px;border-radius:18px;font-size:1.05rem;line-height:1.4;text-align:center;white-space:normal;padding:12px 8px}
+.duo.two .cal-btns .rj-btn span:first-child{font-size:1.9rem;line-height:1}
+.rjh-btns{justify-content:center}
+.rjh-btns .rjh-nx{width:44px;height:44px}
+.np-x .np-t{align-self:flex-start}
 </style>
 </head>
 <body>
@@ -1516,7 +1526,7 @@ async function doCopy(t,msg){toast(await copyText(t)?msg:L().copyErr)}
 
 /* ---------- مواقيت الصلاة ---------- */
 let prayerT=null,prayerErr=false,prayerBusy=false,prayerTimer=0,prayerNx=null,prayerTick=0;
-const cdText=d=>{const s=Math.max(0,Math.floor((d-new Date())/1000)),p=x=>String(x).padStart(2,"0");return nLbl(Math.floor(s/3600)+":"+p(Math.floor(s%3600/60))+":"+p(s%60))};
+const cdText=d=>{const s=Math.max(0,Math.floor((d-new Date())/1000)),p=x=>String(x).padStart(2,"0");const h=Math.floor(s/3600);return nLbl((h?h+":"+p(Math.floor(s%3600/60)):Math.floor(s%3600/60))+":"+p(s%60))};
 function prayerHtml(){return `<section class="card" id="prayer"></section>`}
 /* محرّك حساب المواقيت (خوارزمية PrayTimes) — يعمل محليًا بلا إنترنت */
 const PT={
@@ -3118,7 +3128,7 @@ function paintNextPr(){
       <span class="np-x"><span class="label">${L().npTitle}</span><b class="np-n"></b><bdi class="np-t" dir="ltr"></bdi></span><span class="np-cd"><span class="label">${L().npIn}</span><b id="npCd" dir="ltr" role="timer"></b></span></a>`;
   }
   el.querySelector(".np-n").textContent=L().pn[nx.k];el.querySelector(".np-t").textContent=tm;
-  el.querySelector(".fg").style.strokeDashoffset=String(C*(1-fr));
+  el.querySelector(".fg").style.strokeDashoffset=String(C*fr);
   $("npCd").textContent=cdText(nx.d);
 }
 /* ----- حلقة الختمة ----- */
@@ -3851,7 +3861,7 @@ function paintRjh(){
   const t=effToday();if(!t.hj||t.hj.m!==7){el.remove();return}
   const i=(((t.hj.d-1+rjhOff)%RJ_HADITH.length)+RJ_HADITH.length)%RJ_HADITH.length,h=RJ_HADITH[i];
   el.innerHTML=`<b class="rjh-h">${L().rjhT}</b><button type="button" class="rjh-q" data-act="rjhx" data-i="${i}" lang="ar" title="${esc(L().rjhAll)}">${esc(h.t)}</button><button type="button" class="rjh-more" data-act="rjhx" data-i="${i}">${esc(L().rjhAll)}</button><p class="rjh-src">${L().rjhSrc}${esc(isAr()?h.ar:h.fr)}</p>
-    <div class="rjh-btns"><button type="button" class="act" data-act="calopen">${I.cal}<span>${L().calOpen}</span></button><button type="button" class="rjh-nx" data-act="rjhn" aria-label="${L().rjhNext}">${isAr()?CH_L:CH_R}</button></div>`;
+    <div class="rjh-btns"><button type="button" class="rjh-nx" data-act="rjhn" aria-label="${L().rjhNext}">${isAr()?CH_L:CH_R}</button></div>`;
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest('[data-act="rjhx"],[data-act="rjhn"]');if(!b)return;
@@ -3885,8 +3895,6 @@ paintCal=function(){
   _paintCal();const el=$("cal");if(!el)return;
   const t=effToday(),rj=!!(t.hj&&t.hj.m===7),box=el.querySelector(".cal-t>div:first-child");
   if(box&&!box.querySelector(".dt-box")){const g=box.querySelector(".cal-g"),h=box.querySelector(".cal-h"),d=document.createElement("div");d.className="dt-box";if(g)d.appendChild(g);if(h)d.appendChild(h);box.prepend(d)}
-  // في رجب ينتقل زر «التقويم» إلى بطاقة الأحاديث ويبقى هنا «مستحبات رجب»
-  if(rj&&$("rjh")){const c=el.querySelector('.cal-btns [data-act="calopen"]');if(c)c.remove()}
   const duo=el.closest(".duo");if(duo)duo.classList.toggle("two",!!$("rjh"));
 };
 function suggHtml(){
