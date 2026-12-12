@@ -2,8 +2,8 @@
    - هيكل التطبيق يُخزَّن مسبقًا فيعمل بلا إنترنت
    - نصوص السور (API) والخطوط: الشبكة أولًا مع الرجوع إلى المخزَّن
    - ملفات الصوت MP3 لا تُخزَّن (كبيرة وتعتمد على طلبات Range) */
-const VER = "maktaba-v40";
-const KEEP = ["maktaba-offline"]; // المحتوى الذي ينزّله المستخدم يبقى بعد التحديث
+const VER = "maktaba-v41";
+const KEEP = ["maktaba-offline", "maktaba-audio"]; // المحتوى الذي ينزّله المستخدم يبقى بعد التحديث
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "og-image.png", "rajab.html"];
 const RUNTIME_HOSTS = ["api.alquran.cloud", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "api.aladhan.com"];
 
@@ -19,8 +19,25 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
-  if (req.headers.has("range") || /\.mp3(\?|$)/i.test(req.url)) return;
   const url = new URL(req.url);
+  // تلاوة منزَّلة من صفحة «بلا إنترنت»: تُقدَّم من مخزن maktaba-audio، مع دعم طلبات المقاطع (Range) التي يطلبها مشغّل الصوت
+  if (url.origin === location.origin && url.pathname.includes("/offline-audio/")) {
+    e.respondWith(caches.open("maktaba-audio").then(c => c.match(url.origin + url.pathname)).then(h => {
+      if (!h) return new Response("", { status: 404 });
+      const rg = req.headers.get("range");
+      if (!rg || h.type === "opaque") return h;
+      return h.blob().then(b => {
+        const m = /bytes=(\d*)-(\d*)/.exec(rg), size = b.size;
+        let s = m && m[1] ? +m[1] : 0, en = m && m[2] ? +m[2] : size - 1;
+        if (m && !m[1] && m[2]) { s = Math.max(0, size - +m[2]); en = size - 1; }
+        if (s >= size) return new Response("", { status: 416, headers: { "Content-Range": "bytes */" + size } });
+        en = Math.min(en, size - 1);
+        return new Response(b.slice(s, en + 1), { status: 206, headers: { "Content-Type": "audio/mpeg", "Content-Range": `bytes ${s}-${en}/${size}`, "Content-Length": String(en - s + 1), "Accept-Ranges": "bytes" } });
+      });
+    }));
+    return;
+  }
+  if (req.headers.has("range") || /\.mp3(\?|$)/i.test(req.url)) return;
   if (url.origin === location.origin) {
     // الصفحة: الشبكة أولًا حتى تصل التحديثات، ثم المخزَّن
       // صفحة رجب (داخل إطار) تُحفظ وتُسترجع باسمها، لا index.html، وإلا ظهر التطبيق كله داخل الإطار بلا إنترنت
