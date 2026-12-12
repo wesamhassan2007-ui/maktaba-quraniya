@@ -990,7 +990,7 @@ function paintDaily(){
   const d=dailyData,isF=favIdx(d.n,d.a)>=0;
   el.innerHTML=h+`<div class="arb d-ar" lang="ar">${esc(d.ar)} <span class="an">﴿${AR(d.a)}﴾</span></div>
     <p class="d-ref">${esc(L().ref(d.n,d.a))}</p>
-    ${isAr()?`<details class="d-my"><summary>${L().dailyTafsir}</summary><div class="my">${esc(d.my)}</div></details>`:`<p class="trn d-tr">${esc(d.fr)}</p><details class="d-my"><summary>${L().dailyTafsir}</summary><div class="my">${esc(d.my)}</div></details>`}
+    ${isAr()?`<details class="d-my" open><summary>${L().dailyTafsir}</summary><div class="my">${esc(d.my)}</div></details>`:`<p class="trn d-tr">${esc(d.fr)}</p><details class="d-my" open><summary>${L().dailyTafsir}</summary><div class="my">${esc(d.my)}</div></details>`}
     <div class="acts"><a class="act" href="#s-${d.n}-${d.a}">${L().dailyRead}</a><button type="button" class="act" data-act="dshare">${I.img}<span>${L().share}</span></button><button type="button" class="act${isF?" on":""}" data-act="dfav">${I.star2}<span>${isF?L().faved:L().fav}</span></button></div>`;
 }
 
