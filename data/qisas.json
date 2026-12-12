@@ -1,0 +1,504 @@
+{
+ "src": {
+  "ar": "تفسير القمي، علي بن إبراهيم القمي",
+  "fr": "Tafsîr al-Qummî, ʿAlî b. Ibrâhîm al-Qummî",
+  "u": "https://github.com/narmafraz/ThaqalaynTafsirData"
+ },
+ "stories": [
+  {
+   "id": "musa",
+   "s": 26,
+   "art": "sea",
+   "t": [
+    "موسى وعبور البحر",
+    "Moïse et la traversée de la mer"
+   ],
+   "sub": [
+    "حين كان البحر أمامهم وفرعون خلفهم",
+    "La mer devant eux, Pharaon derrière"
+   ],
+   "scenes": [
+    {
+     "a": [
+      52
+     ],
+     "t": [
+      "الخروج",
+      "Le départ"
+     ],
+     "q": "فأوحى الله إلى موسى { أن أسر بعبادي إنكم متبعون } فخرج موسى ببني إسرائيل ليقطع بهم البحر.",
+     "src": [
+      52,
+      52
+     ],
+     "fr": "Dieu inspira à Moïse de partir de nuit avec Ses serviteurs ; Moïse sortit avec les fils d’Israël pour leur faire traverser la mer."
+    },
+    {
+     "a": [
+      61,
+      62
+     ],
+     "t": [
+      "إنّ معي ربّي",
+      "Mon Seigneur est avec moi"
+     ],
+     "q": "فلما قرب موسى البحر وقرب فرعون من موسى { قال أصحاب موسى إنا لمدركون } قال موسى { كلا إن معي ربي سيهدين } أي سينجيني.",
+     "src": [
+      57,
+      62
+     ],
+     "fr": "Quand Moïse approcha de la mer et que Pharaon approcha de lui, ses compagnons dirent : « Nous allons être rattrapés ». Moïse répondit : « Non ! Mon Seigneur est avec moi, Il me guidera », c’est-à-dire : Il me sauvera."
+    },
+    {
+     "a": [
+      63
+     ],
+     "t": [
+      "اثنا عشر طريقًا",
+      "Douze chemins"
+     ],
+     "q": "فقام يوشع بن نون فقال لموسى: يا رسول الله ما أمرك ربك؟ فقال: بعبور البحر، فاقتحم يوشع فرسه في الماء وأوحى الله إلى موسى { أن اضرب بعصاك البحر } فضربه { فانفلق فكان كل فرق كالطود العظيم } أي كالجبل العظيم فضرب له في البحر اثني عشر طريقاً فأخذ كل سبط منهم في طريق",
+     "src": [
+      63,
+      63
+     ],
+     "fr": "Josué fils de Noun demanda à Moïse ce que Dieu avait ordonné : traverser la mer. Josué lança son cheval dans l’eau, puis Dieu inspira à Moïse de frapper la mer de son bâton. Elle se fendit, chaque partie comme une grande montagne, et douze chemins s’ouvrirent, un pour chaque tribu."
+    },
+    {
+     "a": [
+      65,
+      66
+     ],
+     "t": [
+      "النجاة",
+      "Le salut"
+     ],
+     "q": "فلما دخلوا كلهم حتى كان آخر من دخل من أصحابه وآخر من خرج من أصحابه موسى أمر الله الرياح فضربت البحر بعضه ببعض فأقبل الماء يقع عليهم مثل الجبال",
+     "src": [
+      63,
+      63
+     ],
+     "fr": "Quand l’armée de Pharaon fut entrée tout entière, et que le dernier des compagnons de Moïse en fut sorti, Dieu ordonna aux vents de frapper la mer, et l’eau retomba sur eux comme des montagnes."
+    }
+   ],
+   "ref": [
+    "قال أصحاب موسى «إنّا لمُدرَكون»، فقال «كلّا». ما الذي يجعل القلب يقول «كلّا» حين يشتدّ الخوف؟",
+    "Ses compagnons dirent « nous allons être rattrapés », il répondit « Non ! ». Qu’est-ce qui permet au cœur de dire « non » à la peur ?"
+   ],
+   "les": [
+    "حين يضيق عليك أمر، ابدأ بالخطوة التي تعرف أنها صواب، كما تقدّم يوشع إلى الماء قبل أن ينفلق.",
+    "Quand une situation se resserre, faites le premier pas que vous savez juste, comme Josué s’avança dans l’eau avant qu’elle ne se fende."
+   ]
+  },
+  {
+   "id": "ibrahim",
+   "s": 21,
+   "art": "fire",
+   "t": [
+    "إبراهيم والنار",
+    "Abraham et le feu"
+   ],
+   "sub": [
+    "﴿يَا نَارُ كُونِي بَرْدًا وَسَلَامًا﴾",
+    "« Ô feu, sois fraîcheur et paix »"
+   ],
+   "scenes": [
+    {
+     "a": [
+      58
+     ],
+     "t": [
+      "يوم العيد",
+      "Le jour de la fête"
+     ],
+     "q": "فلما نهاههم إبراهيم عليه السلام واحتج عليهم في عبادتهم الأصنام فلم ينتهوا فحضر عيد لهم فخرج نمرود وجميع أهل مملكته إلى عيد لهم وكره أن يخرج إبراهيم معه فوكله ببيت الأصنام فلما ذهبوا عمد إبراهيم إلى طعام فأدخله بيت أصنامهم فكان يدنو من صنم صنم ويقول له كل وتكلم فإذا لم يجبه أخذ القدوم فكسر يده ورجله حتى فعل ذلك بجميع الأصنام ثم علق القدوم في عنق الكبير منهم الذي كان في الصدر.",
+     "src": [
+      51,
+      57
+     ],
+     "fr": "Abraham avait mis son peuple en garde contre le culte des idoles, sans effet. Le jour de leur fête, Nemrod et les siens sortirent et confièrent à Abraham la maison des idoles. Il leur présenta de la nourriture : « Mangez, parlez ! ». Faute de réponse, il les brisa avec une hache, qu’il suspendit au cou de la plus grande."
+    },
+    {
+     "a": [
+      63
+     ],
+     "t": [
+      "فاسألوهم",
+      "Interrogez-les"
+     ],
+     "q": "قال إبراهيم: { فعله كبيرهم هذا فاسئلوهم إن كانوا ينطقون } فقال الصادق عليه السلام: والله ما فعله كبيرهم وما كذب إبراهيم فقيل: وكيف ذلك؟ قال: إنما قال فعله كبيرهم هذا إن نطق وإن لم ينطق فلم يفعل كبيرهم هذا شيئاً",
+     "src": [
+      59,
+      68
+     ],
+     "fr": "Abraham dit : « C’est la plus grande d’entre elles qui l’a fait, interrogez-les si elles parlent ». L’Imam as-Sâdiq (a) a dit : par Dieu, Abraham n’a pas menti : il a voulu dire « elle l’a fait si elle parle », et si elle ne parle pas, elle n’a rien fait."
+    },
+    {
+     "a": [
+      68
+     ],
+     "t": [
+      "المنجنيق",
+      "La catapulte"
+     ],
+     "q": "فحبس إبراهيم وجمع له الحطب حتى إذا كان اليوم الذي ألقي فيه نمرود إبراهيم في النار برز نمرود وجنوده وقد كان بني لنمرود بناء لينظر منه إلى إبراهيم كيف تأخذه النار، فجاء إبليس واتخذ لهم المنجنيق لأنه لم يقدر واحد أن يقرب من تلك النار عن غلوه سهم وكان الطائر من مسيرة فرسخ يرجع عنها إن يتقارب من النار وكان الطائر إذا مر في الهواء يحترق فوضع إبراهيم عليه السلام في المنجنيق",
+     "src": [
+      59,
+      68
+     ],
+     "fr": "Abraham fut emprisonné et l’on rassembla du bois. Le feu était si ardent que nul ne pouvait s’en approcher à une portée de flèche, et l’oiseau qui le survolait brûlait. Iblis leur fabriqua une catapulte, et Abraham y fut placé."
+    },
+    {
+     "a": [
+      69
+     ],
+     "t": [
+      "بردًا وسلامًا",
+      "Fraîcheur et paix"
+     ],
+     "q": "فدعا إبراهيم عليه السلام ربه بسورة الاخلاص \" يا الله يا واحد يا أحد يا صمد يا من لم يلد ولم يولد ولم يكن له كفواً أحد نجني من النار برحمتك \" فالتقى معه جبرائيل في الهواء وقد وضع في المنجنيق، فقال: يا إبراهيم هل لك إلي من حاجة؟ فقال إبراهيم: أما إليك فلا، وأما إلى رب العالمين فنعم فدفع إليه خاتماً عليه مكتوب لا إله إلا الله محمد رسول الله ألجأت ظهري إلى الله أسندت أمري إلى الله وفوضت أمري إلى الله، فأوحى الله إلى النار كوني برداً فاضطربت أسنان إبراهيم من البرد حتى قال وسلاماً على إبراهيم",
+     "src": [
+      59,
+      68
+     ],
+     "fr": "Abraham invoqua son Seigneur par la sourate al-Ikhlâs. Gabriel le rencontra dans les airs : « As-tu besoin de moi ? » — « De toi, non ; du Seigneur des mondes, oui. » Dieu dit au feu : « Sois fraîcheur », au point que les dents d’Abraham claquèrent de froid, puis : « et paix sur Abraham »."
+    },
+    {
+     "a": [
+      70,
+      71
+     ],
+     "t": [
+      "الأخسرون",
+      "Les grands perdants"
+     ],
+     "q": "{ وأرادوا به كيداً فجعلناهم الأخسرين } فقال الله: { ونجيناه ولوطاً إلى الأرض التي باركنا فيها للعالمين } يعني إلى الشام وسواد الكوفة وكوثي رباط.",
+     "src": [
+      70,
+      71
+     ],
+     "fr": "Ils voulurent lui nuire et Dieu fit d’eux les plus grands perdants. Il le sauva, lui et Loth, vers la terre bénie, c’est-à-dire le Châm et la région de Koufa."
+    }
+   ],
+   "ref": [
+    "قال إبراهيم لجبرائيل: «أمّا إليك فلا، وأمّا إلى ربّ العالمين فنعم». إلى من أتوجّه أوّلًا حين أحتاج؟",
+    "Abraham dit à Gabriel : « De toi, non ; du Seigneur des mondes, oui ». Vers qui est-ce que je me tourne d’abord quand j’ai besoin ?"
+   ],
+   "les": [
+    "قل الحقّ بحكمة: إبراهيم أقام الحجّة على قومه بسؤال يوقظ العقل، ولم يكذب.",
+    "Dire la vérité avec sagesse : Abraham a éveillé la raison de son peuple par une question, sans mentir."
+   ]
+  },
+  {
+   "id": "nuh",
+   "s": 11,
+   "art": "ark",
+   "t": [
+    "نوح والسفينة",
+    "Noé et l’arche"
+   ],
+   "sub": [
+    "﴿بِسْمِ اللَّهِ مَجْرَاهَا وَمُرْسَاهَا﴾",
+    "« Au nom de Dieu, qu’elle vogue et qu’elle jette l’ancre »"
+   ],
+   "scenes": [
+    {
+     "a": [
+      36
+     ],
+     "t": [
+      "قرونٌ من الدعوة",
+      "Des siècles d’appel"
+     ],
+     "q": "عن أبي عبد الله عليه السلام قال بقي نوح في قومه ثلاثمائة سنة يدعوهم إلى الله فلم يجيبوه فهم أن يدعو عليهم … فلما أتى عليهم تسعمائة سنة هم أن يدعو عليهم فأنزل الله عز وجل { أنه لن يؤمن من قومك إلا من قد آمن فلا تبتئس بما كانوا يفعلون }",
+     "src": [
+      36,
+      38
+     ],
+     "fr": "L’Imam as-Sâdiq (a) a dit : Noé resta trois cents ans parmi son peuple à l’appeler vers Dieu sans qu’ils répondent. […] Après neuf cents ans, Dieu révéla : « Aucun de ton peuple ne croira plus, hormis ceux qui ont déjà cru ; ne t’afflige donc pas de ce qu’ils faisaient »."
+    },
+    {
+     "a": [
+      38
+     ],
+     "t": [
+      "سفينة في البرّ",
+      "Un navire sur la terre ferme"
+     ],
+     "q": "فأمره الله أن ينحت السفينة وأمر جبرائيل أن ينزل عليه ويعلمه كيف يتخذها … وكانوا يسخرون منه ويقولون ينحت سفينة في البر.",
+     "src": [
+      36,
+      38
+     ],
+     "fr": "Dieu ordonna à Noé de tailler l’arche et ordonna à Gabriel de descendre lui apprendre à la construire. […] Et ils se moquaient de lui en disant : il taille un navire sur la terre ferme !"
+    },
+    {
+     "a": [
+      40
+     ],
+     "t": [
+      "وفار التنّور",
+      "Le four se mit à bouillonner"
+     ],
+     "q": "وكان نجر السفينة في مسجد الكوفة فلما كان في اليوم الذي أراد الله هلاكهم كانت امرأة نوح تخبز في الموضع الذي يعرف بفار التنور في مسجد الكوفة وقد كان نوح اتخذ لكل ضرب من أجناس الحيوان موضعاً في السفينة وجمع لهم فيها ما يحتاجون من الغذاء، فصاحت امرأته لما فار التنور فجاء نوح إلى التنور فوضع عليها طيناً وختمه حتى أدخل جميع الحيوان السفينة ثم جاء إلى التنور ففض الخاتم ورفع الطين وانكسفت الشمس وجاء من السماء ماء منهمر صب بلا قطر وتفجرت الأرض عيوناً",
+     "src": [
+      40,
+      40
+     ],
+     "fr": "L’arche fut construite dans la mosquée de Koufa. Le jour fixé, la femme de Noé faisait du pain à l’endroit appelé « Fâr at-Tannûr » ; elle cria quand le four bouillonna. Noé le scella d’argile jusqu’à ce que tous les animaux soient montés, puis le descella : le soleil s’éclipsa, l’eau tomba du ciel à flots et la terre jaillit en sources."
+    },
+    {
+     "a": [
+      42,
+      43
+     ],
+     "t": [
+      "يا بنيّ اركب معنا",
+      "Mon fils, monte avec nous"
+     ],
+     "q": "نظر نوح إلى ابنه يقع ويقوم فقال له { يا بني اركب معنا ولا تكن مع الكافرين }. … قال ابنه كما حكى الله عز وجل: { سآوي إلى جبل يعصمني من الماء } قال نوح: { لا عاصم اليوم من أمر الله إلا من رحم } الله.",
+     "src": [
+      42,
+      43
+     ],
+     "fr": "Noé vit son fils tomber et se relever, et lui dit : « Mon fils, monte avec nous, ne reste pas avec les mécréants ». Son fils dit : « Je vais me réfugier sur une montagne qui me protégera de l’eau ». Noé dit : « Nul protecteur aujourd’hui contre l’ordre de Dieu, sauf pour celui à qui Il fait miséricorde »."
+    },
+    {
+     "a": [
+      44
+     ],
+     "t": [
+      "على الجوديّ",
+      "Sur le Joudi"
+     ],
+     "q": "أمر الله الأرض أن تبلع ماء‌ها وهو قوله: { وقيل يا أرض ابلعي ماء‌ك ويا سماء أقلعي } يعني: امسكي { وغيض الماء وقضي الأمر واستوت على الجودي } فبلعت الأرض ماء‌ها فأراد ماء السماء أن يدخل في الأرض فامتنعت الأرض من قبولها وقالت إنما أمرني الله عز وجل أن أبلع مائي فبقي ماء السماء على وجه الأرض واستوت السفينة على جبل الجودي وهو بالموصل جبل عظيم",
+     "src": [
+      44,
+      44
+     ],
+     "fr": "Dieu ordonna à la terre d’engloutir son eau et au ciel de cesser. La terre engloutit son eau mais refusa celle du ciel : « Dieu m’a ordonné d’avaler mon eau seulement ». L’arche s’immobilisa sur le Joudi, une grande montagne près de Mossoul."
+    }
+   ],
+   "ref": [
+    "دعا نوح قومه قرونًا ولم يملّ. ما الدعوة الطيّبة التي تركتها لأنّ أحدًا لم يستجب لها؟",
+    "Noé a appelé son peuple pendant des siècles sans se lasser. Quel bien ai-je abandonné parce que personne n’y répondait ?"
+   ],
+   "les": [
+    "لا نجاة بالقرابة وحدها: ابن نبيّ غرق لأنه لم يركب. اختر طريقك بنفسك، وادعُ من تحبّ إليه برفق.",
+    "La parenté seule ne sauve pas : le fils d’un prophète s’est noyé faute d’être monté. Choisissez votre voie, et invitez ceux que vous aimez avec douceur."
+   ]
+  },
+  {
+   "id": "kahf",
+   "s": 18,
+   "art": "cave",
+   "t": [
+    "أصحاب الكهف",
+    "Les gens de la Caverne"
+   ],
+   "sub": [
+    "﴿إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ﴾",
+    "« Des jeunes gens qui croyaient en leur Seigneur »"
+   ],
+   "scenes": [
+    {
+     "a": [
+      10
+     ],
+     "t": [
+      "الفرار بالدين",
+      "Fuir pour sa foi"
+     ],
+     "q": "فقال الصادق عليه السلام: إن أصحاب الكهف والرقيم كانوا في زمن ملك جبار عات وكان يدعو أهل مملكته إلى عبادة الأصنام فمن لم يجبه قتله وكان هؤلاء قوماً مؤمنين يعبدون الله عزَّ وجلَّ ووكل الملك بباب المدينة وكلاء ولم يدع أحداً يخرج حتى يسجد للأصنام فخرج هؤلاء بحيلة الصيد وذلك أنهم مروا براع في طريقهم فدعوه إلى أمرهم فلم يجبهم وكان مع الراعي كلب فأجابهم الكلب وخرج معهم",
+     "src": [
+      10,
+      10
+     ],
+     "fr": "L’Imam as-Sâdiq (a) a dit : ils vivaient sous un roi tyran qui tuait quiconque refusait d’adorer les idoles. Ces croyants sortirent de la ville sous prétexte de chasse. Ils invitèrent un berger à les suivre ; il refusa, mais son chien répondit et partit avec eux."
+    },
+    {
+     "a": [
+      11
+     ],
+     "t": [
+      "النوم الطويل",
+      "Le long sommeil"
+     ],
+     "q": "فلما أمسوا دخلوا ذلك الكهف والكلب معهم فألقى الله عليهم النعاس كما قال الله تعالى فضربنا على آذانهم في الكهف سنين عدداً، فناموا حتى أهلك الله ذلك الملك وأهل مملكته وذهب ذلك الزمان وجاء زمان آخر وقوم آخرون",
+     "src": [
+      10,
+      10
+     ],
+     "fr": "Le soir, ils entrèrent dans la caverne avec le chien, et Dieu fit tomber sur eux le sommeil. Ils dormirent jusqu’à ce que Dieu fasse périr ce roi et son royaume, que cette époque passe et qu’en vienne une autre, avec d’autres gens."
+    },
+    {
+     "a": [
+      18
+     ],
+     "t": [
+      "تحسبهم أيقاظًا",
+      "On les croirait éveillés"
+     ],
+     "q": "قوله: { وتحسبهم أيقاظا وهم رقود } يقول ترى أعينهم مفتوحة وهم رقود يعني نيام { ونقلبهم ذات اليمين وذات الشمال } في كل عام مرتين لئلا تأكلهم الأرض.",
+     "src": [
+      18,
+      18
+     ],
+     "fr": "« Tu les croirais éveillés alors qu’ils dorment » : leurs yeux étaient ouverts. « Nous les tournions à droite et à gauche », deux fois par an, pour que la terre ne les ronge pas."
+    },
+    {
+     "a": [
+      19
+     ],
+     "t": [
+      "كم لبثتم؟",
+      "Combien de temps êtes-vous restés ?"
+     ],
+     "q": "ثم انتبهوا فقال بعضهم لبعض: كم نمنا ها هنا؟ فنظروا إلى الشمس قد ارتفعت فقالوا: نمنا يوماً أو بعض يوم ثم قالوا لواحد منهم خذ هذا الورق وادخل المدينة متنكراً لا يعرفوك فاشتر لنا طعاماً فإنهم إن علموا بنا وعرفونا يقتلونا أو يردونا في دينهم، فجاء ذلك الرجل فرأى مدينة بخلاف الذي عهدها ورأى قوماً بخلاف أولئك لم يعرفهم ولم يعرفوا لغته ولم يعرف لغتهم",
+     "src": [
+      10,
+      10
+     ],
+     "fr": "Ils se réveillèrent : « Combien de temps avons-nous dormi ? » Voyant le soleil haut : « un jour ou une partie de jour ». L’un d’eux partit acheter de la nourriture, déguisé. Il trouva une ville différente, des gens qu’il ne connaissait pas et dont il ne comprenait pas la langue."
+    },
+    {
+     "a": [
+      21
+     ],
+     "t": [
+      "آيةٌ للناس",
+      "Un signe pour les gens"
+     ],
+     "q": "فأخبرهم صاحبهم أنهم كانوا نائمين هذا الزمن الطويل وأنهم آية للناس فبكوا وسألوا الله تعالى أن يعيدهم إلى مضاجعهم نائمين كما كانوا ثم قال الملك، ينبغي أن نبني ههنا مسجداً ونزوره فإن هؤلاء قوم مؤمنون",
+     "src": [
+      10,
+      10
+     ],
+     "fr": "Leur compagnon leur apprit qu’ils avaient dormi très longtemps et qu’ils étaient un signe pour les gens. Ils pleurèrent et demandèrent à Dieu de les rendre à leur sommeil. Le roi dit alors : construisons ici une mosquée et visitons-la, car ce sont des croyants."
+    }
+   ],
+   "ref": [
+    "خرج الفتية بدينهم ولم يملكوا إلا الدعاء: «ربّنا آتنا من لدنك رحمة». ماذا أطلب من الله حين أختار الحقّ وحدي؟",
+    "Les jeunes gens n’avaient que leur prière : « Seigneur, accorde-nous une miséricorde de Ta part ». Que demander à Dieu quand je choisis la vérité seul ?"
+   ],
+   "les": [
+    "الصحبة الصالحة نجاة، حتى إنّ كلبًا تبعهم فذُكر معهم. انتبه لمن تصحب.",
+    "La bonne compagnie sauve : même un chien qui les suivit est mentionné avec eux. Choisissez bien vos compagnons."
+   ]
+  },
+  {
+   "id": "yusuf",
+   "s": 12,
+   "art": "stars",
+   "t": [
+    "يوسف الصدّيق",
+    "Joseph le véridique"
+   ],
+   "sub": [
+    "﴿نَحْنُ نَقُصُّ عَلَيْكَ أَحْسَنَ الْقَصَصِ﴾",
+    "« Nous te racontons le plus beau des récits »"
+   ],
+   "scenes": [
+    {
+     "a": [
+      4
+     ],
+     "t": [
+      "الرؤيا",
+      "Le rêve"
+     ],
+     "q": "فرأى يوسف هذه الرؤيا وله تسع سنين فقصها على أبيه. … عن أبي جعفر عليه السلام قال: تأويل هذه الرؤيا أنه سيملك مصر ويدخل عليه أبواه وإخوته، أما الشمس فأم يوسف راحيل والقمر يعقوب وأما أحد عشر كوكباً فإخوته",
+     "src": [
+      4,
+      4
+     ],
+     "fr": "Joseph eut ce rêve à neuf ans et le raconta à son père. […] L’Imam al-Bâqir (a) a dit : son interprétation est qu’il régnera sur l’Égypte et que ses parents et ses frères viendront à lui ; le soleil est sa mère Rachel, la lune Jacob, et les onze étoiles ses frères."
+    },
+    {
+     "a": [
+      15
+     ],
+     "t": [
+      "في غيابة الجبّ",
+      "Au fond du puits"
+     ],
+     "q": "فقال يوسف في الجب يا إله إبراهيم وإسحاق ويعقوب إرحم ضعفي وقلة حيلتي وصغري، فنزلت سيارة من أهل مصر، فبعثوا رجلاً ليستقي لهم الماء من الجب فلما أدلى الدلو على يوسف تشبث بالدلو فجروه فنظروا إلى غلام من أحسن الناس وجهاً",
+     "src": [
+      15,
+      15
+     ],
+     "fr": "Au fond du puits, Joseph dit : « Ô Dieu d’Abraham, d’Isaac et de Jacob, aie pitié de ma faiblesse, de mon impuissance et de mon jeune âge ». Une caravane d’Égypte fit halte ; on envoya quelqu’un puiser de l’eau, Joseph s’accrocha au seau, et ils virent un garçon d’une grande beauté."
+    },
+    {
+     "a": [
+      23
+     ],
+     "t": [
+      "معاذ الله",
+      "Que Dieu me protège"
+     ],
+     "q": "قال أبو عبد الله عليه السلام: … قامت إلى صنم في بيتها فألقت عليه الملاء‌ة لها فقال لها يوسف ما تعملين؟ قالت أُلقي على هذا الصنم ثوباً لا يرانا فإني أستحيي منه، فقال يوسف فأنت تستحين من صنم لا يسمع ولا يبصر ولا استحي أنا من ربي فوثب",
+     "src": [
+      24,
+      33
+     ],
+     "fr": "L’Imam as-Sâdiq (a) a dit : elle alla vers une idole de sa maison et la couvrit de son voile. « Que fais-tu ? » demanda Joseph. — « Je couvre cette idole pour qu’elle ne nous voie pas, j’ai honte devant elle. » Joseph dit : « Tu as honte devant une idole qui n’entend ni ne voit, et moi je n’aurais pas honte devant mon Seigneur ? » et il s’élança vers la porte."
+    },
+    {
+     "a": [
+      84
+     ],
+     "t": [
+      "يا أسفى على يوسف",
+      "Ô mon chagrin pour Joseph"
+     ],
+     "q": "وسئل أبو عبد الله عليه السلام ما بلغ من حزن يعقوب على يوسف؟ قال حزن سبعين ثكلى بأولادها",
+     "src": [
+      83,
+      92
+     ],
+     "fr": "On demanda à l’Imam as-Sâdiq (a) jusqu’où alla le chagrin de Jacob pour Joseph. Il répondit : le chagrin de soixante-dix mères ayant perdu leurs enfants."
+    },
+    {
+     "a": [
+      93,
+      94
+     ],
+     "t": [
+      "ريح يوسف",
+      "Le parfum de Joseph"
+     ],
+     "q": "عن أبي عبد الله عليه السلام قال: … إن إبراهيم لما أوقدت له النار أتاه جبرائيل بثوب من ثياب الجنة فألبسه إياه فلم يصبه معه حر ولا برد، فلما حضر إبراهيم الموت جعله تميمة وعلقه على إسحاق وعلقه إسحاق على يعقوب فلما ولد ليعقوب يوسف علقه عليه فكان في عنقه حتى كان من أمره ما كان فلما أخرج يوسف القميص من التميمة وجد يعقوب ريحه",
+     "src": [
+      93,
+      94
+     ],
+     "fr": "L’Imam as-Sâdiq (a) a dit : quand on alluma le feu pour Abraham, Gabriel lui apporta un vêtement du Paradis ; ni chaleur ni froid ne l’atteignait avec. Il passa d’Abraham à Isaac, puis à Jacob, puis à Joseph. Quand Joseph sortit cette chemise de son étui, Jacob sentit son parfum."
+    },
+    {
+     "a": [
+      100
+     ],
+     "t": [
+      "تأويل الرؤيا",
+      "Le rêve accompli"
+     ],
+     "q": "فأجاب أبو الحسن عليه السلام أما سجود يعقوب وولده ليوسف فإنه لم يكن ليوسف وإنما كان ذلك من يعقوب وولده طاعة لله وتحية ليوسف كما كان السجود من الملائكة لآدم ولم يكن لآدم إنما كان ذلك منهم طاعة لله وتحية لآدم فسجد يعقوب وولده وسجد يوسف معهم شكر الله لاجتماع شملهم",
+     "src": [
+      101,
+      103
+     ],
+     "fr": "L’Imam Abû al-Hasan (a) répondit : la prosternation de Jacob et de ses fils n’était pas pour Joseph ; c’était obéissance à Dieu et salutation pour Joseph, comme la prosternation des anges devant Adam. Joseph se prosterna avec eux, en remerciement à Dieu pour leur réunion."
+    }
+   ],
+   "ref": [
+    "دعا يوسف في البئر: «ارحم ضعفي وقلّة حيلتي وصغري». متى اعترفتُ بضعفي أمام الله آخر مرة؟",
+    "Dans le puits, Joseph pria : « aie pitié de ma faiblesse et de mon impuissance ». Quand ai-je reconnu ma faiblesse devant Dieu pour la dernière fois ?"
+   ],
+   "les": [
+    "الحياء من الله يحمي: تذكّر أنّه يراك حين لا يراك أحد.",
+    "La pudeur devant Dieu protège : souvenez-vous qu’Il vous voit quand personne ne vous voit."
+   ]
+  }
+ ]
+}
