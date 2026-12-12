@@ -246,6 +246,19 @@ main{padding-bottom:150px}
 .imsak b{font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums}
 .imsak small{font-size:.75rem;opacity:.85;margin-inline-start:6px}
 .pr-grid .nx{background:var(--accent);color:var(--accent-ink)}
+.pr-next{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--gold);border-radius:12px;padding:8px 12px}
+.pr-next .label{display:block}
+.pr-next b{font-weight:600;font-size:1.05rem}
+.pr-next bdi{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.pr-cd-w{text-align:end}
+.pr-cd{display:block;font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--accent-text);font-weight:700!important}
+.kgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.kc{display:grid;place-items:center;min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-size:.8rem;font-variant-numeric:tabular-nums}
+.kc:hover{border-color:var(--accent)}
+.kc.part{background:var(--soft);border-color:var(--gold)}
+.kc.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.kc.cur{box-shadow:0 0 0 1px var(--accent);border-color:var(--accent)}
+.kh-h .kc{min-height:30px;font-size:.72rem}
 .favs-l{display:grid;gap:6px}
 .fav-i{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
 [dir="rtl"] .fav-i{padding:6px 12px 6px 6px}
@@ -637,6 +650,13 @@ function resumeRow(){
     :`<a class="play" href="${mp3(qpos.r,qpos.n)}" target="_blank" rel="noopener" aria-label="${L().resumeAria}">${I.play}</a>`;
   return `<div class="cont"><p class="label">${L().resume}</p><div class="cont-row"><a class="x" href="#s-${s.n}"><div class="t">${title}</div><div class="s">${recName(r)} · ${N(fmt(qpos.pos))}</div></a>${btn}</div></div>`;
 }
+function readResumeRow(){
+  const l=store.get("ayLast",null);if(!l)return "";
+  const s=SURAHS[l.n-1];if(!s||!(l.a>=1&&l.a<=s.ayat))return "";
+  const title=isAr()?"سورة "+s.name:`${s.tr} <span class="arb">${s.name}</span>`;
+  const href=`#s-${s.n}-${l.a}`;
+  return `<div class="cont"><p class="label">${L().readResume}</p><div class="cont-row"><a class="x" href="${href}"><div class="t">${title}</div><div class="s">${L().readAt(l.a)} · ${L().ayat(s.ayat)}</div></a><a class="play" href="${href}" aria-label="${L().readResume}">${I.book}</a></div></div>`;
+}
 function shelfHtml(){
   const ar=isAr();
   const V=ar
@@ -651,6 +671,7 @@ function shelfHtml(){
 function quranBody(){
   const c=L().chips;
   return `<div class="view">
+    ${readResumeRow()}
     ${resumeRow()}
     ${homeCards()}
     ${shelfHtml()}
@@ -869,7 +890,15 @@ Object.assign(T.ar,{
   install:"ثبّت المكتبة على هاتفك لتفتحها بنقرة وتعمل بلا إنترنت",installBtn:"تثبيت",installIos:"للتثبيت على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",dismiss:"إخفاء",
   fsDown:"تصغير الخط",fsUp:"تكبير الخط",fsDownT:"أ−",fsUpT:"أ+",
   ayPlay:"استمع للآية",ayStop:"إيقاف",ayRepeat:"التكرار",ayErr:"تعذّر تشغيل تلاوة الآية",
-  my:"التفسير الميسّر",myLoad:"جارٍ تحميل التفسير…",myErr:"تعذّر تحميل التفسير الميسّر."
+  my:"التفسير الميسّر",myLoad:"جارٍ تحميل التفسير…",myErr:"تعذّر تحميل التفسير الميسّر.",
+  copy:"نسخ",shareMy:"مع التفسير الميسّر",copiedAy:"نُسخت الآية",copiedDua:"نُسخ الدعاء",copyErr:"تعذّر النسخ",
+  readResume:"تابع القراءة",readAt:a=>"الآية "+AR(a),
+  khUnitL:"احسب الورد بـ",khUnits:{a:"الآيات",j:"الأجزاء",h:"الأحزاب"},khUnitGoal:{j:"الهدف اليومي (جزء)",h:"الهدف اليومي (حزب)"},
+  khUnitDone:(u,a,b)=>(u==="j"?"الأجزاء المكتملة: ":"الأحزاب المكتملة: ")+AR(a)+" من "+AR(b),
+  khUOf:(u,a,b)=>a+" / "+b+(u==="j"?" جزء":" حزب"),khGo:(u,i)=>(u==="j"?"تابع الجزء ":"تابع الحزب ")+AR(i),
+  khUName:(u,i)=>(u==="j"?"الجزء ":"الحزب ")+AR(i),khGridHint:"اكبس على رقم لتفتح بدايته",
+  prayerLeft:"الوقت المتبقي",
+  dua:"دعاء اليوم",duaRead:"اقرأ في السورة",duaFrNote:""
 });
 Object.assign(T.fr,{
   shareApp:"Partager la bibliothèque",shareText:"Bibliothèque coranique — lecture, écoute, traduction et tafsirs",copied:"Lien copié",
@@ -890,12 +919,22 @@ Object.assign(T.fr,{
   install:"Installez la bibliothèque sur votre téléphone : un toucher pour l'ouvrir, même sans Internet",installBtn:"Installer",installIos:"Sur iPhone : touchez le bouton Partager puis « Sur l'écran d'accueil ».",dismiss:"Masquer",
   fsDown:"Réduire la taille du texte",fsUp:"Agrandir la taille du texte",fsDownT:"A−",fsUpT:"A+",
   ayPlay:"Écouter le verset",ayStop:"Arrêter",ayRepeat:"Répétition",ayErr:"Impossible de lire la récitation du verset",
-  my:"Tafsir al-Muyassar (arabe)",myLoad:"Chargement du tafsir…",myErr:"Impossible de charger le tafsir al-Muyassar."
+  my:"Tafsir al-Muyassar (arabe)",myLoad:"Chargement du tafsir…",myErr:"Impossible de charger le tafsir al-Muyassar.",
+  copy:"Copier",shareMy:"Avec le tafsir al-Muyassar",copiedAy:"Verset copié",copiedDua:"Invocation copiée",copyErr:"Copie impossible",
+  readResume:"Reprendre la lecture",readAt:a=>"Verset "+a,
+  khUnitL:"Compter le wird en",khUnits:{a:"versets",j:"juz",h:"hizb"},khUnitGoal:{j:"Objectif quotidien (juz)",h:"Objectif quotidien (hizb)"},
+  khUnitDone:(u,a,b)=>(u==="j"?"Juz terminés : ":"Hizb terminés : ")+a+" / "+b,
+  khUOf:(u,a,b)=>a+" / "+b+(u==="j"?" juz":" hizb"),khGo:(u,i)=>(u==="j"?"Continuer le juz ":"Continuer le hizb ")+i,
+  khUName:(u,i)=>(u==="j"?"Juz ":"Hizb ")+i,khGridHint:"Touchez un numéro pour ouvrir son début",
+  prayerLeft:"Temps restant",
+  dua:"Invocation du jour",duaRead:"Lire dans la sourate",duaFrNote:"Traduction indicative du sens."
 });
 Object.assign(I,{
   share:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
   star2:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
-  img:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>'
+  img:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
+  copy:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+  book:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v14"/></svg>'
 });
 
 const dayKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -934,31 +973,80 @@ function paintFavs(){
 const KH_TOTAL=6236;
 let KH=store.get("kh",null)||{};
 KH.p=KH.p||{};KH.log=KH.log||{};KH.goal=KH.goal||100;KH.done=KH.done||0;
-(function(){const lim=new Date();lim.setDate(lim.getDate()-120);const lk=dayKey(lim);for(const k in KH.log)if(k<lk)delete KH.log[k]})();
+KH.lj=KH.lj||{};KH.lh=KH.lh||{};if(!["a","j","h"].includes(KH.u))KH.u="a";KH.gj=KH.gj||1;KH.gh=KH.gh||2;
+(function(){const lim=new Date();lim.setDate(lim.getDate()-120);const lk=dayKey(lim);for(const o of [KH.log,KH.lj,KH.lh])for(const k in o)if(k<lk)delete o[k]})();
+/* بدايات الأحزاب الستين (رقم الآية في المصحف كله، رواية حفص)؛ الجزء = كل حزبين */
+const HIZB_START=[1,82,149,210,260,308,386,464,517,581,641,696,751,825,900,955,1042,1125,1201,1269,1328,1390,1479,1557,1649,1726,1803,1952,2030,2128,2215,2349,2484,2596,2674,2812,2876,3043,3215,3303,3386,3491,3564,3630,3733,3933,4090,4174,4265,4349,4511,4601,4706,4902,5105,5178,5242,5448,5673,5949];
+const JUZ_START=HIZB_START.filter((_,i)=>i%2===0);
+const SOFF=[0];SURAHS.forEach((s,i)=>SOFF.push(SOFF[i]+s.ayat));   // SOFF[n-1] = عدد الآيات قبل السورة n
+const unitStarts=u=>u==="j"?JUZ_START:HIZB_START;
+const g2na=g=>{let n=1;while(n<114&&SOFF[n]<g)n++;return{n,a:g-SOFF[n-1]}};
+// يضيف لكل وحدة نسبة ما يقع منها في المدى [from,to] (أرقام عامة)
+function unitAdd(u,from,to,out){
+  const st=unitStarts(u);
+  for(let i=0;i<st.length;i++){const s=st[i],e=(st[i+1]||KH_TOTAL+1)-1,lo=Math.max(s,from),hi=Math.min(e,to);if(hi>=lo)out[i]+=(hi-lo+1)/(e-s+1)}
+  return out;
+}
+function unitFrac(u){
+  const out=new Array(unitStarts(u).length).fill(0);
+  for(const k in KH.p){const n=+k,p=Math.min(KH.p[k],SURAHS[n-1]?SURAHS[n-1].ayat:0);if(p>0)unitAdd(u,SOFF[n-1]+1,SOFF[n-1]+p,out)}
+  return out.map(x=>Math.min(1,x));
+}
+// أول آية لم تُقرأ داخل الوحدة i
+function unitNext(u,i){
+  const st=unitStarts(u),e=(st[i+1]||KH_TOTAL+1)-1;
+  for(let g=st[i];g<=e;){const{n,a}=g2na(g),p=KH.p[n]||0;if(a>p)return{n,a};g=SOFF[n]+1}
+  return g2na(st[i]);
+}
 const khTotal=()=>{let s=0;for(const k in KH.p){const x=SURAHS[k-1];if(x)s+=Math.min(KH.p[k],x.ayat)}return s};
 const khToday=()=>KH.log[dayKey()]||0;
+const khTodayU=u=>u==="a"?khToday():(u==="j"?KH.lj:KH.lh)[dayKey()]||0;
+const khGoalU=u=>u==="a"?KH.goal:u==="j"?KH.gj:KH.gh;
 function khStreak(){let n=0;const d=new Date();if(!KH.log[dayKey(d)])d.setDate(d.getDate()-1);while(KH.log[dayKey(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
 function markRead(n,a){
   if(!n||!a||!SURAHS[n-1])return;
   a=Math.min(a,SURAHS[n-1].ayat);
   const cur=KH.p[n]||0;if(a<=cur)return;
-  const before=khToday();
-  KH.p[n]=a;const k=dayKey();KH.log[k]=before+(a-cur);
+  const u=KH.u,before=khTodayU(u),k=dayKey();
+  KH.p[n]=a;KH.log[k]=(KH.log[k]||0)+(a-cur);
+  for(const[x,o] of [["j",KH.lj],["h",KH.lh]]){const add=unitAdd(x,SOFF[n-1]+cur+1,SOFF[n-1]+a,new Array(unitStarts(x).length).fill(0)).reduce((s,v)=>s+v,0);o[k]=Math.round(((o[k]||0)+add)*1000)/1000}
   if(khTotal()>=KH_TOTAL){KH.done=(KH.done||0)+1;KH.p={};store.set("kh",KH);toast(L().khCongrats)}
-  else{store.set("kh",KH);if(before<KH.goal&&khToday()>=KH.goal)toast(L().khMet)}
+  else{store.set("kh",KH);const g=khGoalU(u);if(before<g&&khTodayU(u)>=g-1e-6)toast(L().khMet)}
   paintKh();
 }
 function khatmaHtml(){return `<section class="card" id="kh"></section>`}
+const fmtU=x=>{const v=Math.floor(x*10+1e-6)/10;return isAr()?AR(v).replace(".","٫"):String(v)};
 function paintKh(){
   const el=$("kh");if(!el)return;
-  const tot=khTotal(),pct=Math.floor(tot/KH_TOTAL*100),td=khToday(),g=KH.goal,st=khStreak(),left=Math.ceil((KH_TOTAL-tot)/g);
+  const u=KH.u,tot=khTotal(),pct=Math.floor(tot/KH_TOTAL*100),td=khTodayU(u),g=khGoalU(u),st=khStreak();
+  let main,today,left,grid="",goals;
+  if(u==="a"){
+    left=Math.ceil((KH_TOTAL-tot)/g);
+    main=`<span>${L().khOf(nLbl(tot),nLbl(KH_TOTAL))}</span>`;
+    today=L().khOf(nLbl(Math.min(td,g)),nLbl(g));
+    goals=[10,30,50,100,200];
+  }else{
+    const fr=unitFrac(u),cnt=fr.length,done=fr.filter(x=>x>=1-1e-9).length,sum=fr.reduce((s,v)=>s+v,0);
+    const curI=fr.findIndex(x=>x<1-1e-9);
+    left=Math.ceil((cnt-sum)/g-1e-9);
+    const nx=curI>=0?unitNext(u,curI):null;
+    main=`<span>${L().khUnitDone(u,done,cnt)}</span>`;
+    today=L().khUOf(u,fmtU(Math.min(td,g)),nLbl(g));
+    goals=u==="j"?[1,2,3,5]:[1,2,4,6];
+    grid=`${nx?`<div class="acts"><a class="act on" href="#s-${nx.n}-${nx.a}">${I.book}<span>${L().khGo(u,curI+1)}</span></a></div>`:""}
+    <div class="kgrid${u==="h"?" kh-h":""}">${fr.map((x,i)=>{const s=g2na(unitStarts(u)[i]);return `<a class="kc${x>=1-1e-9?" done":x>0?" part":""}${i===curI?" cur":""}" href="#s-${s.n}-${s.a}" aria-label="${esc(L().khUName(u,i+1))}">${nLbl(i+1)}</a>`}).join("")}</div>
+    <p class="fine">${L().khGridHint}</p>`;
+  }
   el.innerHTML=`<div class="card-h"><b>${L().khatma}</b><span class="badge">${nLbl(pct)}${isAr()?"٪":"%"}</span></div>
     <div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(pct,tot?1:0)}%"></i></div>
-    <div class="kh-row"><span>${L().khOf(nLbl(tot),nLbl(KH_TOTAL))}</span><span>${L().khToday}: ${L().khOf(nLbl(Math.min(td,g)),nLbl(g))}</span></div>
+    <div class="kh-row">${main}<span>${L().khToday}: ${today}</span></div>
     <div class="prog sm"><i style="width:${Math.min(100,td/g*100)}%"></i></div>
     <div class="kh-row"><span>${L().khStreak(st)}</span>${KH.done?`<span>${L().khCount(KH.done)}</span>`:""}</div>
-    <p class="label">${L().khGoalL}</p>
-    <div class="chips">${[10,30,50,100,200].map(v=>`<button type="button" class="chip" data-act="khgoal" data-v="${v}" aria-pressed="${g===v}">${nLbl(v)}</button>`).join("")}</div>
+    ${grid}
+    <p class="label">${L().khUnitL}</p>
+    <div class="chips">${["a","j","h"].map(v=>`<button type="button" class="chip" data-act="khunit" data-v="${v}" aria-pressed="${u===v}">${L().khUnits[v]}</button>`).join("")}</div>
+    <p class="label">${u==="a"?L().khGoalL:L().khUnitGoal[u]}</p>
+    <div class="chips">${goals.map(v=>`<button type="button" class="chip" data-act="khgoal" data-v="${v}" aria-pressed="${g===v}">${nLbl(v)}</button>`).join("")}</div>
     <p class="fine">${tot?L().khLeft(left)+" · ":""}${L().khNote}</p>
     ${tot?`<button type="button" class="linkbtn" data-act="khreset">${L().khReset}</button>`:""}`;
 }
@@ -991,11 +1079,60 @@ function paintDaily(){
   el.innerHTML=h+`<div class="arb d-ar" lang="ar">${esc(d.ar)} <span class="an">﴿${AR(d.a)}﴾</span></div>
     <p class="d-ref">${esc(L().ref(d.n,d.a))}</p>
     ${isAr()?`<details class="d-my" open><summary>${L().dailyTafsir}</summary><div class="my">${esc(d.my)}</div></details>`:`<p class="trn d-tr">${esc(d.fr)}</p><details class="d-my" open><summary>${L().dailyTafsir}</summary><div class="my">${esc(d.my)}</div></details>`}
-    <div class="acts"><a class="act" href="#s-${d.n}-${d.a}">${L().dailyRead}</a><button type="button" class="act" data-act="dshare">${I.img}<span>${L().share}</span></button><button type="button" class="act${isF?" on":""}" data-act="dfav">${I.star2}<span>${isF?L().faved:L().fav}</span></button></div>`;
+    <div class="acts"><a class="act" href="#s-${d.n}-${d.a}">${L().dailyRead}</a><button type="button" class="act" data-act="dshare">${I.img}<span>${L().share}</span></button><button type="button" class="act" data-act="dcopy">${I.copy}<span>${L().copy}</span></button><button type="button" class="act${isF?" on":""}" data-act="dfav">${I.star2}<span>${isF?L().faved:L().fav}</span></button></div>`;
 }
 
+/* ---------- دعاء اليوم ---------- */
+// q: [سورة، من آية، إلى آية] للأدعية القرآنية؛ src: مصدر الأدعية المأثورة
+const DUAS=[
+  {ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",q:[2,201],fr:"Seigneur ! Accorde-nous belle part ici-bas, et belle part aussi dans l'au-delà ; et protège-nous du châtiment du Feu."},
+  {ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَعَجِّلْ فَرَجَهُمْ",src:{ar:"الصلوات على النبي وآله",fr:"Salutations sur le Prophète et sa famille"},fr:"Ô Allah, prie sur Muhammad et la famille de Muhammad, et hâte leur délivrance."},
+  {ar:"رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي",q:[20,25,26],fr:"Seigneur, ouvre-moi ma poitrine, et facilite-moi ma mission."},
+  {ar:"اللَّهُمَّ كُنْ لِوَلِيِّكَ الْحُجَّةِ بْنِ الْحَسَنِ، صَلَوَاتُكَ عَلَيْهِ وَعَلَى آبَائِهِ، فِي هَذِهِ السَّاعَةِ وَفِي كُلِّ سَاعَةٍ، وَلِيًّا وَحَافِظًا، وَقَائِدًا وَنَاصِرًا، وَدَلِيلًا وَعَيْنًا، حَتَّى تُسْكِنَهُ أَرْضَكَ طَوْعًا، وَتُمَتِّعَهُ فِيهَا طَوِيلًا",src:{ar:"دعاء الفرج للإمام المهدي (عج)",fr:"Invocation pour l'imam al-Mahdi"},fr:"Ô Allah, sois pour Ton représentant, al-Hujja fils d'al-Hassan — que Tes prières soient sur lui et sur ses pères — en cette heure et en toute heure, un protecteur et un gardien, un guide et un soutien, une preuve et un œil, jusqu'à ce que Tu l'établisses sur Ta terre de plein gré et l'y fasses demeurer longtemps."},
+  {ar:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ",q:[3,8],fr:"Seigneur ! Ne laisse pas dévier nos cœurs après que Tu nous as guidés ; et accorde-nous Ta miséricorde. C'est Toi, certes, le Grand Donateur !"},
+  {ar:"يَا اللَّهُ يَا رَحْمَانُ يَا رَحِيمُ، يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",src:{ar:"دعاء الغريق · عن الإمام الصادق (ع)",fr:"Invocation du noyé · d'après l'imam al-Sadiq"},fr:"Ô Allah, ô Tout Miséricordieux, ô Très Miséricordieux, ô Toi qui retournes les cœurs, affermis mon cœur dans Ta religion."},
+  {ar:"رَبِّ زِدْنِي عِلْمًا",q:[20,114],fr:"Seigneur, accrois mes connaissances !"},
+  {ar:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",q:[14,41],fr:"Ô notre Seigneur ! Pardonne-moi, ainsi qu'à mes père et mère et aux croyants, le jour de la reddition des comptes."},
+  {ar:"اللَّهُمَّ عَرِّفْنِي نَفْسَكَ فَإِنَّكَ إِنْ لَمْ تُعَرِّفْنِي نَفْسَكَ لَمْ أَعْرِفْ نَبِيَّكَ، اللَّهُمَّ عَرِّفْنِي رَسُولَكَ فَإِنَّكَ إِنْ لَمْ تُعَرِّفْنِي رَسُولَكَ لَمْ أَعْرِفْ حُجَّتَكَ، اللَّهُمَّ عَرِّفْنِي حُجَّتَكَ فَإِنَّكَ إِنْ لَمْ تُعَرِّفْنِي حُجَّتَكَ ضَلَلْتُ عَنْ دِينِي",src:{ar:"دعاء زمن الغيبة · الكافي",fr:"Invocation du temps de l'occultation · al-Kafi"},fr:"Ô Allah, fais-moi Te connaître, car si Tu ne Te fais pas connaître à moi, je ne connaîtrai pas Ton Prophète. Ô Allah, fais-moi connaître Ton Messager, car si Tu ne me le fais pas connaître, je ne connaîtrai pas Ta preuve. Ô Allah, fais-moi connaître Ta preuve, car si Tu ne me la fais pas connaître, je m'égarerai de ma religion."},
+  {ar:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",q:[25,74],fr:"Seigneur, donne-nous, en nos épouses et nos descendants, la joie des yeux, et fais de nous un guide pour les pieux."},
+  {ar:"لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",q:[21,87],fr:"Pas de divinité à part Toi ! Pureté à Toi ! J'ai été vraiment du nombre des injustes."},
+  {ar:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",q:[14,40],fr:"Ô mon Seigneur ! Fais que j'accomplisse assidûment la prière ainsi qu'une partie de ma descendance ; exauce ma prière, ô notre Seigneur !"},
+  {ar:"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",q:[17,24],fr:"Ô mon Seigneur, fais-leur, à tous deux, miséricorde comme ils m'ont élevé tout petit."},
+  {ar:"رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",q:[7,23],fr:"Ô notre Seigneur, nous avons fait du tort à nous-mêmes. Et si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons très certainement du nombre des perdants."},
+  {ar:"رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",q:[28,24],fr:"Seigneur, j'ai grand besoin du bien que Tu feras descendre vers moi."},
+  {ar:"رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",q:[2,127],fr:"Ô notre Seigneur, accepte ceci de notre part ! Car c'est Toi l'Audient, l'Omniscient."},
+  {ar:"رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَلْ لِي مِنْ لَدُنْكَ سُلْطَانًا نَصِيرًا",q:[17,80],fr:"Ô mon Seigneur, fais que j'entre par une entrée de vérité et que je sorte par une sortie de vérité ; et accorde-moi, de Ta part, un pouvoir favorable."},
+  {ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",q:[3,173],fr:"Allah nous suffit ; Il est notre meilleur garant."}
+];
+// يبدأ دورة الأدعية من موضع مختلف عن آية اليوم
+const todayDua=()=>{const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);return DUAS[(d+7)%DUAS.length]};
+function duaRef(x){
+  if(x.q){const[n,a,b]=x.q,s=SURAHS[n-1];return isAr()?"سورة "+s.name+" · "+(b?"الآيتان "+AR(a)+"–"+AR(b):"الآية "+AR(a)):"Sourate "+s.tr+" · "+(b?"versets "+a+"–"+b:"verset "+a)}
+  return x.src[lang];
+}
+function duaHtml(){return `<section class="card daily" id="duaCard"></section>`}
+function paintDua(){
+  const el=$("duaCard");if(!el)return;
+  const x=todayDua();
+  el.innerHTML=`<div class="card-h"><b>${L().dua}</b></div>
+    <div class="arb d-ar" lang="ar">${esc(x.ar)}</div>
+    <p class="d-ref">${esc(duaRef(x))}</p>
+    ${isAr()?"":`<p class="trn d-tr">${esc(x.fr)}</p>${x.q?"":`<p class="fine" style="text-align:center">${L().duaFrNote}</p>`}`}
+    <div class="acts">${x.q?`<a class="act" href="#s-${x.q[0]}-${x.q[1]}">${L().duaRead}</a>`:""}<button type="button" class="act" data-act="duacopy">${I.copy}<span>${L().copy}</span></button></div>`;
+}
+
+/* ---------- النسخ ---------- */
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;opacity:0";
+  document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok;
+}
+const ayCopyText=(n,a,ar,fr)=>ar+" ﴿"+AR(a)+"﴾"+(fr?"\n"+fr:"")+"\n— "+L().ref(n,a);
+async function doCopy(t,msg){toast(await copyText(t)?msg:L().copyErr)}
+
 /* ---------- مواقيت الصلاة ---------- */
-let prayerT=null,prayerErr=false,prayerBusy=false,prayerTimer=0;
+let prayerT=null,prayerErr=false,prayerBusy=false,prayerTimer=0,prayerNx=null,prayerTick=0;
+const cdText=d=>{const s=Math.max(0,Math.floor((d-new Date())/1000)),p=x=>String(x).padStart(2,"0");return nLbl(p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60))};
 function prayerHtml(){return `<section class="card" id="prayer"></section>`}
 /* محرّك حساب المواقيت (خوارزمية PrayTimes) — يعمل محليًا بلا إنترنت */
 const PT={
@@ -1082,8 +1219,9 @@ function paintPrayer(){
   if(!pcs){el.innerHTML=h+`<button type="button" class="resume-ay" data-act="prayeron">${L().prayerEnable}</button>`;return}
   if(prayerErr){el.innerHTML=h+`<p class="fine">${L().prayerErr}</p><button type="button" class="linkbtn" data-act="prayerretry">${L().retry}</button>`;return}
   if(!prayerT){el.innerHTML=h+`<p class="fine">${L().loading}</p>`;return}
-  const nx=nextPrayer(prayerT),mins=Math.max(0,Math.round((nx.d-new Date())/6e4)),hh=Math.floor(mins/60),mm=mins%60,tm=k=>PT_OK(prayerT[k])?nLbl(prayerT[k]):"—";
-  el.innerHTML=h+`<div class="kh-row"><span>${L().prayerNext}: <b>${L().pn[nx.k]}</b></span><span>${L().prayerIn(hh,mm)}</span></div>
+  const nx=nextPrayer(prayerT),tm=k=>PT_OK(prayerT[k])?nLbl(prayerT[k]):"—";
+  prayerNx=nx;
+  el.innerHTML=h+`<div class="pr-next"><div><span class="label">${L().prayerNext}</span><b>${L().pn[nx.k]}</b> <bdi dir="ltr">${tm(nx.k)}</bdi></div><div class="pr-cd-w"><span class="label">${L().prayerLeft}</span><b class="pr-cd" id="prCd" dir="ltr" role="timer">${cdText(nx.d)}</b></div></div>
     <div class="imsak"><span>${L().pn.Imsak} <small>${L().imsakHint}</small></span><b dir="ltr">${tm("Imsak")}</b></div>
     <div class="pr-grid">${["Sobh","Dhuhr","Asr","Maghrib","Isha"].map(k=>`<div class="${k===nx.k?"nx":""}">${L().pn[k]}<b dir="ltr">${tm(k)}</b></div>`).join("")}</div>
     <p class="fine">${["Fajr","Sunrise","Midnight","Sahar"].map(k=>`${L().pn[k]} <bdi dir="ltr">${tm(k)}</bdi>`).join(" · ")}</p>
@@ -1102,7 +1240,13 @@ async function startPrayer(){
   prayerErr=false;
   try{prayerT=await getTimings()}catch(e){prayerErr=true}
   paintPrayer();paintCal();
-  prayerTimer=setInterval(()=>{if(!$("prayer")){clearInterval(prayerTimer);return}prayerT=calcPrayer()||prayerT;paintPrayer()},30000);
+  prayerTick=0;
+  prayerTimer=setInterval(()=>{
+    if(!$("prayer")){clearInterval(prayerTimer);return}
+    const c=$("prCd");
+    if(!c||!prayerNx||prayerNx.d<=new Date()||++prayerTick%60===0){prayerT=calcPrayer()||prayerT;paintPrayer();return}
+    c.textContent=cdText(prayerNx.d);
+  },1000);
 }
 function askLocation(){
   if(!navigator.geolocation){toast(L().prayerDeny);return}
@@ -1727,8 +1871,8 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------- تجميع الرئيسية ---------- */
-function homeCards(){return calHtml()+notesHtml()+dailyHtml()+instHtml()+khatmaHtml()+qadaHtml()+favsHtml()+prayerHtml()+qiblaHtml()}
-function afterHome(){paintCal();paintNotes();paintQada();paintQibla();clearInterval(calTimer);calTimer=setInterval(paintCal,60000);paintKh();paintFavs();refreshInstall();loadDaily();startPrayer()}
+function homeCards(){return calHtml()+notesHtml()+dailyHtml()+duaHtml()+instHtml()+khatmaHtml()+qadaHtml()+favsHtml()+prayerHtml()+qiblaHtml()}
+function afterHome(){paintCal();paintNotes();paintQada();paintQibla();clearInterval(calTimer);calTimer=setInterval(paintCal,60000);paintKh();paintFavs();refreshInstall();loadDaily();paintDua();startPrayer()}
 function afterText(n){
   markFavs();
   const ra=routeAy();
@@ -1740,7 +1884,9 @@ let readT=0;
 function trackRead(){
   if(!readingN||!curText||document.hidden)return;
   const lim=innerHeight*0.8;let last=0;
-  for(const el of document.querySelectorAll(".ay")){const r=el.getBoundingClientRect();if(r.top>=lim)break;if(r.bottom>0)last=+el.dataset.ay}
+  const mid=innerHeight/2;let atMid=0;
+  for(const el of document.querySelectorAll(".ay")){const r=el.getBoundingClientRect();if(r.top<=mid)atMid=+el.dataset.ay;if(r.top>=lim)break;if(r.bottom>0)last=+el.dataset.ay}
+  if(atMid)store.set("ayLast",{n:readingN,a:atMid});
   if(last)markRead(readingN,last);
 }
 addEventListener("scroll",()=>{if(!readingN||!curText)return;clearTimeout(readT);readT=setTimeout(trackRead,1500)},{passive:true});
@@ -1791,6 +1937,7 @@ function openSheet(n,a,btn){
     <div class="acts">
       <button type="button" class="act${isF?" on":""}" data-act="fav">${I.star2}<span>${isF?L().faved:L().fav}</span></button>
       <button type="button" class="act" data-act="share">${I.img}<span>${L().share}</span></button>
+      <button type="button" class="act" data-act="copy">${I.copy}<span>${L().copy}</span></button>
       <button type="button" class="act" data-act="ayplay">${I.play}<span>${L().ayPlay}</span></button>
     </div>
     <div class="rep-row"><span>${L().ayRepeat}</span>${[1,3,5,10,0].map(v=>`<button type="button" class="chip" data-act="ayrep" data-v="${v}" aria-pressed="${ayRep===v}">${v===0?"∞":"×"+nLbl(v)}</button>`).join("")}</div>
@@ -1842,15 +1989,22 @@ async function drawCard(){
   c.strokeStyle=st.acc;c.lineWidth=3;c.strokeRect(36,36,W-72,H-72);c.lineWidth=1;c.strokeRect(50,50,W-100,H-100);
   drawOrn(c,W/2,140,32,st.acc);
   c.textAlign="center";c.textBaseline="alphabetic";
-  const hasFr=!!d.fr,aTop=230,aBot=hasFr?760:1060;
+  const sec=shareMy&&d.my?d.my:d.fr,secAr=shareMy&&!!d.my;
+  const hasFr=!!sec,aTop=230,aBot=hasFr?(secAr?640:760):1060;
   c.direction="rtl";c.fillStyle=st.ink;
   const A=fitText(c,arTxt,AR_FONT,W-220,aBot-aTop,hasFr?58:70,24,1.95),aH=A.lines.length*A.size*1.95;
   c.font=AR_FONT(A.size);
   A.lines.forEach((ln,i)=>c.fillText(ln,W/2,aTop+(aBot-aTop-aH)/2+(i+0.78)*A.size*1.95));
-  if(hasFr){
+  if(hasFr&&secAr){
+    c.direction="rtl";c.fillStyle=st.acc;c.font=AR_FONT(36);c.fillText(isAr()?"التفسير الميسّر":"التفسير الميسّر · Tafsir al-Muyassar",W/2,690);
+    const fTop=710,fBot=1080;c.fillStyle=st.mut;
+    const F=fitText(c,sec,AR_FONT,W-220,fBot-fTop,40,20,1.7),fH=F.lines.length*F.size*1.7;
+    c.font=AR_FONT(F.size);
+    F.lines.forEach((ln,i)=>c.fillText(ln,W/2,fTop+(fBot-fTop-fH)/2+(i+0.8)*F.size*1.7));
+  }else if(hasFr){
     const fTop=790,fBot=1075;
     c.direction="ltr";c.fillStyle=st.mut;
-    const F=fitText(c,d.fr,LA_FONT,W-240,fBot-fTop,34,18,1.5),fH=F.lines.length*F.size*1.5;
+    const F=fitText(c,sec,LA_FONT,W-240,fBot-fTop,34,18,1.5),fH=F.lines.length*F.size*1.5;
     c.font=LA_FONT(F.size);
     F.lines.forEach((ln,i)=>c.fillText(ln,W/2,fTop+(fBot-fTop-fH)/2+(i+0.8)*F.size*1.5));
   }
@@ -1867,12 +2021,20 @@ function openShare(ctx,fromSheet){
     <div class="grab"></div><h2>${L().share}</h2>
     <canvas id="shareCv" class="cv" width="1080" height="1350"></canvas>
     <div class="chips" style="justify-content:center">${L().styles.map((t,i)=>`<button type="button" class="chip" data-act="sstyle" data-v="${i}" aria-pressed="${i===shareStyle}">${t}</button>`).join("")}</div>
+    <div class="chips" style="justify-content:center"><button type="button" class="chip" data-act="smy" aria-pressed="${shareMy}">${L().shareMy}</button></div>
     <div class="acts"><button type="button" class="act on" data-act="sdo">${I.share}<span>${L().shareDo}</span></button><button type="button" class="act" data-act="ssave">${I.img}<span>${L().saveImg}</span></button></div>
     ${fromSheet?`<button type="button" class="linkbtn" data-act="sback">${L().goBack}</button>`:""}
     <button type="button" class="btn-close" data-close="1">${L().close}</button></div>`;
-  drawCard();
+  drawCard();if(shareMy)ensureShareMy();
 }
-let shareFrom=false;
+let shareFrom=false,shareMy=store.get("shareMy",false)===true;
+// يجلب نص التفسير الميسّر للآية المعروضة في بطاقة المشاركة إن لم يكن محمّلًا
+async function ensureShareMy(){
+  const d=shareCtx;if(!d||d.my)return;
+  const key=d.n+":"+d.a;
+  if(!MY[key]){try{const r=await fetch(`https://api.alquran.cloud/v1/ayah/${key}/ar.muyassar`);if(!r.ok)throw 0;MY[key]=(await r.json()).data.text}catch(e){toast(L().myErr);return}}
+  if(shareCtx===d){d.my=MY[key];drawCard()}
+}
 async function shareImg(save){
   const cv=$("shareCv");if(!cv)return;
   await drawCard();
@@ -1899,19 +2061,24 @@ document.addEventListener("click",async e=>{
   const act=b.dataset.act,v=b.dataset.v;
   switch(act){
     case "fav":if(sheetCtx){toggleFav(sheetCtx.n,sheetCtx.a,sheetCtx.ar,sheetCtx.fr);const on=favIdx(sheetCtx.n,sheetCtx.a)>=0;b.classList.toggle("on",on);b.querySelector("span").textContent=on?L().faved:L().fav}break;
-    case "share":if(sheetCtx){stopAyah();openShare({n:sheetCtx.n,a:sheetCtx.a,ar:sheetCtx.ar,fr:isAr()?"":sheetCtx.fr},true)}break;
+    case "share":if(sheetCtx){stopAyah();openShare({n:sheetCtx.n,a:sheetCtx.a,ar:sheetCtx.ar,fr:isAr()?"":sheetCtx.fr,my:MY[sheetCtx.n+":"+sheetCtx.a]||""},true)}break;
     case "sback":if(sheetCtx)openSheet(sheetCtx.n,sheetCtx.a,closeSheet.ret);else closeSheet();break;
     case "sstyle":shareStyle=+v;document.querySelectorAll('[data-act="sstyle"]').forEach(x=>x.setAttribute("aria-pressed",x===b));drawCard();break;
+    case "smy":shareMy=!shareMy;store.set("shareMy",shareMy);b.setAttribute("aria-pressed",shareMy);drawCard();if(shareMy)ensureShareMy();break;
     case "sdo":shareImg(false);break;
     case "ssave":shareImg(true);break;
     case "ayplay":ayA?stopAyah():playAyah();break;
     case "ayrep":ayRep=+v;document.querySelectorAll('[data-act="ayrep"]').forEach(x=>x.setAttribute("aria-pressed",x===b));paintAy();break;
-    case "dshare":if(dailyData)openShare({n:dailyData.n,a:dailyData.a,ar:dailyData.ar,fr:isAr()?"":dailyData.fr},false);break;
+    case "dshare":if(dailyData)openShare({n:dailyData.n,a:dailyData.a,ar:dailyData.ar,fr:isAr()?"":dailyData.fr,my:dailyData.my||""},false);break;
     case "dfav":if(dailyData)toggleFav(dailyData.n,dailyData.a,dailyData.ar,dailyData.fr),paintDaily();break;
     case "dretry":loadDaily();break;
+    case "copy":if(sheetCtx)doCopy(ayCopyText(sheetCtx.n,sheetCtx.a,sheetCtx.ar,isAr()?"":sheetCtx.fr),L().copiedAy);break;
+    case "dcopy":if(dailyData)doCopy(ayCopyText(dailyData.n,dailyData.a,dailyData.ar,isAr()?"":dailyData.fr),L().copiedAy);break;
+    case "duacopy":{const x=todayDua();doCopy(x.ar+(isAr()?"":"\n"+x.fr)+"\n— "+duaRef(x),L().copiedDua);break}
     case "favdel":{const n=+b.dataset.n,a=+b.dataset.a,i=favIdx(n,a);if(i>=0){FAVS.splice(i,1);store.set("favs",FAVS);paintFavs();paintDaily()}break}
     case "favall":favAll=!favAll;paintFavs();break;
-    case "khgoal":KH.goal=+v;store.set("kh",KH);paintKh();break;
+    case "khgoal":if(KH.u==="j")KH.gj=+v;else if(KH.u==="h")KH.gh=+v;else KH.goal=+v;store.set("kh",KH);paintKh();break;
+    case "khunit":KH.u=v;store.set("kh",KH);paintKh();break;
     case "khreset":if(confirm(L().khResetQ)){KH.p={};store.set("kh",KH);paintKh()}break;
     case "khdone":if(readingN){markRead(readingN,SURAHS[readingN-1].ayat);toast("✓")}break;
     case "fs-":case "fs+":{const i=fsIdx+(act==="fs+"?1:-1);if(i>=0&&i<FS_STEPS.length){fsIdx=i;store.set("fsIdx",i);applyFs()}break}
