@@ -937,7 +937,6 @@ function quranBody(){
     ${readResumeRow()}
     ${resumeRow()}
     ${homeCards()}
-    ${shelfHtml()}
     </div>`;
 }
 function visibleSurahs(){const nq=norm(surahQ);return SURAHS.filter(s=>(typeF==="all"||s.type===typeF)&&(!nq||norm(s.name).includes(nq)||norm(s.tr).includes(nq)||norm(frName(s.n)).includes(nq)||String(s.n)===nq))}
@@ -3038,7 +3037,7 @@ Object.assign(PAGE_FN,{
   prayer(){$("pgBody").innerHTML=prayerHtml();startPrayer()},
   qada(){$("pgBody").innerHTML=qadaHtml();paintQada()}
 });
-homeCards=function(){return instHtml()+calHtml()+nextPrHtml()+libHtml()+notesHtml()+dailyHtml()+duaHtml()+khRingHtml()+favsHtml()};
+homeCards=function(){return instHtml()+calHtml()+nextPrHtml()+libHtml()+notesHtml()+dailyHtml()+duaHtml()+favsHtml()};
 afterHome=function(){
   paintCal();paintNotes();clearInterval(calTimer);calTimer=setInterval(paintCal,60000);paintFavs();refreshInstall();loadDaily();paintDua();paintKhRing();
   startPrayer();paintNextPr();clearInterval(homeTimer);
