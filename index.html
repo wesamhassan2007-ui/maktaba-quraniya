@@ -616,6 +616,11 @@ mark{background:rgba(216,170,78,.38);color:inherit;border-radius:3px;padding:0 1
 .ws-lic{font-size:2.2rem}
 .ws-err{margin:0;min-height:1.2em;color:#B4453A;font-size:.85rem}
 @media print{#willPrint .ws-pr{white-space:pre-wrap;font-size:14pt;line-height:2.1}}
+/* ===== مستحبات رجب ===== */
+.cal-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rj-btn{background:linear-gradient(135deg,#F3D58A,#D8AA4E);color:#2A1E06;border-color:transparent;font-weight:700;text-decoration:none}
+.rj-host{padding:0!important}
+.rj-frame{display:block;width:100%;border:0;border-radius:16px;background:#0A1714;min-height:420px}
 </style>
 </head>
 <body>
@@ -1617,7 +1622,7 @@ function paintCal(){
   const t=effToday();
   {const nx=new Date(t.g.getFullYear(),t.g.getMonth(),t.g.getDate()+(t.after?2:1)+hjShift,12);const th=t.hj?thOf(t.hj,occH(t.hj,hijriOf(nx))):"";
    el.className=el.className.replace(/\s*\bth(-\w+)?\b/g,"")+thCls(th);}
-  el.innerHTML=`<div class="cal-t"><div><div class="cal-g">${esc(fmtG(t.g))}</div>${t.hj?`<div class="cal-h">${esc(fmtH(t.hj))}</div>`:""}${(()=>{if(!t.hj)return"";const nx=new Date(t.g.getFullYear(),t.g.getMonth(),t.g.getDate()+(t.after?2:1)+hjShift,12);return occH(t.hj,hijriOf(nx)).map(o=>`<div class="occ-l">${occDot(o.k)}${esc(o.t)}</div>`).join("")})()}</div><button type="button" class="act" data-act="calopen">${I.cal}<span>${L().calOpen}</span></button></div>${t.after&&t.hj?`<p class="fine">${L().calAfter}</p>`:""}`;
+  el.innerHTML=`<div class="cal-t"><div><div class="cal-g">${esc(fmtG(t.g))}</div>${t.hj?`<div class="cal-h">${esc(fmtH(t.hj))}</div>`:""}${(()=>{if(!t.hj)return"";const nx=new Date(t.g.getFullYear(),t.g.getMonth(),t.g.getDate()+(t.after?2:1)+hjShift,12);return occH(t.hj,hijriOf(nx)).map(o=>`<div class="occ-l">${occDot(o.k)}${esc(o.t)}</div>`).join("")})()}</div><div class="cal-btns"><button type="button" class="act" data-act="calopen">${I.cal}<span>${L().calOpen}</span></button>${t.hj&&t.hj.m===7?`<a class="act rj-btn" href="#p-rajab"><span aria-hidden="true">🌙</span><span>${L().rjBtn}</span></a>`:""}</div></div>${t.after&&t.hj?`<p class="fine">${L().calAfter}</p>`:""}`;
 }
 function monthHijriLabel(y,m){
   const a=hjAt(y,m,1),b=hjAt(y,m,new Date(y,m+1,0).getDate());
@@ -3678,6 +3683,19 @@ document.addEventListener("change",e=>{
 // إغلاق القفل عند مغادرة النافذة
 addEventListener("hashchange",()=>{if(location.hash!=="#p-will"){wsOpen=false;wsView="hub"}});
 
+
+/* ----- مستحبات شهر رجب: صفحة صاحب التطبيق (rajab.html) في نافذة مستقلة، ويظهر زرها في شهر رجب فقط ----- */
+Object.assign(T.ar,{rjBtn:"مستحبات رجب"});Object.assign(T.fr,{rjBtn:"Actes de Rajab"});
+T.ar.pg.rajab=["مستحبات شهر رجب","أذكار الشهر وأعماله مع عدّاد يومي"];
+T.fr.pg.rajab=["Actes recommandés de Rajab","Invocations du mois avec compteur quotidien (en arabe)"];
+PAGE_FN.rajab=function(){
+  const t=effToday(),n=new Date();let q="embed=1";
+  if(t.hj&&t.hj.m===7){const st=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(t.hj.d-1),12);q+="&start="+st.getFullYear()+"-"+String(st.getMonth()+1).padStart(2,"0")+"-"+String(st.getDate()).padStart(2,"0")}
+  const body=$("pgBody");body.classList.add("rj-host");
+  body.innerHTML=`<iframe class="rj-frame" src="rajab.html?${q}" title="${esc(L().pg.rajab[0])}"></iframe>`;
+  const fit=()=>{const f=body.querySelector(".rj-frame");if(!f)return;const r=f.getBoundingClientRect();f.style.height=Math.max(420,innerHeight-Math.max(0,r.top)-8)+"px"};
+  fit();setTimeout(fit,60);addEventListener("resize",fit);
+};
 applyLang();render();probeAudio();loadFrNames();
 </script>
 
