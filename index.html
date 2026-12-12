@@ -469,6 +469,15 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .hseg button[aria-selected="true"]{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));color:var(--gt);box-shadow:0 3px 8px -4px rgba(140,100,20,.7)}
 .view[data-htab="today"] #libCard{display:none}
 .view[data-htab="lib"]>*:not(#libCard):not(.hseg){display:none}
+@media (min-width:1000px){
+html.rd2 body{padding-inline-end:440px}
+html.rd2 .tfs-scrim{display:none}
+html.rd2 .sheet.tfs{top:0;bottom:0;inset-inline-start:auto;inset-inline-end:0;width:440px;max-width:none;max-height:none;margin:0;border-radius:0;border-inline-start:1px solid var(--line);z-index:30;align-content:start;grid-auto-rows:max-content;padding-top:18px}
+html.rd2 .sheet.tfs .grab{display:none}
+html.rd2 .player{inset-inline-end:440px}
+.tfs-ph{display:grid!important;place-items:center}
+.tfs-e{display:grid;justify-items:center;gap:8px;text-align:center;color:var(--muted);max-width:260px}.tfs-e .ico{width:40px;height:40px;color:var(--accent-text)}.tfs-e b{color:var(--accent-text);font-size:1.15rem}
+}
 .sx-l{margin:4px 0 8px}.sx-pick{display:flex;flex-wrap:wrap;gap:8px}
 .sx-c{font:inherit;font-size:.88rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .sx-c[aria-pressed="true"]{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));border-color:var(--gb);color:var(--gt);font-weight:600}
@@ -2457,7 +2466,7 @@ function openSheet(n,a,btn){
   closeSheet.ret=btn;stopAyah();
   sheetCtx={n,a,ar,fr:frT};
   const isF=favIdx(n,a)>=0;
-  $("sheetHost").innerHTML=`<div class="scrim" data-close="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${L().sheetAria}">
+  $("sheetHost").innerHTML=`<div class="scrim tfs-scrim" data-close="1"></div><div class="sheet tfs" role="dialog" aria-modal="true" aria-label="${L().sheetAria}">
     <div class="grab"></div><div class="sub">${L().sheetSub(sName(s),a)}</div>
     <div class="ayah-box"><span class="arb" lang="ar">${esc(ar)} <span class="an">﴿${AR(a)}﴾</span></span>${tr?`<span class="trn">${esc(tr)}</span>`:""}</div>
     <div class="acts">
@@ -4295,6 +4304,19 @@ document.addEventListener("click",e=>{
   document.querySelectorAll('[data-act="htab"]').forEach(x=>x.setAttribute("aria-selected",x.dataset.v===homeTab));
   const sg=document.querySelector(".hseg");if(sg&&sg.getBoundingClientRect().top<0)sg.scrollIntoView({block:"start"});
 });
+/* ----- القراءة بعمودين على الشاشات الكبيرة: السورة على جهة والتفسير ثابت على الجهة الأخرى ----- */
+Object.assign(T.ar,{rd2T:"اضغط أي آية",rd2D:"يظهر تفسيرها وأدواتها هنا، وتبقى السورة أمامك."});
+Object.assign(T.fr,{rd2T:"Touchez un verset",rd2D:"Son tafsir et ses outils s’affichent ici, la sourate reste visible."});
+const RD2_MQ=matchMedia("(min-width:1000px)");
+function rd2Upd(){
+  const on=!!readingN&&RD2_MQ.matches,h=$("sheetHost");document.documentElement.classList.toggle("rd2",on);
+  if(on&&!h.innerHTML.trim())h.innerHTML=`<aside class="sheet tfs tfs-ph"><div class="tfs-e">${I.book}<b>${L().rd2T}</b><span>${L().rd2D}</span></div></aside>`;
+  else if(!on&&h.querySelector(".tfs-ph"))h.innerHTML="";
+}
+const _renderRd2=render;render=function(){_renderRd2();rd2Upd()};
+const _closeRd2=closeSheet;closeSheet=function(){_closeRd2();rd2Upd()};
+const _openRd2=openSheet;openSheet=function(n,a,btn){_openRd2(n,a,btn);if(document.documentElement.classList.contains("rd2")){const sh=document.querySelector(".sheet.tfs");if(sh){sh.setAttribute("aria-modal","false");sh.scrollTop=0}}};
+RD2_MQ.addEventListener("change",rd2Upd);rd2Upd();
 const _qsAfter=afterHome;
 afterHome=function(){_qsAfter();paintQw()};
 
