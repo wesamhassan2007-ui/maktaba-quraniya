@@ -433,6 +433,9 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .rd-nav .nx{text-align:end}
 .src-note{font-size:.72rem;color:var(--muted);margin:0;line-height:1.7}
 .src-note a{color:var(--accent-text)}
+.hk-it{cursor:pointer}.hk-acts{display:none;margin-top:8px}.hk-it.on{outline:1.5px solid var(--gold);outline-offset:-1.5px}.hk-it.on .hk-acts{display:flex}
+.hk-hint{display:flex;align-items:center;gap:6px;margin:0 0 8px}.hk-hint svg{width:15px;height:15px;flex:none}
+#rdText>p{cursor:pointer}#rdText>p.psel{background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:8px}#rdText>.pcopy{margin:-4px 0 12px}
 .hk{font-family:var(--display);font-size:calc(1.3rem*var(--fs,1));line-height:2;text-align:center;margin:0}
 .ev-i{display:flex;gap:10px;align-items:flex-start;background:var(--surface);padding:10px 12px}
 .ev-d{flex:none;width:44px;text-align:center;line-height:1.1}
@@ -469,6 +472,15 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .hseg button[aria-selected="true"]{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));color:var(--gt);box-shadow:0 3px 8px -4px rgba(140,100,20,.7)}
 .view[data-htab="today"] #libCard{display:none}
 .view[data-htab="lib"]>*:not(#libCard):not(.hseg){display:none}
+@media (min-width:1000px){
+html.rd2 body{padding-inline-end:440px}
+html.rd2 .tfs-scrim{display:none}
+html.rd2 .sheet.tfs{top:0;bottom:0;inset-inline-start:auto;inset-inline-end:0;width:440px;max-width:none;max-height:none;margin:0;border-radius:0;border-inline-start:1px solid var(--line);z-index:30;align-content:start;grid-auto-rows:max-content;padding-top:18px}
+html.rd2 .sheet.tfs .grab{display:none}
+html.rd2 .player{inset-inline-end:440px}
+.tfs-ph{display:grid!important;place-items:center}
+.tfs-e{display:grid;justify-items:center;gap:8px;text-align:center;color:var(--muted);max-width:260px}.tfs-e .ico{width:40px;height:40px;color:var(--accent-text)}.tfs-e b{color:var(--accent-text);font-size:1.15rem}
+}
 .sx-l{margin:4px 0 8px}.sx-pick{display:flex;flex-wrap:wrap;gap:8px}
 .sx-c{font:inherit;font-size:.88rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .sx-c[aria-pressed="true"]{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));border-color:var(--gb);color:var(--gt);font-weight:600}
@@ -883,7 +895,7 @@ header.top{background:var(--deep);border-bottom:1px solid var(--line);box-shadow
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
-const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const AR=n=>String(n).replace(/(\d)\.(\d)/g,"$1٫$2").replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 // العدد والمعدود: f=[مفرد، مثنى، جمع، تمييز منصوب] — ٣ آيات، ١١ آيةً، ١٠٠ آية
 const arCnt=(n,f)=>{n=+n||0;const m=n%100;if(n===2)return f[1];if(n===0||(m>=3&&m<=10))return AR(n)+" "+f[2];if(m>=11&&m<=99)return AR(n)+" "+f[3];return AR(n)+" "+f[0]};
 const W_AYA=["آية","آيتان","آيات","آية"],W_DAY=["يوم","يومان","أيام","يومًا"],W_ITEM=["عنصر","عنصران","عناصر","عنصرًا"],W_SCENE=["مشهد","مشهدان","مشاهد","مشهدًا"],W_MIN=["دقيقة","دقيقتان","دقائق","دقيقةً"];
@@ -1432,7 +1444,7 @@ Object.assign(I,{
 });
 
 const dayKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const nLbl=x=>isAr()?AR(x):String(x);
+const nLbl=x=>isAr()?AR(x):String(x).replace(/(\d)\.(\d)/g,"$1,$2");
 
 /* ---------- حجم الخط ---------- */
 const FS_STEPS=[0.85,1,1.15,1.3,1.5,1.75];
@@ -2457,7 +2469,7 @@ function openSheet(n,a,btn){
   closeSheet.ret=btn;stopAyah();
   sheetCtx={n,a,ar,fr:frT};
   const isF=favIdx(n,a)>=0;
-  $("sheetHost").innerHTML=`<div class="scrim" data-close="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${L().sheetAria}">
+  $("sheetHost").innerHTML=`<div class="scrim tfs-scrim" data-close="1"></div><div class="sheet tfs" role="dialog" aria-modal="true" aria-label="${L().sheetAria}">
     <div class="grab"></div><div class="sub">${L().sheetSub(sName(s),a)}</div>
     <div class="ayah-box"><span class="arb" lang="ar">${esc(ar)} <span class="an">﴿${AR(a)}﴾</span></span>${tr?`<span class="trn">${esc(tr)}</span>`:""}</div>
     <div class="acts">
@@ -2918,7 +2930,7 @@ async function readItem(r){
   const html=blocks.map(([lv,t])=>lv?`<h3>${esc(shortT(t))}</h3>`:`<p class="${isDua(t)?"du":""}" lang="ar" dir="rtl">${esc(t)}</p>`).join("");
   const ctx=sess.get("lctx",[]),k=ctx.findIndex(x=>x[0]==="#r-"+r);
   const prev=k>0?ctx[k-1]:null,next=k>=0&&k<ctx.length-1?ctx[k+1]:null;
-  $("main").innerHTML=`<div class="view"><div class="hintrow"><button type="button" class="act" data-act="rdcopy">${I.copy}<span>${L().copyAll}</span></button><span class="fsb"><button type="button" data-act="fs-" aria-label="${L().fsDown}">${L().fsDownT}</button><button type="button" data-act="fs+" aria-label="${L().fsUp}">${L().fsUpT}</button></span></div>
+  $("main").innerHTML=`<div class="view"><div class="hintrow"><button type="button" class="act" data-act="rdcopy">${I.copy}<span>${L().copyAll}</span></button><span class="fsb"><button type="button" data-act="fs-" aria-label="${L().fsDown}">${L().fsDownT}</button><button type="button" data-act="fs+" aria-label="${L().fsUp}">${L().fsUpT}</button></span></div>${/^w-/.test(r)?`<p class="fine hk-hint">${I.copy}${L().wTapHint}</p>`:""}
     <article class="rd arb" id="rdText">${html||`<p>${L().libNone}</p>`}</article>
     ${prev||next?`<nav class="rd-nav">${prev?`<a href="${esc(prev[0])}"><span class="s">${L().prevItem}</span><span class="t">${esc(prev[1])}</span></a>`:"<span></span>"}${next?`<a class="nx" href="${esc(next[0])}"><span class="s">${L().nextItem}</span><span class="t">${esc(next[1])}</span></a>`:""}</nav>`:""}
     ${srcNote(src)}</div>`;
@@ -2940,7 +2952,7 @@ async function wisdomPage(){
   const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),hk=d.h[(day*7)%d.h.length];
   const tab=pgTab.wisdom||0;
   const w=d.w.map((x,i)=>({h:`#r-w-${i}`,t:x.t.replace(/^\d+-\s*/,"")}));
-  const list=tab===0?listHtml(w):`<div class="lst">${d.h.slice(0,hkShow).map(x=>`<div class="li" style="display:block"><div class="s">${L().hikmaN(x[0])}</div><p class="hk" lang="ar" dir="rtl" style="text-align:start;font-size:calc(1.15rem*var(--fs,1))">${esc(x[1])}</p></div>`).join("")}</div>${hkShow<d.h.length?`<button type="button" class="resume-ay" data-act="hkmore">${L().wMore}</button>`:""}`;
+  const list=tab===0?listHtml(w):`<p class="fine hk-hint">${I.copy}${L().hkTapHint}</p><div class="lst">${d.h.slice(0,hkShow).map(x=>`<div class="li hk-it" role="button" tabindex="0" data-act="hksel" style="display:block"><div class="s">${L().hikmaN(x[0])}</div><p class="hk" lang="ar" dir="rtl" style="text-align:start;font-size:calc(1.15rem*var(--fs,1))">${esc(x[1])}</p><div class="acts hk-acts"><button type="button" class="act" data-act="hkcopy" data-n="${esc(L().hikmaN(x[0]))}" data-t="${esc(x[1])}">${I.copy}<span>${L().copy}</span></button></div></div>`).join("")}</div>${hkShow<d.h.length?`<button type="button" class="resume-ay" data-act="hkmore">${L().wMore}</button>`:""}`;
   body.innerHTML=`<section class="card daily"><div class="card-h"><b>${L().wDay}</b><span class="badge">${L().hikmaN(hk[0])}</span></div><p class="hk arb" lang="ar">${esc(hk[1])}</p><div class="acts"><button type="button" class="act" data-act="hkcopy" data-t="${esc(hk[1])}">${I.copy}<span>${L().copy}</span></button></div></section>
     <div class="tabs">${[L().wWasaya,L().wHikam].map((t,i)=>`<button type="button" class="chip" data-act="wtab" data-v="${i}" aria-pressed="${i===tab}">${t}</button>`).join("")}</div>
     <div id="pgList">${list}</div>${srcNote("nahj")}`;
@@ -2950,7 +2962,30 @@ document.addEventListener("click",e=>{
   const b=e.target.closest('[data-act="wtab"],[data-act="hkmore"],[data-act="hkcopy"]');if(!b)return;
   if(b.dataset.act==="wtab"){pgTab.wisdom=+b.dataset.v;store.set("pgTab",pgTab);hkShow=30;wisdomPage()}
   else if(b.dataset.act==="hkmore"){hkShow+=40;const y=scrollY;wisdomPage().then(()=>scrollTo(0,y))}
-  else doCopy(b.dataset.t+"\n— "+L().pg.wisdom[1],L().copiedTxt);
+  else doCopy(b.dataset.t+"\n— "+(b.dataset.n?b.dataset.n+(isAr()?"، ":", "):"")+L().pg.wisdom[1],L().copiedTxt);
+});
+// النسخ بالضغط: الحكمة أو فقرة الوصية بتنكبس فبيطلع زر «نسخ» تحتها
+Object.assign(T.ar,{hkTapHint:"اضغط على أي حكمة لتنسخها",wTapHint:"اضغط على أي فقرة لتنسخها وحدها",wCopiedP:"نُسخت الفقرة"});
+Object.assign(T.fr,{hkTapHint:"Touchez une sagesse pour la copier",wTapHint:"Touchez un paragraphe pour le copier seul",wCopiedP:"Paragraphe copié"});
+document.addEventListener("click",e=>{
+  if(e.target.closest("button,a"))return;
+  const it=e.target.closest('[data-act="hksel"]');
+  if(it){const on=!it.classList.contains("on");document.querySelectorAll(".hk-it.on").forEach(x=>x.classList.remove("on"));it.classList.toggle("on",on);return}
+  if(!/^#r-w-/.test(location.hash))return;
+  const p=e.target.closest("#rdText > p");if(!p)return;
+  if(getSelection&&String(getSelection()).length)return;
+  const was=p.classList.contains("psel");
+  document.querySelectorAll("#rdText .psel").forEach(x=>x.classList.remove("psel"));document.querySelectorAll("#rdText .pcopy").forEach(x=>x.remove());
+  if(was)return;
+  p.classList.add("psel");
+  p.insertAdjacentHTML("afterend",`<div class="acts pcopy"><button type="button" class="act" data-act="pcopy">${I.copy}<span>${L().copy}</span></button></div>`);
+});
+document.addEventListener("keydown",e=>{const it=e.target.closest&&e.target.closest('[data-act="hksel"]');if(it&&(e.key==="Enter"||e.key===" ")&&e.target===it){e.preventDefault();it.click()}});
+document.addEventListener("click",e=>{
+  const b=e.target.closest('[data-act="pcopy"]');if(!b)return;
+  const p=b.parentElement.previousElementSibling;if(!p)return;
+  const h=$("viewHead").querySelector("h1");
+  doCopy(p.textContent+"\n— "+(h?h.textContent+(isAr()?"، ":", "):"")+L().pg.wisdom[1],L().wCopiedP);
 });
 
 /* ----- زر الخروج ----- */
@@ -4295,6 +4330,19 @@ document.addEventListener("click",e=>{
   document.querySelectorAll('[data-act="htab"]').forEach(x=>x.setAttribute("aria-selected",x.dataset.v===homeTab));
   const sg=document.querySelector(".hseg");if(sg&&sg.getBoundingClientRect().top<0)sg.scrollIntoView({block:"start"});
 });
+/* ----- القراءة بعمودين على الشاشات الكبيرة: السورة على جهة والتفسير ثابت على الجهة الأخرى ----- */
+Object.assign(T.ar,{rd2T:"اضغط أي آية",rd2D:"يظهر تفسيرها وأدواتها هنا، وتبقى السورة أمامك."});
+Object.assign(T.fr,{rd2T:"Touchez un verset",rd2D:"Son tafsir et ses outils s’affichent ici, la sourate reste visible."});
+const RD2_MQ=matchMedia("(min-width:1000px)");
+function rd2Upd(){
+  const on=!!readingN&&RD2_MQ.matches,h=$("sheetHost");document.documentElement.classList.toggle("rd2",on);
+  if(on&&!h.innerHTML.trim())h.innerHTML=`<aside class="sheet tfs tfs-ph"><div class="tfs-e">${I.book}<b>${L().rd2T}</b><span>${L().rd2D}</span></div></aside>`;
+  else if(!on&&h.querySelector(".tfs-ph"))h.innerHTML="";
+}
+const _renderRd2=render;render=function(){_renderRd2();rd2Upd()};
+const _closeRd2=closeSheet;closeSheet=function(){_closeRd2();rd2Upd()};
+const _openRd2=openSheet;openSheet=function(n,a,btn){_openRd2(n,a,btn);if(document.documentElement.classList.contains("rd2")){const sh=document.querySelector(".sheet.tfs");if(sh){sh.setAttribute("aria-modal","false");sh.scrollTop=0}}};
+RD2_MQ.addEventListener("change",rd2Upd);rd2Upd();
 const _qsAfter=afterHome;
 afterHome=function(){_qsAfter();paintQw()};
 
