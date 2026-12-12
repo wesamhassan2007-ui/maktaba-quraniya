@@ -433,6 +433,9 @@ textarea.inp{resize:vertical;min-height:72px;line-height:1.7}
 .rd-nav .nx{text-align:end}
 .src-note{font-size:.72rem;color:var(--muted);margin:0;line-height:1.7}
 .src-note a{color:var(--accent-text)}
+.hk-it{cursor:pointer}.hk-acts{display:none;margin-top:8px}.hk-it.on{outline:1.5px solid var(--gold);outline-offset:-1.5px}.hk-it.on .hk-acts{display:flex}
+.hk-hint{display:flex;align-items:center;gap:6px;margin:0 0 8px}.hk-hint svg{width:15px;height:15px;flex:none}
+#rdText>p{cursor:pointer}#rdText>p.psel{background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:8px}#rdText>.pcopy{margin:-4px 0 12px}
 .hk{font-family:var(--display);font-size:calc(1.3rem*var(--fs,1));line-height:2;text-align:center;margin:0}
 .ev-i{display:flex;gap:10px;align-items:flex-start;background:var(--surface);padding:10px 12px}
 .ev-d{flex:none;width:44px;text-align:center;line-height:1.1}
@@ -892,7 +895,7 @@ header.top{background:var(--deep);border-bottom:1px solid var(--line);box-shadow
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
-const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const AR=n=>String(n).replace(/(\d)\.(\d)/g,"$1٫$2").replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 // العدد والمعدود: f=[مفرد، مثنى، جمع، تمييز منصوب] — ٣ آيات، ١١ آيةً، ١٠٠ آية
 const arCnt=(n,f)=>{n=+n||0;const m=n%100;if(n===2)return f[1];if(n===0||(m>=3&&m<=10))return AR(n)+" "+f[2];if(m>=11&&m<=99)return AR(n)+" "+f[3];return AR(n)+" "+f[0]};
 const W_AYA=["آية","آيتان","آيات","آية"],W_DAY=["يوم","يومان","أيام","يومًا"],W_ITEM=["عنصر","عنصران","عناصر","عنصرًا"],W_SCENE=["مشهد","مشهدان","مشاهد","مشهدًا"],W_MIN=["دقيقة","دقيقتان","دقائق","دقيقةً"];
@@ -1441,7 +1444,7 @@ Object.assign(I,{
 });
 
 const dayKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const nLbl=x=>isAr()?AR(x):String(x);
+const nLbl=x=>isAr()?AR(x):String(x).replace(/(\d)\.(\d)/g,"$1,$2");
 
 /* ---------- حجم الخط ---------- */
 const FS_STEPS=[0.85,1,1.15,1.3,1.5,1.75];
@@ -2927,7 +2930,7 @@ async function readItem(r){
   const html=blocks.map(([lv,t])=>lv?`<h3>${esc(shortT(t))}</h3>`:`<p class="${isDua(t)?"du":""}" lang="ar" dir="rtl">${esc(t)}</p>`).join("");
   const ctx=sess.get("lctx",[]),k=ctx.findIndex(x=>x[0]==="#r-"+r);
   const prev=k>0?ctx[k-1]:null,next=k>=0&&k<ctx.length-1?ctx[k+1]:null;
-  $("main").innerHTML=`<div class="view"><div class="hintrow"><button type="button" class="act" data-act="rdcopy">${I.copy}<span>${L().copyAll}</span></button><span class="fsb"><button type="button" data-act="fs-" aria-label="${L().fsDown}">${L().fsDownT}</button><button type="button" data-act="fs+" aria-label="${L().fsUp}">${L().fsUpT}</button></span></div>
+  $("main").innerHTML=`<div class="view"><div class="hintrow"><button type="button" class="act" data-act="rdcopy">${I.copy}<span>${L().copyAll}</span></button><span class="fsb"><button type="button" data-act="fs-" aria-label="${L().fsDown}">${L().fsDownT}</button><button type="button" data-act="fs+" aria-label="${L().fsUp}">${L().fsUpT}</button></span></div>${/^w-/.test(r)?`<p class="fine hk-hint">${I.copy}${L().wTapHint}</p>`:""}
     <article class="rd arb" id="rdText">${html||`<p>${L().libNone}</p>`}</article>
     ${prev||next?`<nav class="rd-nav">${prev?`<a href="${esc(prev[0])}"><span class="s">${L().prevItem}</span><span class="t">${esc(prev[1])}</span></a>`:"<span></span>"}${next?`<a class="nx" href="${esc(next[0])}"><span class="s">${L().nextItem}</span><span class="t">${esc(next[1])}</span></a>`:""}</nav>`:""}
     ${srcNote(src)}</div>`;
@@ -2949,7 +2952,7 @@ async function wisdomPage(){
   const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),hk=d.h[(day*7)%d.h.length];
   const tab=pgTab.wisdom||0;
   const w=d.w.map((x,i)=>({h:`#r-w-${i}`,t:x.t.replace(/^\d+-\s*/,"")}));
-  const list=tab===0?listHtml(w):`<div class="lst">${d.h.slice(0,hkShow).map(x=>`<div class="li" style="display:block"><div class="s">${L().hikmaN(x[0])}</div><p class="hk" lang="ar" dir="rtl" style="text-align:start;font-size:calc(1.15rem*var(--fs,1))">${esc(x[1])}</p></div>`).join("")}</div>${hkShow<d.h.length?`<button type="button" class="resume-ay" data-act="hkmore">${L().wMore}</button>`:""}`;
+  const list=tab===0?listHtml(w):`<p class="fine hk-hint">${I.copy}${L().hkTapHint}</p><div class="lst">${d.h.slice(0,hkShow).map(x=>`<div class="li hk-it" role="button" tabindex="0" data-act="hksel" style="display:block"><div class="s">${L().hikmaN(x[0])}</div><p class="hk" lang="ar" dir="rtl" style="text-align:start;font-size:calc(1.15rem*var(--fs,1))">${esc(x[1])}</p><div class="acts hk-acts"><button type="button" class="act" data-act="hkcopy" data-n="${esc(L().hikmaN(x[0]))}" data-t="${esc(x[1])}">${I.copy}<span>${L().copy}</span></button></div></div>`).join("")}</div>${hkShow<d.h.length?`<button type="button" class="resume-ay" data-act="hkmore">${L().wMore}</button>`:""}`;
   body.innerHTML=`<section class="card daily"><div class="card-h"><b>${L().wDay}</b><span class="badge">${L().hikmaN(hk[0])}</span></div><p class="hk arb" lang="ar">${esc(hk[1])}</p><div class="acts"><button type="button" class="act" data-act="hkcopy" data-t="${esc(hk[1])}">${I.copy}<span>${L().copy}</span></button></div></section>
     <div class="tabs">${[L().wWasaya,L().wHikam].map((t,i)=>`<button type="button" class="chip" data-act="wtab" data-v="${i}" aria-pressed="${i===tab}">${t}</button>`).join("")}</div>
     <div id="pgList">${list}</div>${srcNote("nahj")}`;
@@ -2959,7 +2962,30 @@ document.addEventListener("click",e=>{
   const b=e.target.closest('[data-act="wtab"],[data-act="hkmore"],[data-act="hkcopy"]');if(!b)return;
   if(b.dataset.act==="wtab"){pgTab.wisdom=+b.dataset.v;store.set("pgTab",pgTab);hkShow=30;wisdomPage()}
   else if(b.dataset.act==="hkmore"){hkShow+=40;const y=scrollY;wisdomPage().then(()=>scrollTo(0,y))}
-  else doCopy(b.dataset.t+"\n— "+L().pg.wisdom[1],L().copiedTxt);
+  else doCopy(b.dataset.t+"\n— "+(b.dataset.n?b.dataset.n+(isAr()?"، ":", "):"")+L().pg.wisdom[1],L().copiedTxt);
+});
+// النسخ بالضغط: الحكمة أو فقرة الوصية بتنكبس فبيطلع زر «نسخ» تحتها
+Object.assign(T.ar,{hkTapHint:"اضغط على أي حكمة لتنسخها",wTapHint:"اضغط على أي فقرة لتنسخها وحدها",wCopiedP:"نُسخت الفقرة"});
+Object.assign(T.fr,{hkTapHint:"Touchez une sagesse pour la copier",wTapHint:"Touchez un paragraphe pour le copier seul",wCopiedP:"Paragraphe copié"});
+document.addEventListener("click",e=>{
+  if(e.target.closest("button,a"))return;
+  const it=e.target.closest('[data-act="hksel"]');
+  if(it){const on=!it.classList.contains("on");document.querySelectorAll(".hk-it.on").forEach(x=>x.classList.remove("on"));it.classList.toggle("on",on);return}
+  if(!/^#r-w-/.test(location.hash))return;
+  const p=e.target.closest("#rdText > p");if(!p)return;
+  if(getSelection&&String(getSelection()).length)return;
+  const was=p.classList.contains("psel");
+  document.querySelectorAll("#rdText .psel").forEach(x=>x.classList.remove("psel"));document.querySelectorAll("#rdText .pcopy").forEach(x=>x.remove());
+  if(was)return;
+  p.classList.add("psel");
+  p.insertAdjacentHTML("afterend",`<div class="acts pcopy"><button type="button" class="act" data-act="pcopy">${I.copy}<span>${L().copy}</span></button></div>`);
+});
+document.addEventListener("keydown",e=>{const it=e.target.closest&&e.target.closest('[data-act="hksel"]');if(it&&(e.key==="Enter"||e.key===" ")&&e.target===it){e.preventDefault();it.click()}});
+document.addEventListener("click",e=>{
+  const b=e.target.closest('[data-act="pcopy"]');if(!b)return;
+  const p=b.parentElement.previousElementSibling;if(!p)return;
+  const h=$("viewHead").querySelector("h1");
+  doCopy(p.textContent+"\n— "+(h?h.textContent+(isAr()?"، ":", "):"")+L().pg.wisdom[1],L().wCopiedP);
 });
 
 /* ----- زر الخروج ----- */
