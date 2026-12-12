@@ -2655,8 +2655,15 @@ function paintThemeBtn(){const b=$("themeBtn");if(!b)return;const th=THEMES.find
   if(!b.querySelector(".th-dot"))b.innerHTML=TH_ICO+'<span class="th-dot"></span>';
   b.style.setProperty("--thc",th[1]);b.setAttribute("aria-label",(isAr()?"لون التطبيق: ":"Thème : ")+(isAr()?th[2]:th[3]));
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",getComputedStyle(root).getPropertyValue("--deep").trim()||"#E9DCC4")}
-$("themeBtn").onclick=()=>{const i=THEMES.findIndex(x=>x[0]===curTheme()),th=THEMES[(i+1)%THEMES.length];
+// «تلقائي»: بلا لون محفوظ، التطبيق بيلحق وضع التلفون (فاتح/غامق) ولو تغيّر وهو مفتوح
+const isAutoTh=()=>!THEMES.some(x=>x[0]===root.getAttribute("data-theme"));
+$("themeBtn").onclick=()=>{const auto=isAutoTh(),i=THEMES.findIndex(x=>x[0]===curTheme());
+  if(!auto&&i===THEMES.length-1){root.removeAttribute("data-theme");store.set("theme",null);paintThemeBtn();toast(isAr()?"اللون: تلقائي، متل التلفون (فاتح أو غامق)":"Thème : automatique, comme le téléphone (clair ou sombre)");return}
+  const th=auto?THEMES[0]:THEMES[(i+1)%THEMES.length];
   root.setAttribute("data-theme",th[0]);store.set("theme",th[0]);paintThemeBtn();toast((isAr()?"اللون: ":"Thème : ")+(isAr()?th[2]:th[3]))};
+{const _pt=paintThemeBtn;paintThemeBtn=function(){_pt();const b=$("themeBtn");if(!b)return;
+  if(isAutoTh()){b.style.setProperty("--thc","linear-gradient(135deg,#E9C55C 50%,#6B4E22 50%)");b.setAttribute("aria-label",isAr()?"لون التطبيق: تلقائي متل التلفون":"Thème : automatique")}}}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>paintThemeBtn());
 paintThemeBtn();
 
 /* إذا تعذّر تشغيل الصوت داخل الصفحة، تصبح أزرار التشغيل روابط مباشرة إلى ملف MP3 */
