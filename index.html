@@ -220,6 +220,8 @@ main{padding-bottom:150px}
 /* ===== ميزات إضافية ===== */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
 .card[hidden]{display:none}
+.card{grid-template-columns:minmax(0,1fr)}
+.card>*{min-width:0}
 .card-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card-h b{font-weight:600}
 .card .fine{font-size:.75rem;color:var(--muted);margin:0}
@@ -259,7 +261,7 @@ main{padding-bottom:150px}
 .kc.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .kc.cur{box-shadow:0 0 0 1px var(--accent);border-color:var(--accent)}
 .kh-h .kc{min-height:30px;font-size:.72rem}
-.favs-l{display:grid;gap:6px}
+.favs-l{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
 .fav-i{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
 [dir="rtl"] .fav-i{padding:6px 12px 6px 6px}
 .fav-i a{flex:1;min-width:0;color:inherit;text-decoration:none;display:block;min-height:44px}
@@ -1132,7 +1134,7 @@ async function doCopy(t,msg){toast(await copyText(t)?msg:L().copyErr)}
 
 /* ---------- مواقيت الصلاة ---------- */
 let prayerT=null,prayerErr=false,prayerBusy=false,prayerTimer=0,prayerNx=null,prayerTick=0;
-const cdText=d=>{const s=Math.max(0,Math.floor((d-new Date())/1000)),p=x=>String(x).padStart(2,"0");return nLbl(p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60))};
+const cdText=d=>{const s=Math.max(0,Math.floor((d-new Date())/1000)),p=x=>String(x).padStart(2,"0");return nLbl(Math.floor(s/3600)+":"+p(Math.floor(s%3600/60))+":"+p(s%60))};
 function prayerHtml(){return `<section class="card" id="prayer"></section>`}
 /* محرّك حساب المواقيت (خوارزمية PrayTimes) — يعمل محليًا بلا إنترنت */
 const PT={
