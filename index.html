@@ -4201,6 +4201,20 @@ PAGE_FN.rajab=function(){
     const over=document.documentElement.scrollHeight-innerHeight;if(over>0&&h-over>=300)f.style.height=(h-over)+"px"};
   fit();setTimeout(fit,60);addEventListener("resize",fit);
 };
+/* ----- مستحبات شهر شعبان: صفحة shaban.html في نافذة مستقلة، ويظهر زرها في شهر شعبان فقط (حسب التاريخ الهجري في التطبيق وتعديله ±) ----- */
+Object.assign(T.ar,{shBtn:"مستحبات شعبان"});Object.assign(T.fr,{shBtn:"Actes de Cha‘bân"});
+T.ar.pg.shaban=["مستحبات شهر شعبان","أعمال الشهر وليلة النصف مع عدّاد يومي"];
+T.fr.pg.shaban=["Actes recommandés de Cha‘bân","Actes du mois et de la mi-Cha‘bân, avec compteur quotidien (invocations en arabe)"];
+const isShaban=()=>{const t=effToday();return!!(t.hj&&t.hj.m===8)};
+PAGE_FN.shaban=function(){
+  const t=effToday(),n=new Date();let q="embed=1";
+  if(t.hj&&t.hj.m===8){const st=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(t.hj.d-1),12);q+="&start="+st.getFullYear()+"-"+String(st.getMonth()+1).padStart(2,"0")+"-"+String(st.getDate()).padStart(2,"0")}
+  const body=$("pgBody");body.classList.add("rj-host");
+  body.innerHTML=`<iframe class="rj-frame" src="shaban.html?${q}" title="${esc(L().pg.shaban[0])}"></iframe>`;
+  const fit=()=>{const f=body.querySelector(".rj-frame");if(!f)return;const r=f.getBoundingClientRect();let h=Math.max(300,innerHeight-Math.max(0,r.top+scrollY)-8);f.style.height=h+"px";
+    const over=document.documentElement.scrollHeight-innerHeight;if(over>0&&h-over>=300)f.style.height=(h-over)+"px"};
+  fit();setTimeout(fit,60);addEventListener("resize",fit);
+};
 /* ===================== التصميم البيج والذهبي: الرئيسية ===================== */
 // أحاديث النبي (ص) في شهر رجب — منقولة حرفيًا من نسخ الكتب على thaqalayn.net (انظر rajab/ahadith-rajab.md)
 const RJ_HADITH=[
@@ -4257,10 +4271,11 @@ paintCal=function(){
   const t=effToday(),rj=!!(t.hj&&t.hj.m===7),box=el.querySelector(".cal-t>div:first-child");
   if(box&&!box.querySelector(".dt-box")){const g=box.querySelector(".cal-g"),h=box.querySelector(".cal-h"),d=document.createElement("div");d.className="dt-box";if(g)d.appendChild(g);if(h)d.appendChild(h);box.prepend(d)}
   const duo=el.closest(".duo");if(duo)duo.classList.toggle("two",!!$("rjh"));
+  const bt=el.querySelector(".cal-btns");if(bt&&t.hj&&t.hj.m===8&&!bt.querySelector(".sh-btn"))bt.insertAdjacentHTML("beforeend",`<a class="act rj-btn sh-btn" href="#p-shaban"><span aria-hidden="true">🌙</span><span>${L().shBtn}</span></a>`);
 };
 function suggHtml(){
-  const ks=isRajab()?["rajab","duas","mafatih"]:["duas","mafatih","ziyarat"];
-  const nm=k=>k==="rajab"?L().rjBtn:tileName(k);
+  const ks=isRajab()?["rajab","duas","mafatih"]:isShaban()?["shaban","duas","mafatih"]:["duas","mafatih","ziyarat"];
+  const nm=k=>k==="rajab"?L().rjBtn:k==="shaban"?L().shBtn:tileName(k);
   return `<p class="sugg"><b>${L().sugg}</b>${ks.map(k=>`<a href="#p-${k}">${esc(nm(k))}</a>`).join("")}</p>`;
 }
 const _readResumeRow=readResumeRow;

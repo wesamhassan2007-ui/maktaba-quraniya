@@ -2,9 +2,9 @@
    - هيكل التطبيق يُخزَّن مسبقًا فيعمل بلا إنترنت
    - نصوص السور (API) والخطوط: الشبكة أولًا مع الرجوع إلى المخزَّن
    - ملفات الصوت MP3 لا تُخزَّن (كبيرة وتعتمد على طلبات Range) */
-const VER = "maktaba-v45";
+const VER = "maktaba-v46";
 const KEEP = ["maktaba-offline", "maktaba-audio"]; // المحتوى الذي ينزّله المستخدم يبقى بعد التحديث
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "og-image.png", "rajab.html"];
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "og-image.png", "rajab.html", "shaban.html"];
 const RUNTIME_HOSTS = ["api.alquran.cloud", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "api.aladhan.com"];
 
 // كروم يُبلغ عن cache:"no-store" بقيمة "reload"، فنفحص الاثنتين
@@ -43,7 +43,7 @@ self.addEventListener("fetch", e => {
       // صفحة رجب (داخل إطار) تُحفظ وتُسترجع باسمها، لا index.html، وإلا ظهر التطبيق كله داخل الإطار بلا إنترنت
     if (req.mode === "navigate") {
       // cache:"no-cache" يتجاوز ذاكرة المتصفح المؤقتة (GitHub Pages تخزّن ١٠ دقائق) فتصل النسخة الجديدة فورًا
-      e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(r => { if (r.ok) { const c = r.clone(); caches.open(VER).then(x => x.put(url.pathname.endsWith("rajab.html") ? "rajab.html" : "index.html", c)); } return r; }).catch(() => caches.match(req, { ignoreSearch: true }).then(h => h || caches.match(url.pathname.endsWith("rajab.html") ? "rajab.html" : "index.html"))));
+      e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(r => { if (r.ok) { const c = r.clone(); caches.open(VER).then(x => x.put((url.pathname.endsWith("rajab.html") ? "rajab.html" : url.pathname.endsWith("shaban.html") ? "shaban.html" : "index.html"), c)); } return r; }).catch(() => caches.match(req, { ignoreSearch: true }).then(h => h || caches.match((url.pathname.endsWith("rajab.html") ? "rajab.html" : url.pathname.endsWith("shaban.html") ? "shaban.html" : "index.html")))));
       return;
     }
     // طلبات صفحة «بلا إنترنت» (cache:no-store) تُحفظ في مخزن التنزيل وحده، فلا تتكرّر هنا وتأخذ ضعف المساحة
